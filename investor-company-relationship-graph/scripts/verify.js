@@ -1,0 +1,13 @@
+#!/usr/bin/env node
+const fs=require('fs'),assert=require('assert');
+const p=process.argv[2];if(!p)throw Error('usage: node verify.js output.html');const html=fs.readFileSync(p,'utf8');
+function extract(name){const m=html.match(new RegExp('const '+name+' = (.*?);\\n'));assert(m,'Missing '+name);return JSON.parse(m[1])}
+const meta=extract('graphMeta'),inv=extract('investors'),co=extract('startups'),edges=extract('investments');
+const check=(ok,msg)=>assert(ok,msg);const ids=a=>new Set(a.map(n=>n.id));const ii=ids(inv),ci=ids(co),pairs=new Set();
+check(!html.includes('[['),'Unresolved template placeholders');check(!/logo\.clearbit\.com/i.test(html),'Retired logo endpoint');check(!/<script[^>]+src=/i.test(html),'External script dependency');check(!/relationship-table|formula-panel|id="methodology"/i.test(html),'Unexpected extra dashboard section');check((html.match(/class="stat"/g)||[]).length===4,'Expected four KPI cards');check(ii.size===inv.length&&ci.size===co.length,'Duplicate node ID');check(inv.length<=40&&co.length<=20,'Display caps');check(meta.count_exception_reason||co.length>=15&&inv.length>=20,'Missing count exception');
+for(const n of [...inv,...co])check(n.id&&n.name&&Object.hasOwn(n,'domain')&&Object.hasOwn(n,'website')&&Object.hasOwn(n,'logo_url'),'Node identity or logo fields missing');
+for(const e of edges){const k=e.investor_id+'::'+e.startup_id;check(ii.has(e.investor_id)&&ci.has(e.startup_id),'Dangling link');check(!pairs.has(k),'Duplicate pair');pairs.add(k);check(['HIGH','MEDIUM'].includes(e.confidence),'Invalid confidence');if(!meta.legacy_preview){check(Array.isArray(e.events)&&e.events.some(r=>['company','investor'].includes(r.side)),'Missing transaction evidence');check(e.confidence===(new Set(e.events.map(r=>r.side)).size===2?'HIGH':'MEDIUM'),'Confidence/evidence mismatch');check(!e.events.some(r=>/\b(grants?|subsid(?:y|ies)|award|partnership|customer|contract|donation|sponsorship)\b/i.test(r.round||'')),'Noninvestment event')}}
+check(inv.every(n=>edges.some(e=>e.investor_id===n.id))&&co.every(n=>edges.some(e=>e.startup_id===n.id)),'Orphan node');
+check(html.includes(`id="statCompanies">${co.length}<`)&&html.includes(`id="statInvestors">${inv.length}<`),'KPI count mismatch');
+if(!meta.legacy_preview){check(meta.investors_selected===meta.investors_staged,'Incomplete selected investor coverage');check(inv.every(n=>n.investmentCount===edges.filter(e=>e.investor_id===n.id).length),'Incorrect investor degree');}else console.warn('Legacy preview: supplied historical relationships retained; not a live evidence validation.');
+console.log(`PASS ${inv.length} investors, ${co.length} companies, ${edges.length} distinct pairs`);

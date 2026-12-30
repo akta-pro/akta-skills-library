@@ -1,0 +1,2427 @@
+<!doctype html>
+
+<!--
+  Standalone dashboard populated from the current portfolio signal dataset.
+  All CSS, JavaScript, and dashboard data are embedded in this single HTML file.
+  Open this file directly in a modern browser; no Python server or installation is required.
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Standalone Portfolio Signal dashboard for portfolio companies" />
+  <title>akta.pro · Portfolio Signal</title>
+  <style>
+:root {
+  --ink: #171916;
+  --ink-2: #232620;
+  --paper: #f6f3eb;
+  --card: #fffefa;
+  --card-muted: #faf8f2;
+  --rule: #ded8ca;
+  --rule-dark: #c9c1b1;
+  --muted: #6c6d68;
+  --muted-2: #969489;
+  --teal: #18a78f;
+  --teal-dark: #0b7868;
+  --teal-soft: #e7f7f2;
+  --green: #2f9a59;
+  --green-soft: #eaf8ef;
+  --red: #c64034;
+  --red-soft: #fff0ed;
+  --orange: #edae36;
+  --orange-soft: #fff6df;
+  --purple: #8351b3;
+  --blue: #3c78b5;
+  --shadow: 0 10px 30px rgba(25, 26, 22, 0.08);
+  --radius: 12px;
+  --font-sans: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: Georgia, "Times New Roman", serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  line-height: 1.38;
+}
+button, input, select { font: inherit; }
+button { color: inherit; }
+a { color: inherit; }
+svg { display: block; }
+
+.app-header {
+  height: 46px;
+  padding: 0 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  background: var(--ink);
+  color: #fff;
+  border-bottom: 1px solid rgba(255,255,255,.09);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+.brand-block { display: flex; align-items: center; gap: 16px; min-width: 0; }
+.brand {
+  border: 0;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0;
+  color: #fff;
+  font-weight: 800;
+  font-size: 21px;
+  letter-spacing: -0.03em;
+  cursor: pointer;
+}
+.brand-logo-img { height: 28px; width: auto; display: block; background: transparent; }
+.insight-empty { padding: 16px 14px; color: var(--muted); font-size: 11.5px; text-align: left; list-style: none; display: block; grid-column: 1 / -1; white-space: nowrap; }
+.analysis-empty { padding: 14px 6px; color: var(--muted); font-size: 12.5px; list-style: none; }
+.app-footer {
+  padding: 22px 28px 30px;
+  margin-top: 32px;
+  border-top: 1px solid var(--rule);
+  font-size: 11px;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.app-footer .footer-brand { display: inline-flex; align-items: center; gap: 8px; }
+.app-footer .footer-brand strong { color: var(--ink); font-weight: 700; }
+.app-footer .footer-brand .footer-dot { color: #18a78f; font-weight: 900; }
+.app-footer .footer-meta { color: var(--muted); }
+.brand-divider { width: 1px; height: 20px; background: rgba(255,255,255,.22); }
+.brand-subtitle { font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #a9c9c1; }
+.brand-mark { color: #68d3cd; width: 21px; height: 21px; }
+.brand-mark svg, .manage-link svg, .nav-tab svg, .icon-button svg, .button svg, .inline-icon {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.manage-link {
+  border: 0;
+  border-bottom: 1px dotted rgba(255,255,255,.75);
+  background: transparent;
+  color: #ece9de;
+  padding: 2px 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  text-transform: uppercase;
+  font-size: 10px;
+  letter-spacing: .08em;
+  font-weight: 800;
+  cursor: pointer;
+}
+.manage-link svg { width: 13px; height: 13px; }
+.header-context {
+  color: #afafa8;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.primary-nav {
+  height: 32px;
+  background: var(--ink);
+  display: flex;
+  align-items: stretch;
+  padding: 0 22px;
+  position: sticky;
+  top: 46px;
+  z-index: 35;
+}
+.nav-tab {
+  border: 0;
+  background: transparent;
+  color: #aaa9a4;
+  padding: 0 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-transform: uppercase;
+  font-weight: 800;
+  letter-spacing: .11em;
+  font-size: 9px;
+  cursor: pointer;
+  border-radius: 7px 7px 0 0;
+}
+.nav-tab svg { width: 12px; height: 12px; }
+.nav-tab:hover { color: #fff; }
+.nav-tab.active { background: var(--paper); color: var(--ink); }
+
+.app-main { min-height: calc(100vh - 78px); padding: 12px 20px; }
+.page { max-width: 1500px; margin: 0 auto; }
+.page-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 7px;
+}
+.page-heading h1 {
+  margin: 0;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  font-weight: 900;
+}
+.page-heading p { margin: 2px 0 0; color: var(--muted); font-size: 10.5px; }
+.demo-badge {
+  border: 1px solid #e4c680;
+  background: #fff6d8;
+  color: #795e1b;
+  border-radius: 999px;
+  padding: 5px 9px;
+  font-size: 9px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  white-space: nowrap;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.card + .card { margin-top: 8px; }
+.card-header {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--rule);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 38px;
+}
+.card-header.compact { min-height: 32px; padding: 6px 11px; }
+.card-title-wrap { min-width: 0; }
+.eyebrow {
+  margin: 0 0 2px;
+  color: var(--teal-dark);
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  font-size: 8px;
+  font-weight: 900;
+}
+.card-title { margin: 0; font-size: 13px; line-height: 1.2; letter-spacing: -0.02em; }
+.card-subtitle { margin: 1px 0 0; color: var(--muted); font-size: 10px; }
+.card-body { padding: 9px 10px; }
+
+.monitor-data-callouts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 8px 0;
+}
+.monitor-data-callout {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 11px 14px;
+  border: 1px solid #b8e2d8;
+  border-radius: 10px;
+  background: #eef8f3;
+  color: #0b7868;
+}
+.monitor-data-callout-icon {
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #18a78f;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 900;
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+.monitor-data-callout-copy { min-width: 0; }
+.monitor-data-callout-title { font-size: 10.5px; font-weight: 900; line-height: 1.2; }
+.monitor-data-callout-text { margin-top: 2px; font-size: 9.5px; line-height: 1.3; color: #3d8f85; }
+@media (max-width: 850px) {
+  .monitor-data-callouts { grid-template-columns: 1fr; }
+}
+
+.toolbar-card { margin-bottom: 8px; }
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 14px;
+  flex-wrap: wrap;
+}
+.toolbar-group { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+.toolbar-label {
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.select-control, .search-control {
+  height: 28px;
+  border: 1px solid var(--rule-dark);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--ink);
+  padding: 0 9px;
+  font-size: 12px;
+  outline: none;
+}
+.select-control { min-width: 190px; cursor: pointer; }
+.select-control:focus, .search-control:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(24,167,143,.12); }
+.search-wrap { position: relative; }
+.search-wrap svg {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: var(--muted-2);
+  stroke-width: 2;
+}
+.search-control { padding-left: 32px; min-width: 270px; }
+
+.segmented {
+  display: inline-flex;
+  border: 1px solid var(--rule);
+  border-radius: 7px;
+  overflow: hidden;
+  background: #fff;
+}
+.segmented button {
+  border: 0;
+  border-right: 1px solid var(--rule);
+  background: transparent;
+  padding: 6px 9px;
+  color: #575852;
+  font-size: 9px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .03em;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.segmented button:last-child { border-right: 0; }
+.segmented button.active { background: var(--ink); color: #fff; }
+.segmented.light button.active { background: #f0ece0; color: var(--ink); }
+
+.button {
+  min-height: 34px;
+  border-radius: 7px;
+  padding: 0 12px;
+  border: 1px solid var(--rule-dark);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-size: 10px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  cursor: pointer;
+}
+.button svg { width: 14px; height: 14px; }
+.button.primary { background: var(--teal); border-color: var(--teal); color: #fff; }
+.button.primary:hover { background: var(--teal-dark); }
+.button.secondary { background: #fff; }
+.button.secondary:hover { background: #f5f1e7; }
+.button.ghost { background: transparent; border-color: transparent; }
+.button.small { min-height: 28px; padding: 0 9px; font-size: 9px; }
+.button.danger { border-color: #e2aaa4; color: var(--red); background: #fff; }
+
+.monitor-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 250px;
+  gap: 14px;
+}
+.chart-card { min-width: 0; }
+.chart-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.chart-control-set { display: flex; align-items: center; gap: 5px; }
+.control-caption { font-size: 8px; color: var(--muted); text-transform: uppercase; font-weight: 900; letter-spacing: .05em; }
+.chart-area { position: relative; min-height: 265px; padding: 6px 4px 0; }
+.chart-area.large { min-height: 320px; }
+.chart-svg { width: 100%; height: 100%; overflow: visible; }
+.chart-svg text { font-family: var(--font-sans); fill: #55564f; font-size: 10px; }
+.chart-svg .axis-line { stroke: #d9d4c8; stroke-width: 1; }
+.chart-svg .grid-line { stroke: #e8e3d7; stroke-width: 1; stroke-dasharray: 3 4; }
+.chart-svg .chart-segment { cursor: pointer; transition: opacity .15s ease; }
+.chart-svg .chart-segment:hover { opacity: .78; }
+.chart-legend { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+.legend-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid var(--rule-dark);
+  border-radius: 999px;
+  padding: 3px 8px;
+  background: #fff;
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: .02em;
+  white-space: nowrap;
+}
+.legend-dot { width: 7px; height: 7px; border-radius: 50%; flex: 0 0 auto; }
+
+.kpi-stack { display: grid; gap: 10px; }
+.kpi-summary-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 0 0 8px; }
+.kpi-summary-row .kpi-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 8px 11px; }
+.filter-select { min-width: 220px; }
+.chart-dropdown { min-width: 130px; }
+.kpi-card {
+  min-height: 62px;
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  align-items: center;
+  gap: 11px;
+  padding: 10px 12px;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+}
+.kpi-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+.kpi-icon svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.kpi-icon.blue { color: var(--blue); background: #edf5ff; }
+.kpi-icon.teal { color: var(--teal); background: var(--teal-soft); }
+.kpi-icon.orange { color: #dd951c; background: var(--orange-soft); }
+.kpi-icon.red { color: var(--red); background: var(--red-soft); }
+.kpi-icon.green { color: var(--green); background: var(--green-soft); }
+.kpi-summary-row-5 { grid-template-columns: repeat(5, 1fr); }
+.coverage-strip {
+  display: flex; gap: 6px; margin: 0 0 7px; flex-wrap: wrap;
+}
+.coverage-chip {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--card); border: 1px solid var(--border); border-radius: 9px;
+  padding: 5px 10px; flex: 1 1 220px; min-width: 220px;
+}
+.coverage-icon {
+  width: 20px; height: 20px; border-radius: 6px;
+  background: var(--teal-soft); color: var(--teal);
+  display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto;
+}
+.coverage-icon svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.coverage-label { font-size: 8px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); font-weight: 700; }
+.coverage-value { font-size: 11px; font-weight: 600; color: var(--ink); margin-top: 1px; }
+.kpi-label { color: var(--muted); font-size: 8px; font-weight: 900; text-transform: uppercase; letter-spacing: .11em; }
+.kpi-value { font-size: 15px; font-weight: 900; line-height: 1.05; margin-top: 1px; }
+.kpi-sublabel { font-size: 9.5px; color: var(--muted); margin-top: 2px; letter-spacing: .01em; }
+
+.table-card { margin-top: 8px; }
+.table-scroll { overflow-x: auto; }
+.data-table { width: 100%; border-collapse: collapse; min-width: 1120px; }
+.data-table th {
+  background: #f0f0ed;
+  border-bottom: 1px solid var(--rule-dark);
+  padding: 5px 9px;
+  color: #4f504b;
+  font-size: 8px;
+  font-weight: 900;
+  text-align: left;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  white-space: nowrap;
+}
+.data-table td {
+  border-bottom: 1px solid var(--rule);
+  padding: 6px 9px;
+  vertical-align: top;
+}
+.data-table tr:last-child td { border-bottom: 0; }
+.data-table tbody tr:hover { background: #fbfaf5; }
+.signal-table { table-layout: fixed; }
+.signal-table .signal-date-head { width: 10%; }
+.signal-table .signal-company-head { width: 12%; }
+.signal-table .signal-headline-head { width: 31%; }
+.signal-table .signal-publisher-head { width: 14%; }
+.signal-table .signal-type-head { width: 17%; }
+.signal-table .signal-sentiment-head { width: 8%; }
+.signal-table .signal-impact-head { width: 8%; }
+.signal-table .signal-headline { width: 31%; }
+.signal-table .signal-publisher { width: 14%; min-width: 120px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.signal-table .signal-type { width: 17%; min-width: 145px; white-space: nowrap; }
+.signal-table .signal-type .type-tag { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.signal-table td.signal-type { font-size: 11px; color: var(--muted-2); }
+
+.tag-list { display: flex; align-items: flex-start; flex-wrap: wrap; gap: 6px; max-width: 270px; }
+.tag-list .context-chip { display: inline-flex; align-items: center; max-width: 100%; white-space: normal; line-height: 1.25; overflow-wrap: anywhere; }
+.firmographics-cell { min-width: 230px; max-width: 300px; }
+.firm-stage { font-size: 9px; text-transform: uppercase; letter-spacing: .07em; font-weight: 700; color: var(--teal); margin-bottom: 3px; }
+.firm-bullets { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 2px; }
+.firm-bullets li { font-size: 10px; color: var(--ink); line-height: 1.3; padding-left: 10px; position: relative; }
+.firm-bullets li::before { content: "•"; position: absolute; left: 2px; color: var(--muted); }
+.logo-box {
+  width: 34px;
+  height: 34px;
+  border-radius: 7px;
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+  color: #fff;
+  flex: 0 0 auto;
+  letter-spacing: -.02em;
+  overflow: hidden;
+}
+.logo-box.logo-box-sm { width: 26px; height: 26px; border-radius: 6px; font-size: 10px; }
+.logo-box img { width: 100%; height: 100%; object-fit: contain; padding: 3px; box-sizing: border-box; display: block; background: #fff; }
+.logo-fallback-text { display: grid; place-items: center; width: 100%; height: 100%; }
+.entity-name { font-weight: 850; line-height: 1.2; }
+.entity-meta { color: var(--muted); font-size: 9px; margin-top: 3px; text-transform: uppercase; letter-spacing: .04em; }
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 3px 7px;
+  margin-top: 5px;
+  background: var(--orange-soft);
+  color: #9b650a;
+  font-size: 8px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+}
+.signal-count { font-size: 22px; line-height: 1; font-weight: 900; }
+.signal-count-label { color: var(--muted); font-size: 9px; margin-top: 4px; text-transform: uppercase; }
+.mini-chart { width: 205px; height: 74px; }
+.mini-chart svg, .sentiment-chart svg { width: 100%; height: 100%; }
+.mini-chart .baseline, .sentiment-chart .baseline { stroke: #ddd8cc; stroke-width: 1; }
+.mini-chart .zero, .sentiment-chart .zero { stroke: #c8c1b4; stroke-width: 1; }
+.sentiment-line { fill: none; stroke: #65cbc7; stroke-width: 2.2; }
+.sentiment-point { stroke: var(--card); stroke-width: 1.5; cursor: pointer; }
+.sentiment-point.positive { fill: #64cfc7; }
+.sentiment-point.negative { fill: #e63f47; }
+.sentiment-split { min-width: 120px; }
+.split-bar { height: 7px; border-radius: 999px; overflow: hidden; display: flex; background: #eee; margin-bottom: 8px; }
+.split-bar span { height: 100%; }
+.split-rows { display: grid; gap: 2px; }
+.split-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; font-size: 9px; text-transform: uppercase; }
+.split-row .value { font-weight: 900; }
+.split-row.positive .value { color: var(--green); }
+.split-row.negative .value { color: var(--red); }
+.split-row.neutral .value { color: #6e6f69; }
+.news-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; min-width: 360px; }
+.news-list li { display: flex; align-items: center; gap: 7px; min-width: 0; white-space: nowrap; }
+.news-list time { color: var(--muted); font-size: 9px; flex: 0 0 auto; width: 45px; }
+.news-list .news-bullet { flex: 0 0 auto; }
+.news-list .news-type-tag {
+  display: inline-block;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--muted-2);
+  background: #f2efe6;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  padding: 0 4px;
+  line-height: 1.4;
+  flex: 0 0 auto;
+  max-width: 95px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.news-list a { color: var(--teal-dark); text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 10px; font-weight: 650; flex: 1 1 0; min-width: 0; }
+.news-list a:hover, .news-list a:focus-visible { text-decoration: underline; }
+.news-bullet { width: 5px; height: 5px; background: var(--teal); border-radius: 50%; }
+
+.filter-pills { display: flex; gap: 7px; flex-wrap: wrap; }
+.filter-pill {
+  border: 1px solid var(--rule-dark);
+  border-radius: 999px;
+  padding: 5px 9px;
+  background: #fff;
+  font-size: 9px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.filter-pill.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+.filter-pill .pill-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 5px; }
+
+.deep-layout { display: grid; gap: 8px; }
+.selector-strip {
+  padding: 5px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.selector-strip .selector-left { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.selector-strip .select-control { min-width: 200px; }
+.context-chips { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.context-chip {
+  border-radius: 999px;
+  background: #efefec;
+  padding: 2px 7px;
+  font-size: 8.5px;
+  font-weight: 800;
+  color: #4f504a;
+}
+
+.impact-grid, .insight-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.impact-card {
+  border-radius: 8px;
+  padding: 9px 11px;
+  border: 1px solid transparent;
+}
+.impact-card.positive { background: var(--green-soft); border-color: #d5efdd; }
+.impact-card.negative { background: var(--red-soft); border-color: #f2d6d2; }
+.impact-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 8px;
+  text-transform: uppercase;
+  letter-spacing: .11em;
+  font-weight: 900;
+  margin-bottom: 4px;
+}
+.impact-label svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.impact-card.positive .impact-label { color: var(--green); }
+.impact-card.negative .impact-label { color: var(--red); }
+.impact-card h3 { font-family: var(--font-serif); font-size: 15px; line-height: 1.25; margin: 0 0 5px; }
+.impact-card p { margin: 0; font-size: 10.5px; line-height: 1.45; color: #343630; }
+.impact-source { margin-top: 6px; font-size: 8.5px; color: var(--muted); display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.impact-source .inline-icon { width: 11px; height: 11px; flex: 0 0 auto; }
+.impact-source a { color: var(--teal-dark); font-weight: 800; text-decoration: none; }
+
+.insight-column {
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  overflow: hidden;
+  background: #fff;
+}
+.insight-column-header {
+  padding: 7px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border-bottom: 1px solid var(--rule);
+}
+.insight-column-header h3 { margin: 0; font-size: 10.5px; text-transform: uppercase; letter-spacing: .07em; }
+.insight-column-header .count { font-size: 8.5px; color: var(--muted); }
+.insight-column.positive .insight-column-header { background: #f0faf4; }
+.insight-column.negative .insight-column-header { background: #fff4f2; }
+.insight-list { list-style: none; margin: 0; padding: 0; }
+.insight-item {
+  display: grid;
+  grid-template-columns: 18px minmax(0,1fr);
+  gap: 8px;
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--rule);
+}
+.insight-item:last-child { border-bottom: 0; }
+.insight-icon {
+  width: 16px;
+  height: 16px;
+  color: var(--teal);
+  display: grid;
+  place-items: center;
+}
+.insight-column.negative .insight-icon { color: #d19a22; }
+.insight-icon svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.insight-item a { text-decoration: none; font-weight: 750; font-size: 11px; line-height: 1.35; }
+.insight-item a:hover { color: var(--teal-dark); text-decoration: underline; }
+.insight-meta { margin-top: 5px; color: var(--muted); font-size: 9px; display: flex; gap: 7px; flex-wrap: wrap; }
+.insight-scope { display: grid; justify-items: end; gap: 2px; }
+.insight-scope small { font-size: 8px; color: var(--muted-2); text-transform: uppercase; letter-spacing: .08em; }
+
+.ai-channel {
+  background: #111a28;
+  color: #f5f2e9;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #273449;
+}
+.ai-channel-header {
+  padding: 14px 17px;
+  border-bottom: 1px solid #2c384a;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.ai-channel-header h2 { margin: 0; font-size: 12px; text-transform: uppercase; letter-spacing: .12em; }
+.ai-channel-header span { color: #8fa1bc; font-size: 9px; text-transform: uppercase; letter-spacing: .08em; }
+.ai-channel-list { list-style: none; margin: 0; padding: 10px 20px 16px; }
+.ai-channel-list li {
+  display: grid;
+  grid-template-columns: 29px 1fr;
+  gap: 12px;
+  align-items: start;
+  padding: 8px 0;
+  font-size: 16px;
+  line-height: 1.45;
+}
+.ai-channel-list .channel-icon { color: #68d3cd; width: 25px; height: 25px; margin-top: 1px; }
+.ai-channel-list li.watch .channel-icon { color: #f0d99c; }
+.ai-channel-list svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+.sentiment-panel { padding: 18px; }
+.sentiment-chart { height: 270px; position: relative; }
+.sentiment-summary { display: grid; grid-template-columns: repeat(4,1fr); gap: 6px; margin-bottom: 8px; }
+.sentiment-stat { padding: 6px 9px; background: #faf8f2; border-radius: 6px; border: 1px solid var(--rule); }
+.sentiment-stat .label { color: var(--muted); font-size: 8px; text-transform: uppercase; font-weight: 900; letter-spacing: .11em; }
+.sentiment-stat .value { font-size: 16px; font-weight: 900; margin-top: 1px; }
+.sentiment-stat.positive .value { color: var(--green); }
+.sentiment-stat.negative .value { color: var(--red); }
+.sentiment-stat.neutral .value { color: #6e6f69; }
+
+.signal-table-wrap { max-height: 520px; overflow: auto; }
+.signal-table { min-width: 1180px; }
+.signal-headline { max-width: 720px; }
+.signal-headline a { text-decoration: none; font-weight: 700; }
+.signal-headline a:hover { color: var(--teal-dark); text-decoration: underline; }
+.type-tag, .impact-tag, .sentiment-badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 3px 7px;
+  font-size: 8px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: .03em;
+  white-space: nowrap;
+}
+.type-tag { background: #e6f6f2; color: #0f7567; }
+.type-tag.competitor { background: #efe7fa; color: #7041a0; }
+.impact-tag.high { background: var(--red-soft); color: var(--red); }
+.impact-tag.medium { background: var(--orange-soft); color: #976106; }
+.impact-tag.low { background: #efefec; color: #6e6f69; }
+.sentiment-badge.positive { background: var(--green-soft); color: var(--green); }
+.sentiment-badge.negative { background: var(--red-soft); color: var(--red); }
+.sentiment-badge.neutral { background: #efefec; color: #6e6f69; }
+.table-date { white-space: nowrap; font-size: 10px; }
+.table-date span { display: block; color: var(--muted); font-size: 9px; margin-top: 2px; }
+
+.account-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; }
+.company-stack { display: grid; gap: 6px; }
+.company-stack-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px; border: 1px solid var(--rule); border-radius: 7px; background: #fff; }
+.company-stack-item .left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.company-stack-item .logo-box { width: 28px; height: 28px; font-size: 10px; }
+.company-stack-item .name { font-size: 11px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.coverage-status { font-size: 8px; color: var(--teal-dark); text-transform: uppercase; font-weight: 900; white-space: nowrap; }
+
+.empty-state { padding: 50px 20px; text-align: center; color: var(--muted); }
+.empty-state h3 { color: var(--ink); margin: 0 0 6px; }
+.loading-state { min-height: 60vh; display: grid; place-items: center; align-content: center; gap: 8px; text-align: center; }
+.loading-state h1 { margin: 4px 0 0; font-size: 18px; }
+.loading-state p { margin: 0; color: var(--muted); }
+.loading-spinner { width: 30px; height: 30px; border: 3px solid #ddd8cc; border-top-color: var(--teal); border-radius: 50%; animation: spin 0.8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.chart-tooltip {
+  position: fixed;
+  z-index: 100;
+  pointer-events: none;
+  background: #fff;
+  border: 1px solid var(--rule-dark);
+  box-shadow: var(--shadow);
+  border-radius: 7px;
+  padding: 9px 10px;
+  max-width: 260px;
+  font-size: 10px;
+  color: var(--ink);
+}
+.chart-tooltip strong { display: block; margin-bottom: 3px; }
+.chart-tooltip .tooltip-row { display: flex; align-items: center; justify-content: space-between; gap: 15px; }
+.chart-tooltip .tooltip-dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; margin-right: 5px; }
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 17, 15, 0.55);
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+.modal-backdrop[hidden] { display: none; }
+.modal-panel {
+  width: min(980px, calc(100vw - 40px));
+  height: min(720px, 88vh);
+  max-height: 88vh;
+  background: var(--card);
+  border-radius: 12px;
+  box-shadow: 0 25px 70px rgba(0,0,0,.25);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.modal-header {
+  padding: 16px 18px;
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  border-bottom: 1px solid var(--rule);
+  flex: 0 0 auto;
+}
+.modal-header h2 { margin: 0; font-size: 17px; }
+.modal-header p { margin: 4px 0 0; color: var(--muted); font-size: 11px; }
+.icon-button { width: 32px; height: 32px; border: 0; background: transparent; padding: 7px; cursor: pointer; border-radius: 6px; }
+.icon-button:hover { background: #f2eee5; }
+.modal-body { padding: 16px 18px; overflow: hidden; min-height: 0; flex: 1 1 auto; }
+.modal-footer { padding: 12px 18px; border-top: 1px solid var(--rule); display: flex; justify-content: flex-end; gap: 9px; flex: 0 0 auto; }
+.manage-grid { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 20px; height: 100%; min-height: 0; }
+.manage-companies { display: grid; grid-template-rows: auto minmax(0, 1fr); min-width: 0; min-height: 0; gap: 10px; }
+.manage-companies-header { display: flex; align-items: end; justify-content: space-between; gap: 14px; }
+.manage-heading-copy { min-width: 0; }
+.manage-heading-copy .manage-section-title { margin-bottom: 4px; }
+.manage-selection-count { color: var(--muted); font-size: 10px; }
+.manage-company-search { width: min(320px, 46%); flex: 0 1 320px; }
+.manage-company-search input { width: 100%; }
+.manage-company-list { display: grid; align-content: start; gap: 8px; overflow-y: auto; min-height: 0; padding-right: 5px; scrollbar-gutter: stable; }
+.manage-section-title { font-size: 9px; text-transform: uppercase; font-weight: 900; letter-spacing: .12em; color: var(--muted); margin-bottom: 3px; }
+.manage-company-option {
+  width: 100%;
+  border: 1px solid var(--rule);
+  border-radius: 9px;
+  padding: 10px 11px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  background: #fff;
+  text-align: left;
+}
+.manage-company-option:hover { background: #faf8f2; border-color: var(--rule-dark); }
+.manage-company-option.selected { background: #fff; }
+.manage-company-option .left { display: flex; align-items: center; gap: 11px; min-width: 0; flex: 1 1 auto; text-align: left; }
+.manage-company-option .left > span:last-child { min-width: 0; flex: 1 1 auto; text-align: left; }
+.manage-company-option .logo-box { width: 34px; height: 34px; font-size: 10px; flex: 0 0 auto; }
+.manage-company-option .name { display: block; font-size: 11px; line-height: 1.25; font-weight: 850; text-align: left; white-space: normal; }
+.manage-empty { border: 1px dashed var(--rule-dark); border-radius: 9px; padding: 24px; text-align: center; color: var(--muted); font-size: 11px; }
+.check-box {
+  width: 18px;
+  height: 18px;
+  border: 1px solid var(--rule-dark);
+  border-radius: 4px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  flex: 0 0 auto;
+}
+.manage-company-option.selected .check-box { background: var(--teal); border-color: var(--teal); }
+.check-box svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2.5; }
+
+.prototype-note {
+  margin: -4px 0 14px;
+  padding: 9px 11px;
+  border: 1px solid #ead39f;
+  background: #fff8e6;
+  border-radius: 8px;
+  color: #765d22;
+  font-size: 10px;
+}
+.prototype-note strong { color: #5d4714; }
+
+@media (max-width: 1180px) {
+  .monitor-grid { grid-template-columns: 1fr; }
+  .kpi-stack { grid-template-columns: repeat(4,1fr); }
+  .kpi-card { grid-template-columns: 30px 1fr; }
+  .kpi-icon { width: 30px; height: 30px; }
+  .account-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 850px) {
+  .app-header { padding: 0 14px; }
+  .brand { font-size: 17px; }
+  .header-context { display: none; }
+  .primary-nav { padding: 0 8px; overflow-x: auto; }
+  .nav-tab { padding: 0 12px; }
+  .app-main { padding: 16px 12px 28px; }
+  .impact-grid, .insight-grid { grid-template-columns: 1fr; }
+  .kpi-stack { grid-template-columns: 1fr 1fr; }
+  .kpi-summary-row { grid-template-columns: 1fr 1fr; }
+  .kpi-summary-row-5 { grid-template-columns: repeat(2, 1fr); }
+  .sentiment-summary { grid-template-columns: 1fr 1fr; }
+  .account-grid { grid-template-columns: 1fr; }
+  .modal-panel { width: min(720px, calc(100vw - 24px)); height: min(820px, 92vh); }
+  .manage-grid { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); }
+    .manage-companies-header { align-items: stretch; flex-direction: column; gap: 8px; }
+  .manage-company-search { width: 100%; flex-basis: auto; }
+  .ai-channel-list li { font-size: 13px; }
+}
+
+@media (max-width: 560px) {
+  .manage-link { display: none; }
+  .nav-tab { font-size: 0; min-width: 50px; justify-content: center; }
+  .nav-tab svg { width: 17px; height: 17px; }
+  .page-heading { align-items: flex-start; }
+  .kpi-stack { grid-template-columns: 1fr; }
+  .toolbar { align-items: stretch; }
+  .toolbar-group { width: 100%; }
+  .search-wrap, .search-control, .select-control { width: 100%; min-width: 0; }
+  .chart-controls { justify-content: flex-start; }
+  .sentiment-summary { grid-template-columns: 1fr; }
+  }
+
+/* Real-data additions */
+.live-data-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0 10px;
+  border: 1px solid rgba(22, 140, 123, 0.35);
+  border-radius: 999px;
+  background: rgba(22, 140, 123, 0.08);
+  color: #0e6f62;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.coverage-chip {
+  border-color: rgba(197, 106, 45, .35);
+  background: rgba(197, 106, 45, .08);
+  color: #8b4a20;
+}
+.table-load-more {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 12px 16px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  background: #fff;
+}
+.table-load-more.complete {
+  justify-content: flex-end;
+  padding-block: 9px;
+}
+.signal-headline .entity-meta {
+  max-width: 760px;
+  line-height: 1.45;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 10px;
+  color: #6a6b64;
+}
+@media (max-width: 880px) {
+  .live-data-badge { display: none; }
+  .table-load-more { flex-direction: column; gap: 8px; }
+}
+
+
+/* Final dashboard refinements */
+body { font-family: Inter, "Helvetica Neue", Arial, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-feature-settings: "kern" 1, "liga" 1; }
+.header-account { display: inline-flex; align-items: center; gap: 9px; min-width: 0; color: #fff; }
+.account-avatar { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: #6d4acf; font-size: 10px; font-weight: 900; letter-spacing: .03em; flex: 0 0 auto; }
+.account-copy { display: grid; line-height: 1.15; text-align: left; }
+.account-copy strong { font-size: 10px; text-transform: uppercase; letter-spacing: .08em; }
+.account-copy small { margin-top: 3px; color: #aaa9a4; font-size: 9px; letter-spacing: .02em; text-transform: none; }
+.nav-tab.nav-right-start { margin-left: auto; }
+.page-heading { align-items: flex-start; }
+.portfolio-table td:last-child { text-align: center; vertical-align: middle; }
+.portfolio-table th:last-child { text-align: center; }
+.portfolio-table td:last-child .button { width: 118px; margin: 0 auto; min-height: 32px; padding: 6px 8px; line-height: 1.15; white-space: normal; justify-content: center; }
+.portfolio-table td:last-child .button svg { flex: 0 0 auto; }
+.ai-insights-card, .impact-analysis-card { scroll-margin-top: 112px; }
+.analysis-status { color: var(--muted); font-size: 9px; white-space: nowrap; }
+.analysis-status strong { color: var(--ink); text-transform: uppercase; letter-spacing: .06em; }
+.impact-analysis-body { padding: 16px; }
+.main-development { padding: 1px 2px 10px; }
+.main-development h3 { margin: 2px 0 5px; font-family: var(--font-serif); font-size: 17px; line-height: 1.22; letter-spacing: -.02em; }
+.main-development > p:not(.eyebrow) { max-width: 1220px; margin: 0; color: #343630; font-size: 10.5px; line-height: 1.5; }
+.evidence-link { display: inline-flex; align-items: center; gap: 4px; margin-top: 5px; color: var(--teal-dark); font-size: 9.5px; font-weight: 850; text-decoration: none; }
+.evidence-link:hover { text-decoration: underline; }
+.evidence-link .inline-icon { width: 11px; height: 11px; }
+.impact-analysis-card .impact-grid { margin-top: 0; }
+.analysis-triad { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 10px; padding-top: 2px; }
+.analysis-list header { display: flex; align-items: center; gap: 6px; margin-bottom: 5px; }
+.analysis-list header svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.analysis-list.risks header { color: var(--red); }
+.analysis-list.opportunities header { color: var(--teal-dark); }
+.analysis-list.watch header { color: #455f73; }
+.analysis-list h3 { margin: 0; font-size: 8.5px; text-transform: uppercase; letter-spacing: .12em; }
+.analysis-list ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.analysis-list li { display: grid; grid-template-columns: 6px minmax(0, 1fr); gap: 6px; align-items: start; }
+.analysis-bullet { width: 4px; height: 4px; margin-top: 5px; border-radius: 50%; background: currentColor; }
+.analysis-list.risks { color: var(--red); }
+.analysis-list.opportunities { color: var(--teal-dark); }
+.analysis-list.watch { color: #455f73; }
+.analysis-list a { color: var(--ink); font-size: 9.5px; font-weight: 800; line-height: 1.35; text-decoration: none; }
+.analysis-list a:hover { color: var(--teal-dark); text-decoration: underline; }
+.analysis-linkish { color: var(--ink); font-size: 9.5px; font-weight: 800; line-height: 1.35; }
+.analysis-list p { margin: 2px 0 0; color: #3f413b; font-size: 8.5px; line-height: 1.4; }
+.impact-analysis-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 10.5px; }
+.impact-analysis-footer strong { color: var(--ink); font-weight: 700; }
+.impact-analysis-footer .footer-dot { color: #18a78f; font-weight: 900; }
+.sentiment-mix-card .card-header { align-items: center; }
+.sentiment-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+.sentiment-mix-body { padding: 5px 11px 7px; }
+.sentiment-summary-flat { margin-bottom: 4px; grid-template-columns: repeat(3, 1fr); }
+.sentiment-summary-flat .sentiment-stat { padding: 0; border: 0; background: transparent; border-radius: 0; }
+.sentiment-summary-flat .sentiment-stat .label { font-size: 7.5px; }
+.sentiment-summary-flat .sentiment-stat .value { font-size: 13px; }
+.sentiment-mix-bar { display: flex; width: 100%; height: 8px; overflow: hidden; border-radius: 4px; background: #ece9df; }
+.sentiment-mix-bar span { min-width: 0; display: grid; place-items: center; color: #fff; font-size: 6.5px; font-weight: 900; letter-spacing: .06em; }
+.sentiment-mix-bar .positive { background: var(--green); }
+.sentiment-mix-bar .negative { background: var(--red); }
+.sentiment-mix-bar .neutral { background: #a7a398; }
+.sentiment-mix-labels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 2px; color: var(--muted); font-size: 7px; font-weight: 800; text-align: center; }
+.live-data-badge, .coverage-chip { display: none !important; }
+@media (max-width: 850px) {
+  .header-account { margin-left: auto; }
+  .account-copy strong { font-size: 9px; }
+  .account-copy small { font-size: 8px; }
+  .primary-nav { flex-wrap: nowrap; }
+  .nav-tab.nav-right-start { margin-left: 0; }
+  .analysis-triad { grid-template-columns: 1fr; }
+  .impact-analysis-footer { align-items: flex-start; flex-direction: column; }
+  .sentiment-controls { justify-content: flex-start; }
+}
+@media (max-width: 560px) {
+  .account-copy { display: none; }
+  .account-avatar { width: 28px; height: 28px; }
+}
+
+
+/* Final company filters and interactive chart legends */
+.monitor-filter-toolbar { align-items: flex-start; }
+.monitor-filter-stack { display: grid; gap: 10px; min-width: 0; flex: 1 1 920px; }
+.monitor-filter-row { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 10px; align-items: center; min-width: 0; }
+.monitor-company-pills { flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; padding: 1px 1px 5px; scrollbar-width: thin; scrollbar-color: #c7c0b1 transparent; }
+.monitor-company-pills .filter-pill { flex: 0 0 auto; }
+.monitor-manage-button { flex: 0 0 auto; }
+.legend-chip { appearance: none; cursor: pointer; color: var(--ink); font-family: inherit; transition: background .15s ease, color .15s ease, border-color .15s ease, opacity .15s ease, transform .15s ease; }
+.legend-chip:hover { border-color: var(--ink); transform: translateY(-1px); }
+.legend-chip.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+.legend-chip.inactive { opacity: .48; }
+.legend-chip:focus-visible, .filter-pill:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+@media (max-width: 850px) {
+  .monitor-filter-row { grid-template-columns: 1fr; gap: 6px; }
+  .monitor-manage-button { width: 100%; justify-content: center; }
+}
+
+
+/* V3 table, typography, empty-state, and dynamic-window contract */
+.table-scroll { width: 100%; overflow-x: hidden; }
+.data-table { width: 100%; min-width: 0; table-layout: fixed; }
+.signal-table-wrap { max-height: 520px; overflow-y: auto; overflow-x: hidden; }
+.signal-table { min-width: 0; table-layout: fixed; }
+.signal-table .signal-publisher { min-width: 0; white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; }
+.signal-table .signal-type { min-width: 0; white-space: normal; }
+.signal-table .signal-type .type-tag { max-width: 100%; white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; }
+
+.portfolio-table { table-layout: fixed; min-width: 0; width: 100%; }
+.portfolio-table th:nth-child(1),
+.portfolio-table td:nth-child(1) { width: 11%; }
+.portfolio-table th:nth-child(2),
+.portfolio-table td:nth-child(2) { width: 13%; }
+.portfolio-table th:nth-child(3),
+.portfolio-table td:nth-child(3) { width: 17%; }
+.portfolio-table th:nth-child(4),
+.portfolio-table td:nth-child(4) { width: 49%; }
+.portfolio-table th:nth-child(5),
+.portfolio-table td:nth-child(5) { width: 10%; }
+.portfolio-table th, .portfolio-table td { min-width: 0; }
+.portfolio-table .company-cell { min-width: 0; gap: 6px; }
+.portfolio-table .company-cell .logo-box { width: 30px; height: 30px; }
+.portfolio-table .entity-name { font-size: 10.5px; overflow-wrap: anywhere; }
+.portfolio-table .entity-meta { font-size: 8px; line-height: 1.2; overflow-wrap: anywhere; }
+.portfolio-table .firmographics-cell { min-width: 0; max-width: none; padding-right: 8px; padding-top: 8px; }
+.portfolio-table .firm-bullets li { font-size: 9px; line-height: 1.25; padding-left: 8px; }
+.portfolio-table .mini-chart { width: 100%; max-width: 190px; height: 62px; }
+.portfolio-table .news-list { min-width: 0; width: 100%; gap: 5px; }
+.portfolio-table .news-list li { min-width: 0; white-space: nowrap; gap: 5px; }
+.portfolio-table .news-list time { width: 38px; font-size: 8.5px; }
+.portfolio-table .news-list .news-type-tag {
+  max-width: 150px;
+  overflow: visible;
+  text-overflow: clip;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.2;
+  flex: 0 1 auto;
+}
+.portfolio-table .news-list a { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.portfolio-table td:last-child .button { width: 100%; max-width: 112px; min-width: 0; }
+
+/* Deep-dive typography is intentionally one UI family; hierarchy comes from size/weight. */
+.deep-layout,
+.deep-layout button,
+.deep-layout input,
+.deep-layout select,
+.deep-layout textarea { font-family: var(--font-sans); }
+.deep-layout .main-development h3,
+.deep-layout .impact-card h3 { font-family: var(--font-sans); font-weight: 800; letter-spacing: -0.01em; }
+.deep-layout .main-development h3 { font-size: 15.5px; line-height: 1.25; }
+.deep-layout .impact-card h3 { font-size: 12.5px; line-height: 1.3; }
+.deep-layout .impact-card p,
+.deep-layout .main-development > p:not(.eyebrow) { font-size: 10.5px; line-height: 1.45; }
+.analysis-list li.analysis-empty {
+  display: block;
+  padding: 1px 0;
+  color: var(--muted);
+  font-size: 9.5px;
+  line-height: 1.35;
+  white-space: normal;
+}
+
+@media (max-width: 850px) {
+  .portfolio-table th, .portfolio-table td { padding-left: 5px; padding-right: 5px; }
+  .portfolio-table .news-list .news-type-tag { max-width: 110px; }
+  .portfolio-table td:last-child .button { font-size: 8px; padding: 5px 4px; }
+  .signal-table th, .signal-table td { padding-left: 5px; padding-right: 5px; overflow-wrap: anywhere; }
+}
+
+
+/* Fixed v6 additions: source labels, compact table columns, coverage cards. */
+.signal-table.without-company .signal-date-head {width: 11%;}
+.signal-table.without-company .signal-headline-head,.signal-table.without-company .signal-headline {width: 40%;}
+.signal-table.without-company .signal-publisher-head,.signal-table.without-company .signal-publisher {width: 15%;}
+.signal-table.without-company .signal-type-head,.signal-table.without-company .signal-type {width: 18%;}
+.signal-table.without-company .signal-sentiment-head,.signal-table.without-company .signal-impact-head {width: 8%;}
+.signal-table.with-company .signal-company-head {width: 12%;}
+.signal-table .signal-headline,.signal-table .signal-company-name {overflow-wrap:anywhere;}
+.signal-company-name .entity-name {font-size:11px;}
+.signal-table .sentiment-badge,.signal-table .impact-tag {white-space:normal; overflow-wrap:anywhere;}
+.sentiment-badge.unscored,.impact-tag.unscored {background:#eef1f4;color:#576774;}
+.recent-headline {display:flex;gap:5px;align-items:center;min-width:0;flex:1 1 0;overflow:hidden;}
+.recent-headline a,.recent-headline .unlinked-source {display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px;font-weight:650;}
+.linkedin-source {font-size:8px;font-weight:750;color:#315c82;background:#e9eff5;border:1px solid #d4e0eb;border-radius:3px;padding:1px 3px;flex:none;}
+.coverage-detail-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:12px 14px 0;align-items:stretch;}
+.coverage-detail-card {border:1px solid var(--rule);border-radius:7px;overflow:hidden;min-width:0;background:var(--card);}
+.coverage-detail-card h3 {margin:0;background:var(--card-muted);padding:9px 11px;border-bottom:1px solid var(--rule);font-size:11.5px;font-weight:750;}
+.coverage-detail-card ul,.exclusion-list {margin:0;padding:10px 12px 10px 25px;display:grid;gap:5px;font-size:11px;line-height:1.45;overflow-wrap:anywhere;}
+.coverage-detail-footer {font-size:10px;color:var(--muted);padding:8px 14px 11px;margin:0;}
+@media(max-width:850px){.coverage-detail-grid{grid-template-columns:1fr;}.signal-table.without-company .signal-headline-head,.signal-table.without-company .signal-headline{width:36%;}.signal-table.without-company .signal-publisher-head,.signal-table.without-company .signal-publisher{width:15%;}.signal-table.without-company .signal-type-head,.signal-table.without-company .signal-type{width:18%;}.signal-table.without-company .signal-sentiment-head,.signal-table.without-company .signal-impact-head{width:10%;}}
+
+</style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand-block">
+      <button class="brand" data-route="monitor" aria-label="akta.pro — Portfolio Signal">
+        <img class="brand-logo-img" src="data:image/png;base64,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" alt="akta.pro" />
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-subtitle">Portfolio Signal</span>
+      </button>
+    </div>
+  </header>
+
+  <nav class="primary-nav" aria-label="Dashboard sections">
+    <button class="nav-tab active" data-route="monitor">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h2m2-4v8m4-11v14m4-10v6m4-3h2"/></svg>
+      Portfolio Monitor
+    </button>
+    <button class="nav-tab" data-route="deep-dive">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      PortCo Deep Dive
+    </button>
+    <button class="nav-tab" data-route="methodology" aria-label="Methodology &amp; Coverage">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6m-6 4h6m-6 4h4"/></svg>
+      Methodology &amp; Coverage
+    </button>
+    <button class="nav-tab nav-right-start" data-route="signals">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l2-6 4 12 2-6h6"/></svg>
+      All Signals
+    </button>
+  </nav>
+
+  <main id="app" class="app-main" aria-live="polite"></main>
+
+  <div id="chartTooltip" class="chart-tooltip" role="tooltip" hidden></div>
+
+  <template id="loadingTemplate">
+    <section class="loading-state">
+      <div class="loading-spinner"></div>
+      <h1>Loading portfolio signals…</h1>
+      <p>Loading portfolio companies, charts, insights, and source signals.</p>
+    </section>
+  </template>
+
+  <script id="dashboardData" type="application/json">
+/* POPULATE_DATA_HERE */
+</script>
+  <script>
+/*
+  Portfolio Signal dashboard structure prototype.
+  Data source: ./data/dashboard_data.json
+  Replace that JSON later; the UI and interactions do not depend on a backend.
+*/
+
+const app = document.getElementById("app");
+const tooltip = document.getElementById("chartTooltip");
+const manageModal = document.getElementById("manageModal");
+const manageModalBody = document.getElementById("manageModalBody");
+const activeScopeText = document.getElementById("activeScopeText");
+
+let DATA = null;
+
+// Signal types treated as "no meaningful category" — excluded from curated views
+// (Recent News, Top Positive/Negative, Impact Analysis) but kept in the full log.
+const GENERIC_TYPES = new Set(["Product & Category"]);
+let companyById = new Map();
+let windowEndDate = new Date();
+
+const state = {
+  route: "monitor",
+  monitor: { windowDays: null, bucket: "weekly", segment: "company", scope: "all", companyId: "all", legendFilter: null },
+  deep: { windowDays: null, bucket: "weekly", segment: "newsType", scope: "all", companyId: null, legendFilter: null, search: "", type: "all", sentiment: "all", impact: "all", tableLimit: 250 },
+  signals: { windowDays: null, bucket: "weekly", segment: "company", scope: "all", companyId: "all", legendFilter: null, search: "", type: "all", sentiment: "all", impact: "all", tableLimit: 300 },
+};
+
+const COMPANY_PALETTE = ["#18a78f", "#3c78b5", "#8351b3", "#edae36", "#c64034", "#71513d", "#0f1b30", "#7d8b99", "#d46f4c"];
+const CATEGORY_PALETTE = ["#29b49b", "#9a67d5", "#de7954", "#455f73", "#8698a8", "#5597e8", "#b0b8c2", "#60bd91", "#e9a638", "#6f45d6", "#e84a55"];
+const SENTIMENT_COLORS = { Positive: "#2f9a59", Negative: "#c64034", Neutral: "#a7a398", Unscored: "#56779c" };
+
+function icon(name, className = "") {
+  const paths = {
+    activity: '<path d="M3 12h4l2-6 4 12 2-6h6"/>',
+    building: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h2m4 0h2M8 11h2m4 0h2M8 15h2m4 0h2M9 21v-3h6v3"/>',
+    alert: '<path d="M12 3 2.8 19h18.4L12 3Z"/><path d="M12 9v4m0 3h.01"/>',
+    trend: '<path d="m3 17 6-6 4 4 8-9"/><path d="M15 6h6v6"/>',
+    search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
+    eye: '<path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="2.5"/>',
+    arrow: '<path d="M5 12h14m-5-5 5 5-5 5"/>',
+    sparkles: '<path d="m12 3 1.4 3.6L17 8l-3.6 1.4L12 13l-1.4-3.6L7 8l3.6-1.4L12 3Zm6 10 .9 2.1L21 16l-2.1.9L18 20l-.9-2.1L15 16l2.1-.9L18 13ZM5 14l1.1 2.9L9 18l-2.9 1.1L5 22l-1.1-2.9L1 18l2.9-1.1L5 14Z"/>',
+    binoculars: '<path d="M7 4h3l1 6-3 10H3l2-10 2-6Zm10 0h-3l-1 6 3 10h5l-2-10-2-6Z"/><path d="M10 10h4M3 20h5m8 0h5"/>',
+    up: '<path d="m5 15 7-7 7 7"/>',
+    down: '<path d="m5 9 7 7 7-7"/>',
+    check: '<path d="m5 12 4 4L19 6"/>',
+    external: '<path d="M14 4h6v6M20 4l-9 9"/><path d="M18 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6"/>',
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm8-2a3 3 0 0 1 0 6m5 6v-2a4 4 0 0 0-3-3.87"/>',
+  };
+  return `<svg class="${className}" viewBox="0 0 24 24" aria-hidden="true">${paths[name] || paths.activity}</svg>`;
+}
+
+function escapeHtml(value) {
+  return String(value ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#039;");
+}
+
+function formatNumber(value) {
+  return new Intl.NumberFormat("en-US").format(Math.round(value || 0));
+}
+
+function titleCase(value) {
+  return String(value || "").replace(/([a-z])([A-Z])/g, "$1 $2").replace(/\b\w/g, (m) => m.toUpperCase());
+}
+
+function formatDate(iso, includeYear = false) {
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return "—";
+  return d.toLocaleDateString("en-US", { month: "short", day: "numeric", ...(includeYear ? { year: "numeric" } : {}), timeZone: "UTC" });
+}
+
+function formatTime(iso) {
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return "";
+  return d.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "UTC" }) + " UTC";
+}
+
+function slugClass(value) {
+  return String(value || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+}
+
+function getFilteredCompanies(prefix = "monitor") {
+  const cfg = state[prefix] || {};
+  const companyId = cfg.companyId || "all";
+  return companyId === "all" ? DATA.companies : DATA.companies.filter((c) => c.id === companyId);
+}
+
+function companyMatchesFilter(companyId, filterId = "all") {
+  return !filterId || filterId === "all" || companyId === filterId;
+}
+
+
+function safeLogoUrl(value) {
+  if (typeof value !== "string" || /[\u0000-\u001f\u007f]/.test(value)) return "";
+  try {
+    const url = new URL(value);
+    return ["https:", "http:"].includes(url.protocol) && url.hostname && !url.username && !url.password ? value.trim() : "";
+  } catch (_) { return ""; }
+}
+
+function companyLogo(company, extraClass = "") {
+  const primary = safeLogoUrl(company.logoUrl);
+  const secondary = safeLogoUrl(company.faviconUrl);
+  if (!primary && !secondary) {
+    return `<span class="logo-box ${extraClass}" style="background:${company.logoColor}">${escapeHtml(company.logoText)}</span>`;
+  }
+  const src = escapeHtml(primary || secondary);
+  const fallbackAttr = primary && secondary && primary !== secondary ? ` data-fallback="${escapeHtml(secondary)}"` : "";
+  const textAttr = escapeHtml(company.logoText);
+  return `<span class="logo-box ${extraClass}" style="background:${company.logoColor}"><img src="${src}"${fallbackAttr} data-fallback-text="${textAttr}" alt="${escapeHtml(company.name)} logo" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="handleLogoError(this)"></span>`;
+}
+
+// Two-step logo fallback: real logo -> favicon -> initials. Kept as a named
+// function (rather than inline JS) so escaped names/URLs never have to be
+// re-embedded as nested quoted strings inside an onerror attribute.
+function handleLogoError(img) {
+  if (img.dataset.fallback) {
+    const next = img.dataset.fallback;
+    delete img.dataset.fallback;
+    img.src = next;
+    return;
+  }
+  const span = document.createElement("span");
+  span.className = "logo-fallback-text";
+  span.textContent = img.dataset.fallbackText || "?";
+  img.replaceWith(span);
+}
+
+
+function activeWindowDays(value = null) {
+  const candidate = Number(value ?? DATA?.meta?.defaultWindowDays ?? 30);
+  return Number.isFinite(candidate) && candidate > 0 ? Math.floor(candidate) : 30;
+}
+
+function parseUtcDateOnly(value) {
+  if (!value) return null;
+  const d = new Date(`${String(value).slice(0, 10)}T00:00:00Z`);
+  return Number.isNaN(d.getTime()) ? null : d;
+}
+
+function dateFloor(days = null) {
+  const resolvedDays = activeWindowDays(days);
+  const end = new Date(windowEndDate);
+  end.setUTCHours(0, 0, 0, 0);
+  return new Date(end.getTime() - (resolvedDays - 1) * 86400000);
+}
+
+function signalRecords({ companyId = null, companyFilter = "all", windowDays = null, scope = "all" } = {}) {
+  const floor = dateFloor(windowDays);
+  return DATA.signals.filter((s) => {
+    const companyVisible = companyId ? s.companyId === companyId : companyMatchesFilter(s.companyId, companyFilter);
+    if (!companyVisible) return false;
+    if (new Date(`${s.date}T00:00:00Z`) < floor) return false;
+    if (scope === "company" && s.sourceType !== "Company") return false;
+    if (scope === "competitor" && s.sourceType !== "Competitor") return false;
+    return true;
+  });
+}
+
+function newsRecords({ companyId = null, companyFilter = "all", windowDays = null, scope = "all" } = {}) {
+  const floor = dateFloor(windowDays);
+  return DATA.news.filter((n) => {
+    const companyVisible = companyId ? n.companyId === companyId : companyMatchesFilter(n.companyId, companyFilter);
+    if (!companyVisible) return false;
+    if (new Date(n.publishedAt) < floor) return false;
+    if (scope === "company" && n.sourceType !== "Company") return false;
+    if (scope === "competitor" && n.sourceType !== "Competitor") return false;
+    return true;
+  });
+}
+
+function bucketKey(dateIso, bucket) {
+  const d = new Date(`${dateIso.slice(0, 10)}T00:00:00Z`);
+  if (bucket === "daily") return d.toISOString().slice(0, 10);
+  if (bucket === "monthly") return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, "0")}-01`;
+  const day = d.getUTCDay();
+  const diff = day === 0 ? -6 : 1 - day;
+  d.setUTCDate(d.getUTCDate() + diff);
+  return d.toISOString().slice(0, 10);
+}
+
+function enumerateBuckets(windowDays, bucket) {
+  const start = dateFloor(windowDays);
+  start.setUTCHours(0, 0, 0, 0);
+  const end = new Date(windowEndDate);
+  end.setUTCHours(0, 0, 0, 0);
+  const out = [];
+  const seen = new Set();
+  const add = (key) => { if (!seen.has(key)) { seen.add(key); out.push(key); } };
+  if (bucket === "daily") {
+    for (let d = new Date(start); d <= end; d.setUTCDate(d.getUTCDate() + 1)) add(d.toISOString().slice(0, 10));
+  } else if (bucket === "weekly") {
+    const d = new Date(start);
+    const day = d.getUTCDay();
+    d.setUTCDate(d.getUTCDate() + (day === 0 ? -6 : 1 - day));
+    for (; d <= end; d.setUTCDate(d.getUTCDate() + 7)) add(d.toISOString().slice(0, 10));
+  } else {
+    const d = new Date(Date.UTC(start.getUTCFullYear(), start.getUTCMonth(), 1));
+    for (; d <= end; d.setUTCMonth(d.getUTCMonth() + 1)) add(d.toISOString().slice(0, 10));
+  }
+  return out;
+}
+
+function segmentLabel(record, segment) {
+  if (segment === "company") return companyById.get(record.companyId)?.name || "Unknown";
+  if (segment === "sentiment") return record.sentimentClass;
+  return record.newsType || "Other";
+}
+
+function segmentColor(label, segment, index) {
+  if (segment === "company") {
+    const company = DATA.companies.find((c) => c.name === label);
+    return company?.logoColor || COMPANY_PALETTE[index % COMPANY_PALETTE.length];
+  }
+  if (segment === "sentiment") return SENTIMENT_COLORS[label] || "#999";
+  return CATEGORY_PALETTE[index % CATEGORY_PALETTE.length];
+}
+
+function renderStackedBarChart(records, { windowDays, bucket, segment, height = 210, chartId = "chart", prefix = "", legendFilter = null }) {
+  const buckets = enumerateBuckets(windowDays, bucket);
+  const segmentSet = new Set(records.map((r) => segmentLabel(r, segment)));
+  const segments = [...segmentSet].sort((a, b) => a.localeCompare(b));
+  const activeLegend = legendFilter && legendFilter.segment === segment ? legendFilter.value : null;
+  const chartRecords = activeLegend ? records.filter((record) => segmentLabel(record, segment) === activeLegend) : records;
+  const rows = buckets.map((key) => {
+    const values = Object.fromEntries(segments.map((s) => [s, 0]));
+    for (const record of chartRecords) {
+      if (bucketKey(record.date, bucket) !== key) continue;
+      values[segmentLabel(record, segment)] += Number(record.count || 0);
+    }
+    return { key, values, total: Object.values(values).reduce((a, b) => a + b, 0) };
+  });
+  const actualMax = Math.max(1, ...rows.map((r) => r.total));
+  const tickStep = Math.max(1, Math.ceil(actualMax / 4));
+  const max = Math.ceil(actualMax / tickStep) * tickStep;
+  const W = 1000;
+  const H = height;
+  const margin = { top: 18, right: 12, bottom: 38, left: 48 };
+  const innerW = W - margin.left - margin.right;
+  const innerH = H - margin.top - margin.bottom;
+  const gap = Math.min(30, innerW / Math.max(1, rows.length) * 0.25);
+  const barW = Math.max(0.01, (innerW - gap * (rows.length - 1)) / Math.max(1, rows.length));
+  const labelStep = Math.max(1, Math.ceil(rows.length / 12));
+  const ticks = max / tickStep;
+  const grid = [];
+  for (let i = 0; i <= ticks; i++) {
+    const val = tickStep * i;
+    const y = margin.top + innerH - (val / max) * innerH;
+    grid.push(`<line class="grid-line" x1="${margin.left}" y1="${y}" x2="${W - margin.right}" y2="${y}"/><text x="${margin.left - 8}" y="${y + 3}" text-anchor="end">${formatNumber(val)}</text>`);
+  }
+  const bars = [];
+  rows.forEach((row, rowIndex) => {
+    const x = margin.left + rowIndex * (barW + gap);
+    let yCursor = margin.top + innerH;
+    segments.forEach((seg, segIndex) => {
+      const value = row.values[seg] || 0;
+      if (!value) return;
+      const h = (value / max) * innerH;
+      yCursor -= h;
+      const color = segmentColor(seg, segment, segIndex);
+      bars.push(`<rect class="chart-segment" x="${x.toFixed(2)}" y="${yCursor.toFixed(2)}" width="${barW.toFixed(2)}" height="${Math.max(1, h).toFixed(2)}" fill="${color}" data-tooltip-title="${escapeHtml(formatBucketLabel(row.key < DATA.meta.windowStart ? DATA.meta.windowStart : row.key, bucket))}" data-tooltip-body="${escapeHtml(seg)}|${formatNumber(value)} signals" data-tooltip-color="${color}"/>`);
+    });
+    if (rowIndex % labelStep === 0) bars.push(`<text x="${(x + barW / 2).toFixed(2)}" y="${H - 15}" text-anchor="middle">${escapeHtml(formatBucketLabel(row.key < DATA.meta.windowStart ? DATA.meta.windowStart : row.key, bucket))}</text>`);
+  });
+  const legend = segments.map((seg, i) => {
+    const selected = activeLegend === seg;
+    const dimmed = Boolean(activeLegend) && !selected;
+    return `<button type="button" class="legend-chip ${selected ? "active" : ""} ${dimmed ? "inactive" : ""}" data-action="chart-legend" data-prefix="${escapeHtml(prefix)}" data-segment="${escapeHtml(segment)}" data-value="${escapeHtml(seg)}" aria-pressed="${selected ? "true" : "false"}" title="${selected ? "Show all chart series" : `Show only ${escapeHtml(seg)}`}\"><span class="legend-dot" style="background:${segmentColor(seg, segment, i)}"></span>${escapeHtml(seg)}</button>`;
+  }).join("");
+  const empty = chartRecords.length === 0 ? `<div class="empty-state"><h3>No matching signals</h3><p>Change the company, source, or date filters.</p></div>` : "";
+  return `
+    <div class="chart-area ${height > 280 ? "large" : ""}">
+      ${empty || `<svg id="${chartId}" class="chart-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Signal volume chart">
+        ${grid.join("")}
+        <line class="axis-line" x1="${margin.left}" y1="${margin.top + innerH}" x2="${W - margin.right}" y2="${margin.top + innerH}"/>
+        ${bars.join("")}
+      </svg>`}
+    </div>
+    ${records.length ? `<div class="chart-legend" aria-label="Chart series filters">${legend}</div>` : ""}
+  `;
+}
+
+function formatBucketLabel(key, bucket) {
+  const d = new Date(`${key}T00:00:00Z`);
+  if (bucket === "monthly") return d.toLocaleDateString("en-US", { month: "short", year: "2-digit", timeZone: "UTC" });
+  return d.toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
+}
+
+function weightedSentimentPoints(companyId, windowDays = null) {
+  const records = signalRecords({ companyId, windowDays, scope: "all" }).filter((r) => r.sourceKind === "news" && r.sentimentClass !== "Unscored" && Number.isFinite(r.avgSentiment));
+  const map = new Map();
+  for (const r of records) {
+    const row = map.get(r.date) || { sum: 0, count: 0, mentions: 0 };
+    row.sum += Number(r.avgSentiment || 0) * Number(r.count || 0);
+    row.count += Number(r.count || 0);
+    row.mentions += Number(r.count || 0);
+    map.set(r.date, row);
+  }
+  return [...map.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([date, v]) => ({ date, score: v.count ? v.sum / v.count : 0, mentions: v.mentions }));
+}
+
+function renderSentimentSvg(companyId, { compact = false, windowDays = null } = {}) {
+  const points = weightedSentimentPoints(companyId, windowDays);
+  const W = compact ? 205 : 1000;
+  const H = compact ? 74 : 250;
+  const margin = compact ? { top: 7, right: 5, bottom: 7, left: 5 } : { top: 18, right: 18, bottom: 38, left: 48 };
+  const innerW = W - margin.left - margin.right;
+  const innerH = H - margin.top - margin.bottom;
+  if (!points.length) return `<svg viewBox="0 0 ${W} ${H}"><line class="baseline" x1="0" y1="${H / 2}" x2="${W}" y2="${H / 2}"/></svg>`;
+  const startTime = dateFloor(windowDays).getTime();
+  const duration = windowEndDate.getTime() - startTime;
+  const x = (i) => margin.left + (duration > 0 ? Math.max(0, Math.min(1, (new Date(points[i].date).getTime() - startTime) / duration)) * innerW : innerW / 2);
+  const y = (score) => margin.top + (1 - ((score + 1) / 2)) * innerH;
+  const path = points.map((p, i) => `${i === 0 ? "M" : "L"}${x(i).toFixed(2)},${y(p.score).toFixed(2)}`).join(" ");
+  const circles = points.map((p, i) => {
+    const cls = p.score >= 0 ? "positive" : "negative";
+    const direction = p.score > .08 ? "Positive" : p.score < -.08 ? "Negative" : "Mixed";
+    return `<circle class="sentiment-point ${cls}" cx="${x(i).toFixed(2)}" cy="${y(p.score).toFixed(2)}" r="${compact ? 3 : 5}" data-tooltip-title="${escapeHtml(formatDate(p.date))}" data-tooltip-body="Sentiment direction|${direction} · ${formatNumber(p.mentions)} mentions" data-tooltip-color="${SENTIMENT_COLORS[titleCase(cls)]}"/>`;
+  }).join("");
+  const axes = compact ? `<line class="zero" x1="${margin.left}" y1="${y(0)}" x2="${W - margin.right}" y2="${y(0)}"/>` : `
+    <line class="grid-line" x1="${margin.left}" y1="${y(.6)}" x2="${W - margin.right}" y2="${y(.6)}"/>
+    <line class="zero" x1="${margin.left}" y1="${y(0)}" x2="${W - margin.right}" y2="${y(0)}"/>
+    <line class="grid-line" x1="${margin.left}" y1="${y(-.6)}" x2="${W - margin.right}" y2="${y(-.6)}"/>
+    <text x="${margin.left - 8}" y="${y(.6) + 3}" text-anchor="end">+0.6</text>
+    <text x="${margin.left - 8}" y="${y(0) + 3}" text-anchor="end">0</text>
+    <text x="${margin.left - 8}" y="${y(-.6) + 3}" text-anchor="end">-0.6</text>
+    <text x="${margin.left}" y="${H - 12}">${escapeHtml(formatDate(points[0].date))}</text>
+    <text x="${W - margin.right}" y="${H - 12}" text-anchor="end">${escapeHtml(formatDate(points.at(-1).date))}</text>
+  `;
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Sentiment timeline">${axes}<path class="sentiment-line" d="${path}"/>${circles}</svg>`;
+}
+
+function sentimentStats(companyId, windowDays = null, scope = "all") {
+  const news = uniqueNews(newsRecords({ companyId, windowDays, scope })).filter((n) => n.sourceKind === "news");
+  const stats = { Positive: 0, Negative: 0, Neutral: 0, Unscored: 0, total: 0 };
+  for (const n of news) {
+    if (!["Positive", "Negative", "Neutral"].includes(n.sentimentClass)) { stats.Unscored += 1; continue; }
+    stats[n.sentimentClass] = (stats[n.sentimentClass] || 0) + 1;
+    stats.total += 1;
+  }
+  return stats;
+}
+
+function splitBar(stats) {
+  const total = Math.max(1, stats.total);
+  return `
+    <div class="split-bar">
+      <span style="width:${stats.Positive / total * 100}%;background:${SENTIMENT_COLORS.Positive}"></span>
+      <span style="width:${stats.Negative / total * 100}%;background:${SENTIMENT_COLORS.Negative}"></span>
+      <span style="width:${stats.Neutral / total * 100}%;background:${SENTIMENT_COLORS.Neutral}"></span>
+    </div>
+    <div class="split-rows">
+      <div class="split-row positive"><span>Positive</span><span class="value">+${formatNumber(stats.Positive)}</span></div>
+      <div class="split-row negative"><span>Negative</span><span class="value">-${formatNumber(stats.Negative)}</span></div>
+      <div class="split-row neutral"><span>Neutral</span><span class="value">${formatNumber(stats.Neutral)}</span></div>
+    </div>`;
+}
+
+function filterControls(prefix, cfg, { allowCompanySegment = true } = {}) {
+  const segmentButtons = [
+    ...(allowCompanySegment ? [{ value: "company", label: "Company" }] : []),
+    { value: "newsType", label: "Signal type" },
+    { value: "sentiment", label: "Sentiment" },
+  ];
+  return `
+    <div class="chart-controls">
+      <div class="chart-control-set"><span class="control-caption">Bucket</span>${dropdown(prefix, "bucket", [{value:"daily",label:"Daily"},{value:"weekly",label:"Weekly"},{value:"monthly",label:"Monthly"}], cfg.bucket)}</div>
+      <div class="chart-control-set"><span class="control-caption">Segment by</span>${dropdown(prefix, "segment", segmentButtons, cfg.segment)}</div>
+    </div>`;
+}
+
+function dropdown(prefix, key, options, active) {
+  return `<select class="select-control chart-dropdown" data-dropdown-prefix="${prefix}" data-dropdown-key="${key}" aria-label="${escapeHtml(key)}">${options.map((o) => `<option value="${o.value}" ${String(o.value) === String(active) ? "selected" : ""}>${escapeHtml(o.label)}</option>`).join("")}</select>`;
+}
+
+function segmented(prefix, key, options, active) {
+  return `<div class="segmented">${options.map((o) => `<button type="button" class="${String(o.value) === String(active) ? "active" : ""}" data-action="set-filter" data-prefix="${prefix}" data-key="${key}" data-value="${o.value}">${escapeHtml(o.label)}</button>`).join("")}</div>`;
+}
+
+function pageHeading(title, subtitle) {
+  const badge = DATA.meta.isDemo ? '<span class="demo-badge">Structure preview · synthetic data</span>' : '';
+  return `<div class="page-heading"><div><h1>${escapeHtml(title)}</h1><p>${escapeHtml(subtitle)}</p></div>${badge}</div>`;
+}
+
+function prototypeNote() {
+  return DATA.meta.isDemo ? `<div class="prototype-note"><strong>Prototype structure:</strong> charts, filters, company selection, deep-dive links, source links, and tables are functional. Replace <code>data/dashboard_data.json</code> with the real export next.</div>` : "";
+}
+
+function renderMonitor() {
+  const companies = getFilteredCompanies("monitor");
+  const records = signalRecords({ companyFilter: state.monitor.companyId, windowDays: state.monitor.windowDays, scope: state.monitor.scope });
+  const totalSignals = records.reduce((sum, r) => sum + Number(r.count || 0), 0);
+  const windowNews = uniqueNews(newsRecords({ companyFilter: state.monitor.companyId, windowDays: state.monitor.windowDays, scope: state.monitor.scope }));
+  const totalArticles = windowNews.length;
+  const newsCount = windowNews.filter(n => n.sourceKind === "news").length;
+  const socialCount = totalArticles - newsCount;
+  const positive = windowNews.filter((n) => n.sentimentClass === "Positive").length;
+  const negative = windowNews.filter((n) => n.sentimentClass === "Negative").length;
+  const neutral = windowNews.filter((n) => n.sentimentClass === "Neutral").length;
+  const classifiedNewsCount = positive + negative + neutral;
+  const highImpact = windowNews.filter((n) => n.impact === "High").length;
+  const critical = windowNews.filter((n) => n.impact === "High" && n.sentimentClass === "Negative").length;
+  const upside = windowNews.filter((n) => n.impact === "High" && n.sentimentClass === "Positive").length;
+  const publishers = new Set(windowNews.map((n) => n.publisher).filter(Boolean)).size;
+  const signalTypes = new Set(windowNews.map((n) => n.newsType).filter(Boolean)).size;
+  const requestedStart = parseUtcDateOnly(DATA.meta.windowStart);
+  const requestedEnd = parseUtcDateOnly(DATA.meta.windowEnd);
+  const fmtRange = (d) => d ? d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }) : "";
+  const dateRangeLabel = requestedStart && requestedEnd ? `${fmtRange(requestedStart)} → ${fmtRange(requestedEnd)}` : `${state.monitor.windowDays} days`;
+  const filterCompanies = DATA.companies;
+  const allFilterCompaniesSelected = state.monitor.companyId === "all";
+  app.innerHTML = `<section class="page">
+    ${pageHeading("Portfolio statistics", `${companies.length} tracked PortCos · ${dateRangeLabel}`)}
+    ${prototypeNote()}
+
+    <section class="coverage-strip">
+      <div class="coverage-chip"><span class="coverage-icon">${icon("clock")}</span><div><div class="coverage-label">Analysis window</div><div class="coverage-value">${state.monitor.windowDays} days · ${escapeHtml(dateRangeLabel)}</div></div></div>
+      <div class="coverage-chip"><span class="coverage-icon">${icon("building")}</span><div><div class="coverage-label">Portfolio coverage</div><div class="coverage-value">${companies.length} PortCos</div></div></div>
+      <div class="coverage-chip"><span class="coverage-icon">${icon("activity")}</span><div><div class="coverage-label">Sources</div><div class="coverage-value">${publishers} publishers · ${signalTypes} signal types</div></div></div>
+    </section>
+
+    <section class="kpi-summary-row kpi-summary-row-5">
+      ${kpiCard("activity", "teal", "Total signals", totalArticles, `${newsCount} news · ${socialCount} LinkedIn`)}
+      ${kpiCard("trend", "green", "Positive news", positive, `${classifiedNewsCount ? Math.round(positive/classifiedNewsCount*100) + "% of classified news" : "No news scored"}`)}
+      ${kpiCard("alert", "red", "Negative news", negative, `${classifiedNewsCount ? Math.round(negative/classifiedNewsCount*100) + "% of classified news" : "No news scored"}`)}
+      ${kpiCard("trend", "orange", "High-impact upside", upside, `news · positive + high impact`)}
+      ${kpiCard("alert", "red", "Critical risks", critical, `news · negative + high impact`)}
+    </section>
+
+    <section class="card toolbar-card">
+      <div class="toolbar monitor-filter-toolbar">
+        <div class="monitor-filter-stack">
+          <div class="monitor-filter-row">
+            <span class="toolbar-label">Company filter</span>
+            <select id="monitorCompanySelect" class="select-control filter-select" aria-label="Filter by company">
+              <option value="all" ${allFilterCompaniesSelected ? "selected" : ""}>All companies</option>
+              ${filterCompanies.map((company) => `<option value="${company.id}" ${state.monitor.companyId === company.id ? "selected" : ""}>${escapeHtml(company.name)}</option>`).join("")}
+            </select>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="card chart-card">
+      <header class="card-header">
+        <div class="card-title-wrap"><p class="eyebrow">Signal volume · last ${state.monitor.windowDays} days</p><h2 class="card-title">Cross-portfolio pulse</h2><p class="card-subtitle">${formatNumber(totalArticles)} signals plotted</p></div>
+        ${filterControls("monitor", state.monitor)}
+      </header>
+      <div class="card-body">${renderStackedBarChart(records, { ...state.monitor, prefix: "monitor", chartId: "monitorChart" })}</div>
+    </section>
+
+    <section class="card table-card">
+      <header class="card-header compact"><div><p class="eyebrow">Company monitoring</p><h2 class="card-title">Portfolio sentiment overview</h2></div><span class="card-subtitle">News sentiment trend · latest developments</span></header>
+      <div class="table-scroll">
+        <table class="data-table portfolio-table">
+          <thead><tr><th>Company</th><th>Firmographics</th><th>Sentiment timeline</th><th>Recent signals</th><th>Actions</th></tr></thead>
+          <tbody>${companies.map(renderMonitorCompanyRow).join("") || `<tr><td colspan="5">${emptyInline("No PortCos selected")}</td></tr>`}</tbody>
+        </table>
+      </div>
+    </section>
+
+  </section>`;
+}
+
+function kpiCard(iconName, color, label, value, sublabel = "") {
+  return `<div class="kpi-card"><span class="kpi-icon ${color}">${icon(iconName)}</span><div class="kpi-body"><div class="kpi-label">${escapeHtml(label)}</div><div class="kpi-value">${formatNumber(value)}</div>${sublabel ? `<div class="kpi-sublabel">${escapeHtml(sublabel)}</div>` : ""}</div></div>`;
+}
+
+function renderMonitorCompanyRow(company) {
+  const eligible = newsRecords({ companyId: company.id, windowDays: state.monitor.windowDays, scope: state.monitor.scope }).filter(n => !GENERIC_TYPES.has(n.newsType));
+  const news = eligible.filter(n => n.sourceKind === "news").slice(0,5);
+  const recent = [...news, ...eligible.filter(n => n.sourceKind === "linkedin").slice(0,5-news.length)].sort((a,b) => b.publishedAt.localeCompare(a.publishedAt));
+  return `<tr>
+    <td><div class="company-cell">${companyLogo(company)}<div><div class="entity-name">${escapeHtml(company.name)}</div><div class="entity-meta">${escapeHtml(company.industry)}</div></div></div></td>
+    <td class="firmographics-cell">${firmographicsList(company)}</td>
+    <td><div class="mini-chart">${renderSentimentSvg(company.id, { compact: true, windowDays: state.monitor.windowDays })}</div></td>
+    <td>${recentNewsList(recent)}</td>
+    <td><button class="button secondary small" data-action="open-deep-dive" data-company-id="${company.id}">${icon("eye")} View deep dive</button></td>
+  </tr>`;
+}
+
+function normalizedHeadline(value) {
+  return String(value || "")
+    .toLowerCase()
+    .replace(/&amp;/g, " and ")
+    .replace(/(?:nasdaq|nyse|otc)\s*:\s*[a-z0-9.-]+/g, " ")
+    .replace(/\s+[|—–-]\s+(?:yahoo|reuters|bloomberg|forbes|benzinga|seeking alpha|the motley fool).*$/i, " ")
+    .replace(/[^a-z0-9]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function headlineSimilarity(a, b) {
+  const left = new Set(normalizedHeadline(a).split(" ").filter((word) => word.length > 2));
+  const right = new Set(normalizedHeadline(b).split(" ").filter((word) => word.length > 2));
+  if (!left.size || !right.size) return 0;
+  let overlap = 0;
+  left.forEach((word) => { if (right.has(word)) overlap += 1; });
+  return overlap / Math.max(left.size, right.size);
+}
+
+function uniqueNews(items, limit = Infinity) {
+  const seen = new Set();
+  return items.filter((item) => { if (seen.has(item.id)) return false; seen.add(item.id); return true; }).slice(0, limit);
+}
+
+const INSIGHT_STOP_WORDS = new Set([
+  "about","after","against","ahead","amid","among","and","are","around","as","at","back","be","been","before","behind","between","but","by","can","could","despite","down","during","for","from","gets","has","have","how","in","into","is","its","may","more","new","news","not","now","of","on","or","over","said","says","than","that","the","their","this","to","up","with","will","would",
+  "company","companies","stock","stocks","share","shares","market","markets","report","reports","update","analysis","investor","investors","business","industry","group","inc","corp","corporation","limited","plc"
+]);
+
+const INSIGHT_EVENT_ANCHORS = new Set([
+  "acquisition","acquire","analyst","bankruptcy","breach","buyback","buyout","capacity","class","contract","credit","cyber","dividend","downgrade","earnings","etf","export","factory","financing","funding","guidance","hack","investigation","launch","lawsuit","layoff","leveraged","litigation","merger","offering","outage","partnership","price","rating","recall","regulatory","restructuring","selloff","shortage","strike","tariff","upgrade","valuation"
+]);
+
+const INSIGHT_TOKEN_ALIASES = new Map([
+  ["etfs","etf"],["chips","chip"],["chipmaker","chip"],["chipmakers","chip"],["semiconductors","semiconductor"],
+  ["plummets","plunge"],["plummeted","plunge"],["plummeting","plunge"],["plunges","plunge"],["plunged","plunge"],
+  ["falls","fall"],["fallen","fall"],["fell","fall"],["falling","fall"],["drops","drop"],["dropped","drop"],["declines","decline"],["declined","decline"],
+  ["tumbles","tumble"],["tumbled","tumble"],["slumps","slump"],["slumped","slump"],["sinks","sink"],["sank","sink"],
+  ["routs","rout"],["crashes","crash"],["crashed","crash"],["hammered","selloff"],["wreck","selloff"],["wrecked","selloff"],
+  ["lawsuits","lawsuit"],["ratings","rating"],["upgrades","upgrade"],["downgrades","downgrade"],["forecasts","forecast"],
+  ["revisions","revision"],["raises","raise"],["raised","raise"],["launches","launch"],["launched","launch"]
+]);
+
+function normalizeInsightToken(word) {
+  const clean = String(word || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+  if (!clean) return "";
+  if (INSIGHT_TOKEN_ALIASES.has(clean)) return INSIGHT_TOKEN_ALIASES.get(clean);
+  if (clean.length > 5 && clean.endsWith("ies")) return `${clean.slice(0, -3)}y`;
+  if (clean.length > 5 && clean.endsWith("es")) return clean.slice(0, -2);
+  if (clean.length > 4 && clean.endsWith("s")) return clean.slice(0, -1);
+  return clean;
+}
+
+function insightCompanyTokens(item) {
+  const company = companyById.get(item?.companyId);
+  return new Set(normalizedHeadline(company?.name || "").split(" ").map(normalizeInsightToken).filter(Boolean));
+}
+
+function insightHeadlineTokens(item) {
+  const companyTokens = insightCompanyTokens(item);
+  return normalizedHeadline(item?.headline || "")
+    .split(" ")
+    .map(normalizeInsightToken)
+    .filter((word) => word.length > 2 && !INSIGHT_STOP_WORDS.has(word) && !companyTokens.has(word) && !/^\d+$/.test(word));
+}
+
+function insightPhraseSet(item) {
+  const tokens = insightHeadlineTokens(item);
+  const phrases = new Set();
+  for (let size = 2; size <= 3; size += 1) {
+    for (let index = 0; index <= tokens.length - size; index += 1) {
+      const slice = tokens.slice(index, index + size);
+      const hasAnchor = slice.some((token) => INSIGHT_EVENT_ANCHORS.has(token));
+      const hasDistinctiveToken = slice.some((token) => token.length >= 8);
+      if (!hasAnchor && !hasDistinctiveToken) continue;
+      const phrase = slice.join(" ");
+      if (["price target","market index","sector outlook","daily market","stock selloff"].includes(phrase)) continue;
+      phrases.add(phrase);
+    }
+  }
+  return phrases;
+}
+
+function insightConceptSet(item) {
+  const headline = normalizedHeadline(item?.headline || "");
+  const summary = normalizedHeadline(String(item?.summary || "").slice(0, 360));
+  const text = `${headline} ${summary}`;
+  const concepts = new Set();
+  const has = (pattern) => pattern.test(text);
+
+  const companyIndustry = normalizedHeadline(companyById.get(item?.companyId)?.industry || "");
+  const declinePattern = /\b(?:crash\w*|rout\w*|selloff|sell off|plung\w*|plummet\w*|fall\w*|declin\w*|tumbl\w*|slump\w*|sink\w*|drop\w*|hammer\w*|crater\w*|tank\w*)\b/;
+  const marketPattern = /\b(?:stocks?|shares?|markets?|kospi|index|indices|chips?|semiconductors?|memory|tech)\b/;
+
+  if (/\b(?:leveraged|single stock)\b.{0,35}\betf\b|\betf\b.{0,35}\b(?:leveraged|losses|curbs?)\b/.test(headline)) concepts.add("leveraged-etf");
+  if (/\b(?:kospi|south korea|south korean|korean|seoul)\b.{0,90}\b(?:crash\w*|rout\w*|selloff|sell off|plung\w*|plummet\w*|fall\w*|declin\w*|tumbl\w*|slump\w*|circuit breaker|trading halt)\b/.test(headline)) concepts.add("korea-market-rout");
+  if (/\b(?:chip|semiconductor|memory|ai|tech)\b.{0,80}\b(?:selloff|sell off|rout\w*|plung\w*|fall\w*|declin\w*|tumbl\w*|slump\w*|crash\w*|sink\w*|drop\w*|crater\w*|tank\w*)\b|\b(?:selloff|sell off|rout\w*|plung\w*|fall\w*|declin\w*|tumbl\w*|slump\w*|crash\w*|sink\w*|drop\w*|crater\w*|tank\w*)\b.{0,80}\b(?:chip|semiconductor|memory|ai|tech)\b/.test(headline)) concepts.add("chip-selloff");
+  if ((/\bchina\b/.test(headline) && /\b(?:competition|competitive|fear|threat|pressure)\b/.test(headline) && (/\b(?:chip|semiconductor|memory)\b/.test(headline) || /semiconductor|memory/.test(companyIndustry)))) concepts.add("china-chip-competition");
+  if (declinePattern.test(headline) && marketPattern.test(headline)) concepts.add("market-selloff");
+  if (has(/\b(?:earnings|revenue|profit|ebitda|eps|quarterly results|guidance|forecast)\b/)) concepts.add("earnings-guidance");
+  if (has(/\b(?:credit rating|moody s|fitch|s p rating|rating upgrade|rating downgrade)\b/)) concepts.add("credit-rating");
+  if (has(/\b(?:lawsuit|class action|litigation|legal proceeding|sued|fraud complaint)\b/)) concepts.add("litigation");
+  if (has(/\b(?:analyst upgrade|analyst downgrade|price target|buy rating|sell rating|overweight|underweight)\b/)) concepts.add("analyst-action");
+  if (has(/\b(?:acquisition|acquire|merger|takeover|buyout|bid for|deal to buy)\b/)) concepts.add("m-and-a");
+  if (has(/\b(?:funding round|capital raise|equity financing|raises? [0-9$]|investment round)\b/)) concepts.add("fundraising");
+  if (has(/\b(?:product launch|launches?|unveils?|introduces?|debut)\b/) && !declinePattern.test(headline)) concepts.add("product-launch");
+  if (has(/\b(?:partnership|collaboration|strategic alliance|supply agreement|long term contract)\b/)) concepts.add("partnership-contract");
+  if (has(/\b(?:layoff|job cuts?|workforce reduction|plant closure|facility closure|restructuring)\b/)) concepts.add("workforce-restructuring");
+  if (has(/\b(?:cyberattack|cybersecurity|data breach|hack|ransomware)\b/)) concepts.add("cybersecurity");
+  if (/\b(?:earthquake|seismic|quake|tremor)\b/.test(headline)) concepts.add("earthquake-disaster");
+  if (has(/\b(?:tariff|export control|regulatory|regulator|policy change|legislation|government probe)\b/)) concepts.add("policy-regulation");
+  if (has(/\b(?:dividend|share repurchase|stock repurchase|buyback)\b/)) concepts.add("capital-return");
+  if (has(/\b(?:factory|fab|production capacity|supply shortage|operations resume|production disruption)\b/)) concepts.add("operations-capacity");
+
+  // Specific corporate events outrank generic market-decline language. This prevents an earnings miss,
+  // lawsuit, ETF issue, or China-competition story from being collapsed into a broad selloff bucket.
+  const genericMarketConcepts = new Set(["market-selloff", "korea-market-rout", "chip-selloff"]);
+  const hasSpecificEvent = [...concepts].some((concept) => !genericMarketConcepts.has(concept));
+  if (hasSpecificEvent) genericMarketConcepts.forEach((concept) => concepts.delete(concept));
+  return concepts;
+}
+
+function insightTokenSet(item) {
+  const text = `${item?.headline || ""} ${String(item?.summary || "").slice(0, 420)}`;
+  const companyTokens = insightCompanyTokens(item);
+  return new Set(normalizedHeadline(text).split(" ").map(normalizeInsightToken).filter((word) => word.length > 3 && !INSIGHT_STOP_WORDS.has(word) && !companyTokens.has(word) && !/^\d+$/.test(word)));
+}
+
+function setOverlapScore(left, right) {
+  if (!left.size || !right.size) return 0;
+  let overlap = 0;
+  left.forEach((value) => { if (right.has(value)) overlap += 1; });
+  return overlap / Math.min(left.size, right.size);
+}
+
+function setsIntersect(left, right) {
+  if (!left.size || !right.size) return false;
+  for (const value of left) if (right.has(value)) return true;
+  return false;
+}
+
+function normalizedTopic(value) {
+  return normalizedHeadline(value).replace(/\b(?:releases?|revisions?|performance|events?|actions?|proceedings?|positioning|outlook|forecasts?)\b/g, "").trim();
+}
+
+function sameInsightTheme(a, b) {
+  if (!a || !b) return false;
+  if (a.groupId && b.groupId && String(a.groupId) === String(b.groupId)) return true;
+
+  const conceptsA = insightConceptSet(a);
+  const conceptsB = insightConceptSet(b);
+  if (setsIntersect(conceptsA, conceptsB)) return true;
+
+  const phrasesA = insightPhraseSet(a);
+  const phrasesB = insightPhraseSet(b);
+  if (setsIntersect(phrasesA, phrasesB)) return true;
+
+  const titleScore = headlineSimilarity(a.headline, b.headline);
+  if (titleScore >= 0.42) return true;
+
+  const contentScore = setOverlapScore(insightTokenSet(a), insightTokenSet(b));
+  if (contentScore >= 0.4) return true;
+
+  const categoryA = normalizedTopic(a.category);
+  const categoryB = normalizedTopic(b.category);
+  const sameCategory = categoryA && categoryA === categoryB;
+  if (sameCategory && (titleScore >= 0.16 || contentScore >= 0.2)) return true;
+
+  const tagsA = new Set((a.tags || []).map(normalizedTopic).filter(Boolean));
+  const tagsB = new Set((b.tags || []).map(normalizedTopic).filter(Boolean));
+  const tagScore = setOverlapScore(tagsA, tagsB);
+  if (tagScore >= 0.67 && (titleScore >= 0.12 || contentScore >= 0.18)) return true;
+
+  return false;
+}
+
+function diverseInsightNews(items, limit = 5) {
+  const exactUnique = uniqueNews(items);
+  const output = [];
+  const seenCategories = new Set();
+
+  // Pass 1: maximize both event-level and category-level diversity.
+  for (const item of exactUnique) {
+    const categoryKey = normalizedTopic(item.category || item.newsType);
+    const meaningfulCategory = categoryKey && categoryKey !== "others" && categoryKey !== "other";
+    if (meaningfulCategory && seenCategories.has(categoryKey)) continue;
+    if (output.some((selected) => sameInsightTheme(item, selected))) continue;
+    output.push(item);
+    if (meaningfulCategory) seenCategories.add(categoryKey);
+    if (output.length >= limit) return output;
+  }
+
+  // Pass 2: allow another category only when it is still a genuinely different development.
+  for (const item of exactUnique) {
+    if (output.includes(item)) continue;
+    if (output.some((selected) => sameInsightTheme(item, selected))) continue;
+    output.push(item);
+    if (output.length >= limit) break;
+  }
+  return output;
+}
+
+// Stable color per news category. Named categories get a fixed, legible
+// pair; anything unrecognized gets a deterministic hash-based color rather
+// than always falling back to the same gray, so new/unseen category labels
+// still read as distinct at a glance.
+const NEWS_TYPE_COLORS = {
+  "Product Launch": "#0f7567",
+  "Partnership": "#2f6fb0",
+  "Customer & Market": "#c1502b",
+  "Executive Move": "#7041a0",
+  "Operations": "#9b7b12",
+  "Competitive Landscape": "#b23a3a",
+  "Regulatory": "#5b6472",
+  "Expansion": "#268a4e",
+  "Funding": "#4c8c1f",
+};
+const NEWS_TYPE_FALLBACK_PALETTE = ["#0f7567", "#2f6fb0", "#c1502b", "#7041a0", "#9b7b12", "#b23a3a", "#268a4e", "#4c6b8a", "#8a5a3a", "#5a6b3a"];
+function newsTypeColor(type) {
+  const key = String(type || "").trim();
+  if (NEWS_TYPE_COLORS[key]) return NEWS_TYPE_COLORS[key];
+  let h = 0;
+  for (let i = 0; i < key.length; i++) h = (h * 31 + key.charCodeAt(i)) >>> 0;
+  return NEWS_TYPE_FALLBACK_PALETTE[h % NEWS_TYPE_FALLBACK_PALETTE.length];
+}
+function newsTypeTag(type, extraClass = "") {
+  const fg = newsTypeColor(type);
+  return `<span class="news-type-tag ${extraClass}" style="color:${fg};background:${fg}1a;border-color:${fg}33">${escapeHtml(type)}</span>`;
+}
+
+function sourceLink(n, label, className = "") {
+  const text = escapeHtml(label || n.headline || "");
+  return /^https?:\/\//i.test(n.url || "") ? `<a class="${className}" href="${escapeHtml(n.url)}" target="_blank" rel="noopener noreferrer" title="${text}">${text}</a>` : `<span class="${className} unlinked-source" title="Source link not provided">${text}</span>`;
+}
+function recentNewsList(items) {
+  if (!items.length) return `<span class="card-subtitle">No matching developments</span>`;
+  return `<ul class="news-list">${items.map((n) => `<li><time>${escapeHtml(formatDate(n.publishedAt))}</time><span class="news-bullet" style="background:${n.sentimentClass === "Negative" ? "#c64034" : n.sentimentClass === "Positive" ? "#18a78f" : "#a7a398"}"></span>${newsTypeTag(n.newsType)}<span class="recent-headline" title="${escapeHtml(n.headline)}">${n.sourceKind === "linkedin" ? '<span class="linkedin-source">LinkedIn</span>' : ''}${sourceLink(n,n.headline)}</span></li>`).join("")}</ul>`;
+}
+
+function coverageStatus(status) {
+  return ({ok:"Completed",partial:"Partial retrieval",restricted:"Access restricted",error:"Retrieval failed",not_required:"Not required"})[status] || "Not available";
+}
+function renderCoverage() {
+  const m = DATA.meta;
+  const omitted = m.excludedCompanies || [];
+  const allCompanies = [...DATA.companies, ...omitted.filter(c => c.coverage)];
+  const line = (label, value) => `<li><strong>${escapeHtml(label)}:</strong> ${escapeHtml(value)}</li>`;
+  const card = (title, items) => `<article class="coverage-detail-card"><h3>${escapeHtml(title)}</h3><ul>${items.join("")}</ul></article>`;
+  const notes = [];
+  const affected = allCompanies.filter(c => ["partial","restricted","error"].includes(c.coverage?.newsStatus) || ["partial","restricted","error"].includes(c.coverage?.socialStatus));
+  if (affected.length) notes.push(line("Coverage note", `Available records for ${affected.map(c=>c.name).join(", ")} are incomplete; metrics reflect the records shown.`));
+  if (omitted.length) notes.push(line("Company scope", `${omitted.map(c=>c.name).join(", ")} not included in signal views.`));
+  return `<section class="card coverage-detail" id="coverageLimits"><header class="card-header compact"><div><p class="eyebrow">Portfolio-wide analysis scope</p><h2 class="card-title">Methodology &amp; coverage</h2></div></header><div class="coverage-detail-grid">
+  ${card("Coverage", [line("Analysis period",`${m.defaultWindowDays} days`),line("Date range",`${m.windowStart} to ${m.windowEnd} (UTC)`),line("Portfolio",`${m.retainedCompanyCount} of ${m.requestedCompanyCount} requested companies represented`),line("Sources","akta.pro news and relevant LinkedIn company developments"),line("Signals",`${m.loadedNews} news + ${m.loadedSocial} LinkedIn`)])}
+  ${card("Signal selection", [line("Relevance","Company-specific developments within the selected period."),line("Selection","Duplicate stories and non-material updates are excluded; the overview highlights recent developments."),line("Source evidence","Each available source link opens the original article or post.")])}
+  ${card("Interpretation", [line("Sentiment","Source-classified news is positive, neutral or negative. Missing sentiment stays unscored and is excluded from sentiment metrics."),line("Impact","News grouped by relevance into high, medium or low impact."),line("LinkedIn","Where company news is limited or unavailable, 10–15 recent LinkedIn posts are reviewed, where available, to identify material developments. Company-reported updates are unscored and excluded from news sentiment metrics."),line("Scope","The dashboard reflects the selected available records, not every publication."),...notes])}</div><p class="coverage-detail-footer">Coverage reflects the full analysis period, independent of page filters. Request a new run to expand the analysis period or depth.</p></section>`;
+}
+function renderMethodology() {
+  app.innerHTML = `<section class="page">${pageHeading("Methodology & coverage", "Analysis scope, sources and interpretation")}${renderCoverage()}${renderExclusions()}</section>`;
+}
+function renderExclusions() {
+  const omitted = DATA.meta.excludedCompanies || [];
+  if(!omitted.length) return "";
+  return `<section class="card coverage-detail"><header class="card-header compact"><div><p class="eyebrow">Portfolio coverage</p><h2 class="card-title">Companies not included (${omitted.length})</h2></div></header><ul class="exclusion-list">${omitted.map(c=>`<li><strong>${escapeHtml(c.name)}</strong> — ${escapeHtml(c.reason)}${c.coverage ? ` · News: ${escapeHtml(coverageStatus(c.coverage.newsStatus))}; LinkedIn: ${escapeHtml(coverageStatus(c.coverage.socialStatus))}` : ""}</li>`).join("")}</ul></section>`;
+}
+
+function firmographicsList(company) {
+  const items = (company.firmographics || []).slice(0, 3);
+  if (!items.length) return `<span class="card-subtitle">No firmographics</span>`;
+  return `<ul class="firm-bullets">${items.map((f) => `<li>${escapeHtml(f)}</li>`).join("")}</ul>`;
+}
+
+function emptyInline(text) {
+  return `<div class="empty-state"><h3>${escapeHtml(text)}</h3><p>Use the company selector to change the active scope, or request a new run.</p></div>`;
+}
+
+function renderDeepDive() {
+  if (!state.deep.companyId || !companyById.has(state.deep.companyId)) state.deep.companyId = DATA.companies[0]?.id || null;
+  const company = companyById.get(state.deep.companyId);
+  if (!company) {
+    app.innerHTML = `<section class="page">${pageHeading("PortCo deep dive", "No selected company")}${emptyInline("No PortCo available")}</section>`;
+    return;
+  }
+  const records = signalRecords({ companyId: company.id, windowDays: state.deep.windowDays, scope: state.deep.scope });
+  const stats = sentimentStats(company.id, state.deep.windowDays, state.deep.scope);
+  const news = uniqueNews(newsRecords({ companyId: company.id, windowDays: state.deep.windowDays, scope: state.deep.scope }));
+  const deepSignalTypes = [...new Set(news.map((n) => n.newsType))].sort();
+  let filteredLogNews = [...news];
+  if (state.deep.type !== "all") filteredLogNews = filteredLogNews.filter((n) => n.newsType === state.deep.type);
+  if (state.deep.sentiment !== "all") filteredLogNews = filteredLogNews.filter((n) => n.sentimentClass === state.deep.sentiment);
+  if (state.deep.impact !== "all") filteredLogNews = filteredLogNews.filter((n) => n.impact === state.deep.impact);
+  const deepQuery = state.deep.search.trim().toLowerCase();
+  if (deepQuery) filteredLogNews = filteredLogNews.filter((n) => [n.headline, n.publisher, n.category, n.newsType, n.summary].some((v) => String(v || "").toLowerCase().includes(deepQuery)));
+  const rankNews = (a, b) => (b.rank || 0) - (a.rank || 0) || b.publishedAt.localeCompare(a.publishedAt);
+  const rankedNews = uniqueNews([...news].sort(rankNews));
+  const insightDays = activeWindowDays(state.deep.windowDays);
+  const insightRankedNews = rankedNews;
+  // isSubject: article is primarily about THIS portco.
+  // primaryCount 1 = sole primary subject; 2 = shared headliner (e.g., collaboration piece);
+  // >2 = industry roundup mentioning many companies — exclude from Top insights.
+  // `news` has already been filtered to the exact active canonical window; do
+  // not snap insights to a smaller/larger hardcoded preset.
+  const isSubject = (n) => (n.primaryCount || 1) <= 2 && !GENERIC_TYPES.has(n.newsType);
+  const isSoleSubject = (n) => (n.primaryCount || 1) === 1 && !GENERIC_TYPES.has(n.newsType);
+  // Prefer sole-subject positives; top up with shared-primary if we can't reach 3.
+  const pickTop = (pool, limit) => {
+    const sole = diverseInsightNews(pool.filter(isSoleSubject), limit);
+    if (sole.length >= limit) return sole;
+    const seen = new Set(sole.map((n) => n.id));
+    const shared = diverseInsightNews(pool.filter((n) => isSubject(n) && !seen.has(n.id)), limit - sole.length);
+    return [...sole, ...shared];
+  };
+  const positives = pickTop(insightRankedNews.filter((n) => n.sentimentClass === "Positive" && !n.suppressFromInsights && !GENERIC_TYPES.has(n.newsType)), 3);
+  const negatives = pickTop(insightRankedNews.filter((n) => n.sentimentClass === "Negative" && !n.suppressFromInsights && !GENERIC_TYPES.has(n.newsType)), 3);
+  const watchItems = uniqueNews(rankedNews.filter((n) => n.impact === "High" && !GENERIC_TYPES.has(n.newsType)), 5);
+  const nonGeneric = rankedNews.filter((n) => !GENERIC_TYPES.has(n.newsType));
+  const mainDevelopment = nonGeneric[0] || rankedNews[0] || news[0];
+  const topPositive = positives[0] || null;
+  const topNegative = negatives[0] || null;
+
+  app.innerHTML = `<section class="page deep-layout">
+    ${pageHeading("PortCo deep dive", "Signal volume, AI insights, portfolio impact analysis, sentiment mix, and source signals")}
+    ${prototypeNote()}
+    <section class="card selector-strip">
+      <div class="selector-left">
+        ${companyLogo(company, "logo-box-sm")}
+        <span class="toolbar-label">Company filter</span>
+        <select id="deepCompanySelect" class="select-control" aria-label="Select PortCo">${DATA.companies.map((c) => `<option value="${c.id}" ${c.id === company.id ? "selected" : ""}>${escapeHtml(c.name)}</option>`).join("")}</select>
+      </div>
+      <div class="context-chips"><span class="context-chip">${escapeHtml(company.industry)}</span><span class="context-chip">${formatNumber(news.length)} signals</span></div>
+    </section>
+
+    ${renderSentimentMix(stats)}
+
+    <section class="card">
+      <header class="card-header"><div><p class="eyebrow">Signal volume · last ${state.deep.windowDays} days</p><h2 class="card-title">${escapeHtml(company.name)} signal timeline</h2><p class="card-subtitle">${formatNumber(news.length)} signals plotted</p></div>${filterControls("deep", state.deep, { allowCompanySegment: false })}</header>
+      <div class="card-body">${renderStackedBarChart(records, { ...state.deep, prefix: "deep", chartId: "deepChart", height: 220 })}</div>
+    </section>
+
+    <section class="card table-card">
+      <header class="card-header compact">
+        <div><p class="eyebrow">Source signals · ${formatNumber(filteredLogNews.length)} of ${formatNumber(news.length)} signals</p><h2 class="card-title">Full signal log</h2></div>
+        <div class="toolbar-group">
+          <label class="search-wrap">${icon("search")}<input id="deepSignalSearch" class="search-control" value="${escapeHtml(state.deep.search)}" placeholder="Search headline, publisher, category…" /></label>
+          <select id="deepSignalTypeFilter" class="select-control" aria-label="Filter deep-dive signals by type"><option value="all">All signal types</option>${deepSignalTypes.map((type) => `<option value="${escapeHtml(type)}" ${state.deep.type === type ? "selected" : ""}>${escapeHtml(type)}</option>`).join("")}</select>
+          <select id="deepSentimentFilter" class="select-control" aria-label="Filter deep-dive signals by sentiment"><option value="all">All sentiments</option>${["Positive","Negative","Neutral","Unscored"].map((sentiment) => `<option value="${sentiment}" ${state.deep.sentiment === sentiment ? "selected" : ""}>${sentiment}</option>`).join("")}</select>
+          <select id="deepImpactFilter" class="select-control" aria-label="Filter deep-dive signals by impact"><option value="all">All impact</option>${["High","Medium","Low","Unscored"].map((im) => `<option value="${im}" ${state.deep.impact === im ? "selected" : ""}>${im}</option>`).join("")}</select>
+        </div>
+      </header>
+      ${renderSignalsTable(filteredLogNews, { showCompany: false, limit: state.deep.tableLimit, context: "deep" })}
+    </section>
+
+    <section class="card ai-insights-card">
+      <header class="card-header compact"><div><p class="eyebrow">AI insights</p><h2 class="card-title">Top positive and negative news</h2></div><span class="card-subtitle insight-scope">Clickable sources<small>(from the last ${insightDays} days)</small></span></header>
+      <div class="card-body insight-grid">
+        ${renderInsightColumn("positive", positives)}
+        ${renderInsightColumn("negative", negatives)}
+      </div>
+    </section>
+
+    <section class="card impact-analysis-card">
+      <header class="card-header compact"><div><p class="eyebrow">Company developments · investment impact analysis</p><h2 class="card-title">Main development, risks, opportunities, and watch list</h2></div></header>
+      ${renderImpactAnalysis(company, mainDevelopment, topPositive, topNegative, positives, negatives, watchItems)}
+    </section>
+  </section>`;
+}
+
+function truncateText(value, maxLength = 300) {
+  const text = String(value || "").replace(/\s+/g, " ").trim();
+  if (text.length <= maxLength) return text;
+  return `${text.slice(0, maxLength).replace(/\s+\S*$/, "")}…`;
+}
+
+function renderImpactAnalysis(company, mainDevelopment, topPositive, topNegative, positives, negatives, watchItems) {
+  const assessment = company.impactAnalysis || {};
+  const assessedRisks = Array.isArray(assessment.risks) ? assessment.risks : [];
+  const assessedOpportunities = Array.isArray(assessment.opportunities) ? assessment.opportunities : [];
+  const assessedWatch = Array.isArray(assessment.watchItems) ? assessment.watchItems : [];
+  const riskItems = assessedRisks.length ? assessedRisks : negatives.slice(0, 3);
+  const opportunityItems = assessedOpportunities.length ? assessedOpportunities : positives.slice(0, 3);
+  const watchFallback = watchItems.length ? watchItems : uniqueNews([...positives, ...negatives], 3);
+  const watchItemsFinal = assessedWatch.length ? assessedWatch : watchFallback.slice(0, 3);
+  mainDevelopment = assessment.mainDevelopment || mainDevelopment;
+  const mainSummary = mainDevelopment?.assessment || mainDevelopment?.summary || company.impactAnalysis?.upsideBody || company.impactAnalysis?.downsideBody || "No impact summary is available for this signal.";
+  return `<div class="impact-analysis-body">
+    <article class="main-development">
+      <p class="eyebrow">Main development${mainDevelopment?.publisher ? ` · ${escapeHtml(mainDevelopment.publisher)}` : ""}</p>
+      <h3>${escapeHtml(mainDevelopment?.displayTitle || mainDevelopment?.headline || company.name)}</h3>
+      <p>${escapeHtml(truncateText(mainSummary, 820))}</p>
+      ${mainDevelopment?.url ? sourceLink(mainDevelopment,"Open source", "evidence-link") : ""}
+    </article>
+
+    <div class="impact-grid">
+      ${renderImpactCard("positive", assessedOpportunities[0]?.title || topPositive?.headline || "No positive news", assessedOpportunities[0]?.opportunity || assessedOpportunities[0]?.why_it_matters || topPositive?.summary || "", assessedOpportunities[0] || topPositive)}
+      ${renderImpactCard("negative", assessedRisks[0]?.title || topNegative?.headline || "No negative news", assessedRisks[0]?.risk || assessedRisks[0]?.why_it_matters || topNegative?.summary || "", assessedRisks[0] || topNegative)}
+    </div>
+
+    <div class="analysis-triad">
+      ${renderAnalysisList("risks", "Key risks", riskItems, "alert")}
+      ${renderAnalysisList("opportunities", "Key opportunities", opportunityItems, "trend")}
+      ${renderAnalysisList("watch", "Watch list", watchItemsFinal, "eye")}
+    </div>
+
+
+  </div>`;
+}
+
+function renderImpactCard(kind, title, body, news) {
+  const label = kind === "positive" ? "Upside in play" : "Downside to watch";
+  return `<article class="impact-card ${kind}">
+    <div class="impact-label">${icon(kind === "positive" ? "trend" : "alert")} ${label}</div>
+    <h3>${escapeHtml(title)}</h3>
+    <p>${escapeHtml(truncateText(body, 650))}</p>
+    ${news?.url ? `<div class="impact-source">${sourceLink(news,"Open source: " + news.headline)} ${icon("external", "inline-icon")}</div>` : ""}
+  </article>`;
+}
+
+function renderAnalysisList(kind, title, items, iconName) {
+  const rows = items.map((item) => {
+    const headline = item.displayTitle || item.title || item.headline || "";
+    const body = item.risk || item.opportunity || item.watch || item.why_it_matters || item.summary || "";
+    const evidenceLink = sourceLink(item,headline,"analysis-linkish");
+    return `<li><span class="analysis-bullet"></span><div>${evidenceLink}<p>${escapeHtml(truncateText(body, 230))}</p></div></li>`;
+  }).join("");
+  const emptyLabel = kind === "risks" ? "No key risks" : kind === "opportunities" ? "No key opportunities" : "No watch items";
+  return `<article class="analysis-list ${kind}">
+    <header>${icon(iconName)}<h3>${escapeHtml(title)}</h3></header>
+    <ul>${rows || `<li class="analysis-empty">${emptyLabel}</li>`}</ul>
+  </article>`;
+}
+
+function renderInsightColumn(kind, items) {
+  const positive = kind === "positive";
+  return `<article class="insight-column ${kind}">
+    <header class="insight-column-header"><h3>${positive ? "Top positive news" : "Top negative news"}</h3><span class="count">${items.length} distinct signals</span></header>
+    <ol class="insight-list">${items.map((n) => `<li class="insight-item"><span class="insight-icon">${icon(positive ? "trend" : "alert")}</span><div>${sourceLink(n,n.headline)}<div class="insight-meta"><span>${escapeHtml(n.publisher)}</span><span>${formatDate(n.publishedAt)}</span><span>${escapeHtml(n.category)}</span></div></div></li>`).join("") || `<li class="insight-item insight-empty">No ${positive ? "positive" : "negative"} news in this window.</li>`}</ol>
+  </article>`;
+}
+
+function renderSentimentMix(stats) {
+  const total = Math.max(1, stats.total);
+  const positivePct = stats.Positive / total * 100;
+  const negativePct = stats.Negative / total * 100;
+  const neutralPct = stats.Neutral / total * 100;
+  return `<section class="card sentiment-mix-card">
+    <header class="card-header compact">
+      <div><p class="eyebrow">News sentiment mix · last ${state.deep.windowDays} days</p><h2 class="card-title">${formatNumber(stats.total)} news articles</h2></div>
+    </header>
+    <div class="sentiment-mix-body">
+      ${stats.total === 0 ? '<p class="card-subtitle">No news sentiment available in this window.</p>' : ''}
+      ${stats.Unscored ? `<p class="card-subtitle">${formatNumber(stats.Unscored)} additional news articles have no source sentiment and are excluded from this mix.</p>` : ''}
+      <div class="sentiment-summary sentiment-summary-flat">
+        ${sentimentStat("positive", "Positive", stats.Positive, stats.total)}
+        ${sentimentStat("negative", "Negative", stats.Negative, stats.total)}
+        ${sentimentStat("neutral", "Neutral", stats.Neutral, stats.total)}
+      </div>
+      <div class="sentiment-mix-bar" role="img" aria-label="Positive ${Math.round(positivePct)} percent, negative ${Math.round(negativePct)} percent, neutral ${Math.round(neutralPct)} percent">
+        ${positivePct ? `<span class="positive" style="width:${positivePct}%">POS</span>` : ""}
+        ${negativePct ? `<span class="negative" style="width:${negativePct}%">NEG</span>` : ""}
+        ${neutralPct ? `<span class="neutral" style="width:${neutralPct}%">NEU</span>` : ""}
+      </div>
+      <div class="sentiment-mix-labels"><span>POS · ${Math.round(positivePct)}%</span><span>NEG · ${Math.round(negativePct)}%</span><span>NEU · ${Math.round(neutralPct)}%</span></div>
+    </div>
+  </section>`;
+}
+
+function sentimentStat(cls, label, value, total, withPct = true) {
+  const pct = total ? Math.round(value / total * 100) : 0;
+  return `<div class="sentiment-stat ${cls}"><div class="label">${escapeHtml(label)}</div><div class="value">${formatNumber(value)} ${withPct ? `<small style="font-size:10px;color:var(--muted);font-weight:700">${pct}%</small>` : ""}</div></div>`;
+}
+
+function renderSignals() {
+  const cfg = state.signals;
+  const records = signalRecords({ companyFilter: cfg.companyId, windowDays: cfg.windowDays, scope: cfg.scope });
+  let news = uniqueNews(newsRecords({ companyFilter: cfg.companyId, windowDays: cfg.windowDays, scope: cfg.scope }));
+  if (cfg.type !== "all") news = news.filter((n) => n.newsType === cfg.type);
+  if (cfg.impact !== "all") news = news.filter((n) => n.impact === cfg.impact);
+  if (cfg.sentiment && cfg.sentiment !== "all") news = news.filter((n) => n.sentimentClass === cfg.sentiment);
+  const q = cfg.search.trim().toLowerCase();
+  if (q) news = news.filter((n) => [n.headline, n.publisher, n.category, companyById.get(n.companyId)?.name].some((v) => String(v || "").toLowerCase().includes(q)));
+  const allTypes = [...new Set(DATA.news.map((n) => n.newsType))].sort();
+  const totalSignals = records.reduce((sum, r) => sum + r.count, 0);
+
+  app.innerHTML = `<section class="page">
+    ${pageHeading("All signals", "Cross-company chart and source signal table")}
+    ${prototypeNote()}
+    <section class="card">
+      <header class="card-header"><div><p class="eyebrow">Signal volume · last ${cfg.windowDays} days</p><h2 class="card-title">Cross-portfolio pulse</h2><p class="card-subtitle">${formatNumber(totalSignals)} signals plotted</p></div>${filterControls("signals", cfg)}</header>
+      <div class="card-body">${renderStackedBarChart(records, { ...cfg, prefix: "signals", chartId: "allSignalsChart", height: 225 })}</div>
+    </section>
+    <section class="card table-card">
+      <header class="card-header compact">
+        <div><p class="eyebrow">All data · ${formatNumber(news.length)} signals</p><h2 class="card-title">Signals table</h2></div>
+        <div class="toolbar-group">
+          <select id="signalCompanyFilter" class="select-control" aria-label="Filter all signals by company"><option value="all" ${cfg.companyId === "all" ? "selected" : ""}>All companies</option>${DATA.companies.map((company) => `<option value="${company.id}" ${cfg.companyId === company.id ? "selected" : ""}>${escapeHtml(company.name)}</option>`).join("")}</select>
+          <label class="search-wrap">${icon("search")}<input id="signalSearch" class="search-control" value="${escapeHtml(cfg.search)}" placeholder="Search headline, publisher, PortCo…" /></label>
+          <select id="signalTypeFilter" class="select-control" aria-label="Filter by signal type"><option value="all">All signal types</option>${allTypes.map((type) => `<option value="${escapeHtml(type)}" ${cfg.type === type ? "selected" : ""}>${escapeHtml(type)}</option>`).join("")}</select>
+          <select id="signalSentimentFilter" class="select-control" aria-label="Filter by sentiment"><option value="all">All sentiments</option>${["Positive","Negative","Neutral","Unscored"].map((s) => `<option value="${s}" ${cfg.sentiment === s ? "selected" : ""}>${s}</option>`).join("")}</select>
+          <select id="signalImpactFilter" class="select-control" aria-label="Filter by impact"><option value="all">All impact</option>${["High","Medium","Low","Unscored"].map((im) => `<option value="${im}" ${cfg.impact === im ? "selected" : ""}>${im}</option>`).join("")}</select>
+        </div>
+      </header>
+      ${renderSignalsTable(news, { showFund: false, showCompany: true, limit: cfg.tableLimit, context: "signals" })}
+    </section>
+  </section>`;
+}
+
+function renderSignalsTable(news, { showCompany = true, limit = 300, context = "signals" } = {}) {
+  const visibleNews = news.slice(0, limit);
+  const columnCount = 6 + (showCompany ? 1 : 0);
+  const table = `<div class="signal-table-wrap table-scroll"><table class="data-table signal-table ${showCompany ? "with-company" : "without-company"}"><thead><tr><th class="signal-date-head">Date / Time</th>${showCompany ? "<th class=\"signal-company-head\">Company</th>" : ""}<th class="signal-headline-head">Headline</th><th class="signal-publisher-head">Publisher</th><th class="signal-type-head">Signal type</th><th class="signal-sentiment-head">Sentiment</th><th class="signal-impact-head">Impact</th></tr></thead><tbody>${visibleNews.map((n) => {
+    const company = companyById.get(n.companyId);
+    const sentClass = (n.sentimentClass || "Neutral").toLowerCase();
+    return `<tr>
+      <td class="table-date">${escapeHtml(formatDate(n.publishedAt, true))}${n.dateOnly ? "" : `<span>${escapeHtml(formatTime(n.publishedAt))}</span>`}</td>
+      ${showCompany ? `<td class="signal-company-name"><span class="entity-name">${escapeHtml(company.name)}</span></td>` : ""}
+      <td class="signal-headline">${sourceLink(n,n.headline + (n.url ? " ↗" : ""))}<div class="entity-meta">${n.summary ? escapeHtml(n.summary) : ""}</div></td>
+      <td class="signal-publisher">${escapeHtml(n.publisher)}</td>
+      <td class="signal-type">${newsTypeTag(n.newsType, "type-tag")}</td>
+      <td><span class="sentiment-badge ${sentClass}">${escapeHtml(n.sentimentClass || "Neutral")}</span></td>
+      <td><span class="impact-tag ${String(n.impact || "").toLowerCase()}">${escapeHtml(n.impact || "")}</span></td>
+    </tr>`;
+  }).join("") || `<tr><td colspan="${columnCount}">${emptyInline("No signals match the filters")}</td></tr>`}</tbody></table></div>`;
+  const remaining = Math.max(0, news.length - visibleNews.length);
+  return `${table}${remaining ? `<div class="table-load-more"><span>Showing ${formatNumber(visibleNews.length)} of ${formatNumber(news.length)} signals</span><button class="button secondary small" data-action="show-more" data-context="${context}">Show ${formatNumber(Math.min(300, remaining))} more →</button></div>` : `<div class="table-load-more complete"><span>Showing all ${formatNumber(news.length)} matching signals</span></div>`}`;
+}
+
+
+function render() {
+  document.querySelectorAll(".nav-tab").forEach((tab) => tab.classList.toggle("active", tab.dataset.route === state.route));
+  updateScopeText();
+  if (state.route === "monitor") renderMonitor();
+  else if (state.route === "deep-dive") renderDeepDive();
+  else if (state.route === "methodology") renderMethodology();
+  else if (state.route === "signals") renderSignals();
+  else { state.route = "monitor"; renderMonitor(); }
+}
+
+function updateScopeText() {
+  if (!activeScopeText) return;
+  const prefix = state.route === "signals" ? "signals" : state.route === "deep-dive" ? "deep" : "monitor";
+  activeScopeText.textContent = `${state.route === "methodology" ? DATA.companies.length : getFilteredCompanies(prefix).length} companies`;
+}
+
+function navigate(route, companyId = null) {
+  state.route = route;
+  if (route === "deep-dive" && companyId && companyById.has(companyId)) state.deep.companyId = companyId;
+  window.location.hash = route === "deep-dive" && state.deep.companyId ? `deep-dive/${state.deep.companyId}` : route;
+  render();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function parseHash() {
+  const hash = window.location.hash.replace(/^#/, "");
+  if (!hash) return;
+  const [route, companyId] = hash.split("/");
+  if (["monitor", "deep-dive", "methodology", "signals"].includes(route)) state.route = route;
+  if (companyId && companyById.has(companyId)) state.deep.companyId = companyId;
+}
+
+function setPageCompany(prefix, companyId) {
+  const target = state[prefix];
+  if (!target) return;
+  const normalized = companyId === "all" ? "all" : (companyById.has(companyId) ? companyId : (prefix === "deep" ? DATA.companies[0]?.id || null : "all"));
+  target.companyId = normalized;
+  target.legendFilter = null;
+  if (prefix === "signals") target.tableLimit = 300;
+  if (prefix === "deep") {
+    target.type = "all"; target.sentiment = "all"; target.impact = "all"; target.search = "";
+    target.tableLimit = 250;
+    window.location.hash = normalized ? `deep-dive/${normalized}` : "deep-dive";
+  }
+  render();
+}
+
+function toggleChartLegend(prefix, segment, value) {
+  const target = state[prefix];
+  if (!target) return;
+
+  if (segment === "company" && prefix !== "deep") {
+    const company = DATA.companies.find((item) => item.name === value);
+    if (company) {
+      target.companyId = target.companyId === company.id ? "all" : company.id;
+      target.legendFilter = null;
+      if (prefix === "signals") target.tableLimit = 300;
+      render();
+      return;
+    }
+  }
+
+  const isSame = target.legendFilter && target.legendFilter.segment === segment && target.legendFilter.value === value;
+  target.legendFilter = isSame ? null : { segment, value };
+  render();
+}
+
+function setFilter(prefix, key, rawValue) {
+  const target = state[prefix];
+  if (!target) return;
+  target[key] = key === "windowDays" ? Number(rawValue) : rawValue;
+  if (key === "segment") target.legendFilter = null;
+  if (prefix === "signals") target.tableLimit = 300;
+  if (prefix === "deep") target.tableLimit = 250;
+  render();
+}
+
+function showTooltip(target, event) {
+  const title = target.dataset.tooltipTitle || "Signal";
+  const [label, value] = (target.dataset.tooltipBody || "").split("|");
+  const color = target.dataset.tooltipColor || "#18a78f";
+  tooltip.innerHTML = `<strong>${escapeHtml(title)}</strong><div class="tooltip-row"><span><span class="tooltip-dot" style="background:${color}"></span>${escapeHtml(label)}</span><b>${escapeHtml(value)}</b></div>`;
+  tooltip.hidden = false;
+  moveTooltip(event);
+}
+
+function moveTooltip(event) {
+  if (tooltip.hidden) return;
+  const pad = 14;
+  const rect = tooltip.getBoundingClientRect();
+  let x = event.clientX + pad;
+  let y = event.clientY + pad;
+  if (x + rect.width > window.innerWidth - 8) x = event.clientX - rect.width - pad;
+  if (y + rect.height > window.innerHeight - 8) y = event.clientY - rect.height - pad;
+  tooltip.style.left = `${Math.max(8, x)}px`;
+  tooltip.style.top = `${Math.max(8, y)}px`;
+}
+
+function hideTooltip() {
+  tooltip.hidden = true;
+}
+
+function debounce(fn, wait = 180) {
+  let timer;
+  return (...args) => { clearTimeout(timer); timer = setTimeout(() => fn(...args), wait); };
+}
+const updateSearch = debounce((value) => { state.signals.search = value; state.signals.tableLimit = 300; renderSignals(); }, 180);
+const updateDeepSearch = debounce((value) => { state.deep.search = value; state.deep.tableLimit = 250; renderDeepDive(); }, 180);
+
+// Global events -------------------------------------------------------------
+document.addEventListener("click", (event) => {
+  const routeTarget = event.target.closest("[data-route]");
+  if (routeTarget) { navigate(routeTarget.dataset.route); return; }
+  const target = event.target.closest("[data-action]");
+  if (!target) return;
+  const action = target.dataset.action;
+  if (action === "set-filter") setFilter(target.dataset.prefix, target.dataset.key, target.dataset.value);
+  else if (action === "open-deep-dive") navigate("deep-dive", target.dataset.companyId);
+  else if (action === "quick-company") setPageCompany("monitor", target.dataset.companyId);
+  else if (action === "quick-company-all") setPageCompany("monitor", "all");
+  else if (action === "chart-legend") toggleChartLegend(target.dataset.prefix, target.dataset.segment, target.dataset.value);
+  else if (action === "show-more") {
+    if (target.dataset.context === "deep") { state.deep.tableLimit += 300; renderDeepDive(); }
+    else { state.signals.tableLimit += 300; renderSignals(); }
+  }
+});
+
+document.addEventListener("change", (event) => {
+  if (event.target.id === "deepCompanySelect") {
+    setPageCompany("deep", event.target.value);
+  }
+  if (event.target.id === "signalTypeFilter") {
+    state.signals.type = event.target.value;
+    state.signals.tableLimit = 300;
+    renderSignals();
+  }
+  if (event.target.id === "signalSentimentFilter") {
+    state.signals.sentiment = event.target.value;
+    state.signals.tableLimit = 300;
+    renderSignals();
+  }
+  if (event.target.id === "signalImpactFilter") {
+    state.signals.impact = event.target.value;
+    state.signals.tableLimit = 300;
+    renderSignals();
+  }
+  if (event.target.id === "deepSignalTypeFilter") {
+    state.deep.type = event.target.value;
+    state.deep.tableLimit = 250;
+    renderDeepDive();
+  }
+  if (event.target.id === "deepSentimentFilter") {
+    state.deep.sentiment = event.target.value;
+    state.deep.tableLimit = 250;
+    renderDeepDive();
+  }
+  if (event.target.id === "deepImpactFilter") {
+    state.deep.impact = event.target.value;
+    state.deep.tableLimit = 250;
+    renderDeepDive();
+  }
+  if (event.target.id === "monitorCompanySelect") {
+    setPageCompany("monitor", event.target.value);
+  }
+  if (event.target.id === "signalCompanyFilter") {
+    setPageCompany("signals", event.target.value);
+  }
+  if (event.target.dataset && event.target.dataset.dropdownPrefix) {
+    setFilter(event.target.dataset.dropdownPrefix, event.target.dataset.dropdownKey, event.target.value);
+  }
+});
+
+document.addEventListener("input", (event) => {
+  if (event.target.id === "signalSearch") updateSearch(event.target.value);
+  if (event.target.id === "deepSignalSearch") updateDeepSearch(event.target.value);
+  if (event.target.id === "manageCompanySearch") updateManageSearch(event.target.value);
+});
+
+document.addEventListener("mouseover", (event) => {
+  const target = event.target.closest("[data-tooltip-title]");
+  if (target) showTooltip(target, event);
+});
+document.addEventListener("mousemove", (event) => moveTooltip(event));
+document.addEventListener("mouseout", (event) => {
+  const target = event.target.closest("[data-tooltip-title]");
+  if (target && !target.contains(event.relatedTarget)) hideTooltip();
+});
+
+window.addEventListener("hashchange", () => { parseHash(); render(); });
+
+
+async function init() {
+  app.innerHTML = document.getElementById("loadingTemplate").innerHTML;
+  try {
+    const embeddedData = document.getElementById("dashboardData");
+    if (embeddedData) {
+      DATA = JSON.parse(embeddedData.textContent);
+    } else {
+      const response = await fetch("./data/dashboard_data.json", { cache: "no-store" });
+      if (!response.ok) throw new Error(`Data request failed (${response.status})`);
+      DATA = await response.json();
+    }
+    // Keep all akta sentiment classes, including Neutral. Sentiment is taken from
+    // the source field and is never derived from numeric sentiment_score.
+    companyById = new Map(DATA.companies.map((c) => [c.id, c]));
+    const metaWindowEnd = parseUtcDateOnly(DATA.meta.windowEnd);
+    const fallbackDates = DATA.signals.map((s) => new Date(`${s.date}T00:00:00Z`)).filter((d) => !Number.isNaN(d.getTime()));
+    windowEndDate = metaWindowEnd || (fallbackDates.length ? new Date(Math.max(...fallbackDates.map((d) => d.getTime()))) : new Date());
+    const defaultWindow = activeWindowDays(DATA.meta.defaultWindowDays);
+    state.monitor.windowDays = defaultWindow;
+    state.deep.windowDays = defaultWindow;
+    state.signals.windowDays = defaultWindow;
+    state.monitor.companyId = "all";
+    state.signals.companyId = "all";
+    state.deep.companyId = DATA.companies[0]?.id || null;
+    parseHash();
+    render();
+  } catch (error) {
+    console.error(error);
+    app.innerHTML = `<section class="page"><div class="card"><div class="empty-state"><h3>Dashboard data could not be loaded</h3><p>${escapeHtml(error.message)}</p><p>Regenerate the dashboard using the bundled renderer and validator.</p></div></div></section>`;
+  }
+}
+
+init();
+
+  </script>
+</body>
+</html>

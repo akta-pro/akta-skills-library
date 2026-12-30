@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Investor Relationship — [[INDUSTRY_NAME]]</title>
+<style>
+:root{
+  --nav:#171717;--nav-line:#303030;--cream:#f5f1e6;--cream-2:#eee9dc;
+  --ink:#222723;--muted:#68736b;--line:#d8d1c2;--teal:#73b0ab;
+  --teal-2:#4f9b95;--teal-soft:#dceae7;--blue:#4f81e1;--purple:#9367dd;
+  --shadow:0 14px 34px rgba(39,40,34,.09);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--cream);color:var(--ink)}
+body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button{font:inherit}
+
+/* HEADER — single compact line */
+.topbar{background:var(--nav);color:#fff;border-bottom:1px solid var(--nav-line)}
+.toprow{height:56px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 26px;flex-wrap:wrap}
+.header-title{font-family:Georgia,"Times New Roman",serif;font-size:19px;font-weight:700;color:#fff;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.header-filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.filter{background:#242924;border:1px solid #3a423c;color:#c9d2cb;padding:6px 10px;border-radius:7px;font-size:10px;font-weight:800;white-space:nowrap}
+
+/* PAGE */
+.page{padding:20px 30px 48px;background:var(--cream);min-height:calc(100vh - 56px)}
+.shell{max-width:1540px;margin:0 auto}
+
+.panel{background:rgba(250,248,242,.85);border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow);overflow:hidden}
+.panel-head{padding:17px 20px 13px;border-bottom:1px solid #ded7c8}
+.panel-title{display:flex;align-items:center;gap:9px}
+.panel-title h2{margin:0;font-family:Georgia,serif;font-size:20px}
+.badge{font-size:9px;text-transform:uppercase;letter-spacing:.7px;font-weight:900;padding:4px 7px;border-radius:999px;background:var(--teal-soft);color:#3d7973;border:1px solid #bfd8d3}
+.panel-sub{margin-top:6px;color:#768078;font-family:Georgia,serif;font-size:11.5px;line-height:1.5}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:13px 18px 0}
+.stat{background:#f0ece1;border:1px solid #ddd5c5;border-radius:9px;padding:11px 12px}
+.stat .k{font-size:9px;text-transform:uppercase;letter-spacing:.8px;color:#7d867e;font-weight:900}
+.stat .v{margin-top:4px;font-family:Georgia,serif;font-size:23px;font-weight:800}
+
+.graph-wrap{position:relative;margin:12px 18px 0;border:1px solid #d9d2c4;border-radius:11px;background:#fbfaf5;overflow:hidden}
+#graph{display:block;width:100%;min-height:650px}
+.edge{fill:none;stroke:#5c6660;stroke-width:1;opacity:.22;transition:opacity .15s,stroke-width .15s}
+.edge.active{opacity:.87;stroke-width:2.2}
+.node{cursor:pointer}
+.node.dim{opacity:.14}
+.node.active text{font-weight:900}
+.node-circle{stroke:#fbfaf5;stroke-width:1.2}
+.investor-circle{fill:var(--teal)}
+.company-circle{fill:var(--blue)}
+.company-circle.software{fill:var(--purple)}
+.col-label{fill:#7b857d;font-size:10.5px;font-weight:900;letter-spacing:.9px}
+.label{fill:#4f5b53;font-size:10.5px}
+.tooltip{position:absolute;z-index:10;pointer-events:none;width:285px;background:#202622;color:#f5f6f3;border:1px solid #6cb4ac;border-radius:10px;padding:12px 13px;box-shadow:0 20px 50px rgba(0,0,0,.22);opacity:0;transition:opacity .12s}
+.tooltip.show{opacity:1}
+.tooltip-head{display:flex;align-items:center;gap:9px;margin-bottom:2px}
+.tooltip-logo{width:28px;height:28px;border-radius:7px;background:#2c332d;object-fit:contain;flex:none;border:1px solid #3a423c}
+.tooltip h3{margin:0;font-family:Georgia,serif;font-size:15px;line-height:1.25}
+.trow{display:flex;justify-content:space-between;gap:10px;padding-top:6px;margin-top:6px;border-top:1px solid #363e38;font-size:10.5px}
+.trow span:first-child{color:#aeb8b0}.trow span:last-child{font-weight:800;color:#fff}
+.tooltip .list{margin-top:8px;border-top:1px dashed #39423b;padding-top:8px;color:#b5bdb7;font-size:10px;line-height:1.48}
+.legend{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:12px 18px 17px;color:#737d76;font-size:10.5px}
+.leg{display:flex;align-items:center;gap:6px}.leg i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.leg .i{background:var(--teal)}.leg .s{background:var(--blue)}.leg .sp{background:var(--purple)}
+.leg .ln{width:16px;height:0;border-top:2px solid #4f5b53;display:inline-block}
+
+@media(max-width:720px){.toprow{padding:0 16px;height:auto;flex-direction:column;align-items:flex-start;gap:8px;padding-top:10px;padding-bottom:10px}.page{padding:16px 14px 42px}.stats{grid-template-columns:1fr 1fr}}
+/* Preserve the source graph; only tighten header, profile and narrow-screen behavior. */
+.toprow{flex-wrap:nowrap;justify-content:space-between;min-width:0}.header-title{min-width:0;flex:1}.header-filters{flex:none;flex-wrap:nowrap}
+.graph-wrap{overflow-x:auto;overflow-y:hidden}#graph{min-width:700px}.node:focus{outline:none}.node:focus .node-circle{stroke:#202622;stroke-width:2.5}
+.tooltip{position:fixed;width:340px;max-width:calc(100vw - 20px);max-height:calc(100vh - 20px);overflow:auto;pointer-events:none;visibility:hidden;overflow-wrap:anywhere}
+.tooltip.show{visibility:visible}.tooltip.pinned{pointer-events:auto}.tooltip[hidden]{display:none}.tooltip-logo{width:38px;height:38px;padding:3px;background:#fff}.tooltip-head{align-items:center}.tooltip h3{font-size:16px;overflow-wrap:anywhere}.trow{align-items:baseline}.trow span:first-child{flex:0 0 92px}.trow span:last-child{text-align:right;min-width:0;overflow-wrap:anywhere}
+.related-title{font-size:9px;text-transform:uppercase;letter-spacing:.5px;color:#aeb8b0;font-weight:800;margin:4px 0 6px}.logo-list{display:grid;grid-template-columns:1fr 1fr;gap:7px 9px}.logo-item{display:flex;gap:6px;align-items:center;min-width:0;font-size:10px;color:#dbe3dd;line-height:1.3}.related-logo{width:23px;height:23px;flex:none;object-fit:contain;border-radius:4px;background:white;padding:2px}.logo-item span{min-width:0;overflow-wrap:anywhere}.related-copy{display:flex;flex-direction:column;min-width:0;gap:2px}.related-copy small{font-size:9px;color:#aeb8b0;line-height:1.3}.tooltip .website{color:#aeb8b0;font-size:10px;overflow-wrap:anywhere;margin-top:4px}
+@media(max-width:720px){.toprow{height:56px;flex-direction:row;align-items:center;gap:6px;padding:0 10px}.header-title{font-size:13px}.header-filters{gap:4px}.filter{font-size:8px;padding:5px}.graph-wrap{margin-left:10px;margin-right:10px}.stats{padding-left:10px;padding-right:10px}.tooltip{width:310px}.legend{padding-left:10px;padding-right:10px}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="toprow">
+    <div class="header-title">[[INDUSTRY_NAME]] — Investor–Company Relationships</div>
+    <div class="header-filters">
+      <div class="filter" id="filterCompanyCount">[[N_STARTUPS]] companies</div>
+      <div class="filter" id="filterInvestorCount">[[N_INVESTORS]] investors</div>
+    </div>
+  </div>
+</header>
+
+<main class="page">
+<div class="shell">
+
+<section class="panel">
+  <div class="panel-head">
+    <div class="panel-title"><h2>Investor → company relationships</h2></div>
+    <div class="panel-sub">
+      Investors on the left, companies on the right — each line is an investment relationship.
+      Hover for details; click a node to pin its profile and connections.
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="k">Companies in set</div><div class="v" id="statCompanies">[[N_STARTUPS]]</div></div>
+    <div class="stat"><div class="k">Investors in set</div><div class="v" id="statInvestors">[[N_INVESTORS]]</div></div>
+    <div class="stat"><div class="k">Investment links</div><div class="v" id="linkCount">—</div></div>
+    <div class="stat"><div class="k">Largest disclosed round</div><div class="v" id="statLargest">[[LARGEST_ROUND]]</div></div>
+  </div>
+
+  <div class="graph-wrap" id="graphWrap">
+    <svg id="graph" role="group" aria-label="Investor and company relationship graph"></svg>
+    <div class="tooltip" id="tooltip" role="region" aria-label="Entity profile" hidden></div>
+  </div>
+
+  <div class="legend">
+    <div class="leg"><i class="i"></i>Investor</div>
+    <div class="leg"><i class="s"></i>Company</div>
+    <div class="leg"><i class="sp"></i>Software company</div>
+    <div class="leg"><span class="ln"></span>Investment relationship</div>
+    <div>Hover for details. Click a node to pin its profile; click again or press Escape to close.</div>
+  </div>
+</section>
+
+</div>
+</main>
+
+<script>
+(() => {
+  const graphMeta = [[GRAPH_META_JSON]];
+  const investors = [[INVESTORS_JSON]];
+  const startups = [[STARTUPS_JSON]];
+  const investments = [[INVESTMENTS_JSON]];
+  const ns='http://www.w3.org/2000/svg';
+  const graph=document.getElementById('graph'), wrap=document.getElementById('graphWrap'), tooltip=document.getElementById('tooltip');
+  const invMap=new Map(investors.map(d=>[d.id,d])), companyMap=new Map(startups.map(d=>[d.id,d]));
+  const portfolio=new Map(investors.map(d=>[d.id,[]])), backers=new Map(startups.map(d=>[d.id,[]]));
+  const links=investments.filter(e=>invMap.has(e.investor_id)&&companyMap.has(e.startup_id));
+  for(const l of links){portfolio.get(l.investor_id).push(companyMap.get(l.startup_id));backers.get(l.startup_id).push(invMap.get(l.investor_id));}
+  document.getElementById('linkCount').textContent=links.length;
+  const S=(tag,attrs={},txt)=>{let n=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);if(txt!==undefined)n.textContent=txt;return n};
+  const H=(tag,cls,txt)=>{let n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n};
+  const valid=v=>v!==null&&v!==undefined&&String(v).trim()!==''&&!/^(—|n\/a|unknown|unavailable|not disclosed|not available|null|none)$/i.test(String(v).trim());
+  function money(v){if(!valid(v)||!Number.isFinite(Number(v))||Number(v)<=0)return null;const n=Number(v);return n>=1000?'$'+(n/1000).toLocaleString('en-US',{maximumFractionDigits:2})+'B':'$'+n.toLocaleString('en-US',{maximumFractionDigits:2})+'M'}
+  function initialsAvatar(name){const initials=(name||'?').split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0].toUpperCase()).join('').replace(/[&<>"']/g,'');return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64"><rect width="64" height="64" rx="12" fill="#3a4a44"/><text x="32" y="38" font-family="Georgia,serif" font-size="22" text-anchor="middle" fill="#cfe6e1">${initials||'?'}</text></svg>`)}
+  function cleanDomain(v){if(!valid(v))return '';try{const u=new URL(/^https?:\/\//i.test(v)?v:'https://'+v);let h=u.hostname.toLowerCase().replace(/^www\./,'');return /^[a-z0-9.-]+\.[a-z]{2,}$/.test(h)?h:''}catch{return ''}}
+  function safeLogo(v){if(!v)return '';if(/^data:image\/(png|jpeg|webp|gif);base64,[A-Za-z0-9+/=]+$/i.test(v))return v;try{let u=new URL(v);return u.protocol==='https:'&&!u.username&&!u.password?u.href:''}catch{return ''}}
+  const logoCache=new Map();
+  function logo(d,cls){const im=H('img',cls);im.alt=d.name+' logo';im.decoding='async';im.referrerPolicy='no-referrer';const domain=cleanDomain(d.domain||d.website);const urls=[safeLogo(d.logo_url),domain?'https://www.google.com/s2/favicons?domain='+encodeURIComponent(domain)+'&sz=128':'',initialsAvatar(d.name)].filter(Boolean);let i=0;const cache=logoCache.get(d.id);if(cache!==undefined)i=Math.min(cache,urls.length-1);function load(){im.src=urls[i]}im.addEventListener('error',()=>{if(i<urls.length-1){i++;load()}});im.addEventListener('load',()=>{logoCache.set(d.id,i)});load();return im;}
+  function row(label,value){if(!valid(value))return;const n=H('div','trow');n.append(H('span','',label),H('span','',String(value)));tooltip.append(n)}
+  function related(items,title,owner){if(!items.length)return;const list=H('div','list');list.append(H('div','related-title',title));const grid=H('div','logo-list');for(const x of [...items].sort((a,b)=>a.name.localeCompare(b.name))){const item=H('div','logo-item');const copy=H('div','related-copy');copy.append(H('span','',x.name));const edge=links.find(l=>owner.side==='investor'?l.investor_id===owner.id&&l.startup_id===x.id:l.startup_id===owner.id&&l.investor_id===x.id);if(edge){const details=[valid(edge.round)?edge.round:null,valid(edge.date)?edge.date:null].filter(Boolean).join(' · ');if(details)copy.append(H('small','',details))}item.append(logo(x,'related-logo'),copy);grid.append(item)}list.append(grid);tooltip.append(list)}
+  let pinned=null,active=null,nodeEls=new Map(),edgeEls=[];
+  function buildTooltip(d){if(active===d.id&&tooltip.childElementCount)return;active=d.id;tooltip.replaceChildren();const head=H('div','tooltip-head');head.append(logo(d,'tooltip-logo'),H('h3','',d.name));tooltip.append(head);const domain=cleanDomain(d.domain||d.website);if(domain)tooltip.append(H('div','website',domain));if(d.side==='investor'){row('Portfolio in set',portfolio.get(d.id).length);row('Type',d.type);row('HQ',d.hq);row('Founded',d.founded);row('Focus',d.focus);row('Stage focus',d.stage);row('AUM',d.aum);related(portfolio.get(d.id),'Connected companies',d)}else{row('HQ',d.hq);row('Founded',d.founded);row('Employees',d.employees);row('Category',d.productCategory);row('Status',d.status);row('Business model',d.model);row(graphMeta.legacy_preview?'Funding (supplied)':d.fundingBasis==='total'?'Total funding':'Largest recorded round',money(d.funding));row('Stage',d.stage);row('Backers in set',backers.get(d.id).length);related(backers.get(d.id),'Connected investors',d)}}
+  function position(x,y){tooltip.style.left=Math.max(10,Math.min(x+14,innerWidth-tooltip.offsetWidth-10))+'px';tooltip.style.top=Math.max(10,Math.min(y+14,innerHeight-tooltip.offsetHeight-10))+'px'}
+  function show(d,x,y){buildTooltip(d);tooltip.hidden=false;tooltip.classList.add('show');tooltip.classList.toggle('pinned',pinned===d.id);position(x,y)}
+  function highlight(d){const ids=new Set([d.id,...(d.side==='investor'?portfolio.get(d.id):backers.get(d.id)).map(n=>n.id)]);for(const [id,el] of nodeEls){el.classList.toggle('dim',!ids.has(id));el.classList.toggle('active',id===d.id)}for(const [l,el] of edgeEls)el.classList.toggle('active',l.investor_id===d.id||l.startup_id===d.id)}
+  function clear(){for(const el of nodeEls.values())el.classList.remove('dim','active');for(const [,el] of edgeEls)el.classList.remove('active');tooltip.classList.remove('show','pinned');tooltip.hidden=true;active=null}
+  function anchor(el){const r=el.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]}
+  function render(){pinned=null;clear();graph.replaceChildren();nodeEls=new Map();edgeEls=[];const width=Math.max(700,wrap.clientWidth),height=Math.max(650,Math.max(investors.length,startups.length)*23+90);graph.setAttribute('viewBox',`0 0 ${width} ${height}`);graph.setAttribute('width',width);graph.setAttribute('height',height);graph.style.width=width+'px';const xL=Math.max(190,width*.24),xR=Math.min(width-190,width*.78),top=48,bottom=height-25;const cs=[...startups].sort((a,b)=>(Number(b.funding)||0)-(Number(a.funding)||0)||a.name.localeCompare(b.name));const iy=new Map(),cy=new Map();function pos(n,i){return n>1?top+i*(bottom-top)/(n-1):(top+bottom)/2}investors.forEach((d,i)=>iy.set(d.id,pos(investors.length,i)));cs.forEach((d,i)=>cy.set(d.id,pos(cs.length,i)));graph.append(S('text',{x:xL,y:24,'text-anchor':'end',class:'col-label'},'INVESTORS'),S('text',{x:xR,y:24,'text-anchor':'start',class:'col-label'},'COMPANIES'));if(!links.length){graph.append(S('text',{x:width/2,y:height/2,'text-anchor':'middle',class:'label'},'No verified investment relationships in this set.'));return}
+    const edges=S('g');for(const l of links){const e=S('path',{class:'edge',d:`M ${xL} ${iy.get(l.investor_id)} L ${xR} ${cy.get(l.startup_id)}`});edges.append(e);edgeEls.push([l,e])}graph.append(edges);
+    function addNode(raw,side,x,y){const d={...raw,side};const radius=side==='investor'?3+Math.min(6,portfolio.get(d.id).length):4+Math.min(9,Math.sqrt(Math.max(0,Number(d.funding)||0))/4.3);const n=S('g',{class:'node '+(side==='investor'?'investor-node':'startup-node'),transform:`translate(${x},${y})`,tabindex:'0',role:'button','aria-label':d.name+' profile','data-id':d.id});const circle=S('circle',{class:'node-circle '+(side==='investor'?'investor-circle':'company-circle '+(d.type==='software'?'software':'')),r:radius});const label=S('text',{class:'label',x:side==='investor'?-(radius+7):radius+7,y:3,'text-anchor':side==='investor'?'end':'start'},d.name);n.append(circle,label,S('title',{},d.name));graph.append(n);const max=side==='investor'?x-12-radius-7:width-x-12-radius-7;while(label.getComputedTextLength()>max&&label.textContent.length>2){label.textContent=label.textContent.replace(/…$/,'').slice(0,-1)+'…'}nodeEls.set(d.id,n);
+      const open=(x,y)=>{highlight(d);show(d,x,y)};n.addEventListener('mouseenter',e=>{if(!pinned)open(e.clientX,e.clientY)});n.addEventListener('mousemove',e=>{if(!pinned&&active===d.id)position(e.clientX,e.clientY)});n.addEventListener('mouseleave',()=>{if(!pinned)clear()});n.addEventListener('focus',()=>{if(!pinned)open(...anchor(n))});n.addEventListener('blur',()=>{if(!pinned)clear()});function pin(e){e.stopPropagation();if(pinned===d.id){pinned=null;clear();return}pinned=d.id;open(...anchor(n))}n.addEventListener('click',pin);n.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pin(e)}})}
+    investors.forEach(d=>addNode(d,'investor',xL,iy.get(d.id)));cs.forEach(d=>addNode(d,'startup',xR,cy.get(d.id)))}
+  document.addEventListener('click',e=>{if(!tooltip.contains(e.target)){pinned=null;clear()}});document.addEventListener('keydown',e=>{if(e.key==='Escape'){pinned=null;clear()}});wrap.addEventListener('scroll',()=>{pinned=null;clear()});window.addEventListener('resize',render);render();
+})();
+</script>
+</body>
+</html>

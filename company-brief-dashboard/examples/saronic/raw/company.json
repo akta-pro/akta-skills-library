@@ -1,0 +1,723 @@
+{
+ "uuid": "000038a",
+ "name": "Saronic",
+ "legal": "Saronic Technologies",
+ "website": "saronic.com",
+ "type": "Private",
+ "founded": 2022,
+ "status": "Operating",
+ "ownership": "Venture Growth Investor Backed",
+ "headcount_range": "1001-5000",
+ "desc_short": "Saronic Technologies designs and manufactures autonomous surface vessels (ASVs) from 24 to 180 feet for the U.S. Department of Defense and allied governments, combining proprietary hardware, AI-driven autonomy, the Echelon command-and-control software platform, and in-house shipbuilding.",
+ "revenue_estimate": "$100M-$250M",
+ "valuation_estimate": "$5B-$10B",
+ "hq": {
+  "city": "Austin",
+  "country": "USA",
+  "region": "North America"
+ },
+ "social_profiles": [
+  {
+   "platform": "linkedin",
+   "url": "https://www.linkedin.com/company/saronic-technologies"
+  },
+  {
+   "platform": "x",
+   "url": "https://x.com/saronic"
+  }
+ ],
+ "business_model": {
+  "gtm_motion": [
+   "Enterprise Field Sales"
+  ],
+  "gtm_type": "B2B",
+  "offering_type": "Hardware or Manufacturing",
+  "revenue_model": [
+   {
+    "type": "Hardware Sales",
+    "title": "U.S. Department of Defense Production Contracts",
+    "description": "Multi-year hardware production contracts with the U.S. Navy and other DoD agencies (e.g., $392M U.S. Navy production contract awarded December 2025, spanning six years). Includes per-unit delivery of Corsair and Marauder vessels."
+   },
+   {
+    "type": "Professional Services",
+    "title": "Prototype and Marketplace Awards",
+    "description": "Prototype development and at-sea demonstration awards from the U.S. Navy MUSV marketplace ($15M per successful demonstration) and DARPA program awards (Pulling Guard Program)."
+   },
+   {
+    "type": "Managed Services",
+    "title": "Long-Term Sustainment and Mission Services",
+    "description": "Multi-year sustainment, training, and mission services bundled into DoD contracts."
+   }
+  ],
+  "distribution_channels": [
+   {
+    "type": "Direct Sales (field/enterprise)",
+    "scope": "Single Country/ Domestic",
+    "title": "Direct sales to U.S. Department of Defense"
+   },
+   {
+    "type": "Marketplace/ app store",
+    "scope": "Single Country/ Domestic",
+    "title": "Navy MUSV Marketplace"
+   },
+   {
+    "type": "Channel/ Reseller/ VAR",
+    "scope": "Single Country/ Domestic",
+    "title": "Channel partners for services and delivery"
+   },
+   {
+    "type": "Direct Sales (field/enterprise)",
+    "scope": "Global",
+    "title": "International allied government sales"
+   }
+  ],
+  "marketing_channels": [
+   {
+    "type": "Content Marketing/ Blog",
+    "title": "Medium blog (owned publication)"
+   },
+   {
+    "type": "PR/ Earned Media",
+    "title": "Press releases and earned media"
+   },
+   {
+    "type": "Organic social",
+    "title": "LinkedIn organic presence"
+   },
+   {
+    "type": "Events/ conferences",
+    "title": "Industry conferences and exercises"
+   }
+  ],
+  "pricing": [
+   {
+    "model": "Other",
+    "description": "Government procurement contracts (quote-based, not publicly listed)",
+    "billing_cadence": "Multi-year contract"
+   }
+  ],
+  "cost_components": [
+   "Supply Chain",
+   "Personnel",
+   "Technology or R&D",
+   "Infrastructure",
+   "Operations",
+   "Marketing or Sales"
+  ]
+ },
+ "customer_segments": [
+  {
+   "title": "U.S. Department of Defense (Navy, Army, DARPA)",
+   "type": "Business Unit",
+   "primary": true,
+   "use_case": "Maritime domain awareness, ISR, logistics, distributed maritime operations, combat search-and-rescue, hypersonic strike launch, and forward-deployed intelligence."
+  },
+  {
+   "title": "Allied and Foreign Defense Ministries",
+   "type": "Geography",
+   "primary": false,
+   "use_case": "AI-enabled command-and-control integration, autonomous vessel deployment, and life-cycle maintenance cooperation."
+  },
+  {
+   "title": "Commercial Maritime Operators",
+   "type": "Use Case",
+   "primary": false,
+   "use_case": "Long-range logistics, offshore services, scientific research, and dual-use maritime operations."
+  }
+ ],
+ "select_customers": [
+  "U.S. Department of the Navy",
+  "U.S. 5th Fleet Task Force 59",
+  "Defense Advanced Research Projects Agency (DARPA)"
+ ],
+ "scale_indicators": [
+  {
+   "type": "Valuation",
+   "value": "$9.25 billion"
+  },
+  {
+   "type": "Funding Raised",
+   "value": "$2.6 billion total private capital"
+  },
+  {
+   "type": "Contract Wins",
+   "value": "$392 million U.S. Navy production contract"
+  },
+  {
+   "type": "Production Capacity",
+   "value": "Up to 20 Marauders per year; 1,000+ Corsairs annually"
+  },
+  {
+   "type": "Headcount",
+   "value": "1,300+ employees"
+  },
+  {
+   "type": "Infrastructure Footprint",
+   "value": "500,000 sq ft Texas + 300,000+ sq ft Louisiana expansion"
+  },
+  {
+   "type": "Technical Performance",
+   "value": "Design-to-water in under one year for Marauder"
+  }
+ ],
+ "products": [
+  {
+   "name": "Corsair Autonomous Surface Vessel",
+   "category": "Autonomous Surface Vessel (Small USV)",
+   "description": "A 24-foot autonomous surface vessel designed for hybrid fleet operations. Carries up to 1,000 pounds of payload, travels over 1,000 nautical miles, reaches speeds of 35 knots, and can loiter autonomously for more than 50 days.",
+   "url": "https://www.saronic.com/vessels"
+  },
+  {
+   "name": "Marauder Medium Unmanned Surface Vessel (MUSV)",
+   "category": "Autonomous Surface Vessel (Medium USV / MUSV)",
+   "description": "A 150-foot (also described as 180-foot) medium unmanned surface vessel with up to 150-metric-ton modular payload capacity, top speed of 25+ knots, and range of up to 5,400 nautical miles.",
+   "url": "https://www.saronic.com/vessels"
+  },
+  {
+   "name": "Mirage Autonomous Surface Vessel",
+   "category": "Autonomous Surface Vessel",
+   "description": "An autonomous surface vessel in Saronic's expanding USV portfolio for ISR, patrol, and payload delivery.",
+   "url": "https://www.saronic.com/vessels"
+  },
+  {
+   "name": "Cipher Autonomous Surface Vessel",
+   "category": "Autonomous Surface Vessel",
+   "description": "An autonomous surface vessel in Saronic's expanding USV portfolio for ISR, patrol, and payload delivery.",
+   "url": "https://www.saronic.com/vessels"
+  },
+  {
+   "name": "Spyglass Autonomous Surface Vessel",
+   "category": "Autonomous Surface Vessel (Smaller-Class USV)",
+   "description": "A smaller-class autonomous surface vessel for ISR, patrol, and payload delivery missions.",
+   "url": "https://www.saronic.com/vessels"
+  },
+  {
+   "name": "Cutlass Autonomous Surface Vessel",
+   "category": "Autonomous Surface Vessel (Smaller-Class USV)",
+   "description": "A smaller-class autonomous surface vessel for ISR, patrol, and payload delivery missions.",
+   "url": "https://www.saronic.com/vessels"
+  },
+  {
+   "name": "Echelon Command-and-Control Platform",
+   "category": "Command-and-Control Software Platform",
+   "description": "Unified software platform for mission planning, simulation, and command-and-control of autonomous surface vessels, applied across the vessel portfolio.",
+   "url": "https://www.saronic.com/echelon"
+  }
+ ],
+ "partnerships": [
+  {
+   "name": "Castelion",
+   "tier": "Flagship",
+   "type": "Strategic or Co-development Partner",
+   "date": "2026-06-11",
+   "description": "Integrate Castelion's Blackbeard hypersonic missile onto the Marauder, with an at-sea launch demonstration planned for 2027."
+  },
+  {
+   "name": "Lloyd's Register",
+   "tier": "Flagship",
+   "type": "Strategic or Co-development Partner",
+   "date": "2026-05-18",
+   "description": "Safe and scalable deployment of maritime autonomy in the UK, Europe, and Australia; co-development of technical standards."
+  },
+  {
+   "name": "NVIDIA",
+   "tier": "Core",
+   "type": "Strategic or Co-development Partner",
+   "date": "",
+   "description": "Strategic collaboration spanning autonomy, AI, and next-generation shipbuilding."
+  },
+  {
+   "name": "Palantir Technologies",
+   "tier": "Core",
+   "type": "Strategic or Co-development Partner",
+   "date": "2025-03",
+   "description": "Partnership to accelerate Saronic's AI and autonomous navigation capabilities."
+  },
+  {
+   "name": "American Bureau of Shipping (ABS)",
+   "tier": "Core",
+   "type": "Strategic or Co-development Partner",
+   "date": "",
+   "description": "Strategic MOU to support the safe adoption of maritime autonomy; classification activities through ABS."
+  },
+  {
+   "name": "NCSIST (Taiwan)",
+   "tier": "Core",
+   "type": "Strategic or Co-development Partner",
+   "date": "2026-04",
+   "description": "MOU to explore AI-enabled maritime capabilities, command-and-control software, and dual-use autonomous surface vessels."
+  },
+  {
+   "name": "DARPA",
+   "tier": "Core",
+   "type": "Others",
+   "date": "",
+   "description": "Selected for DARPA's Pulling Guard Program."
+  },
+  {
+   "name": "U.S. Department of the Navy (NAVSEA / ONR)",
+   "tier": "Core",
+   "type": "Others",
+   "date": "2023-10",
+   "description": "Two R&D agreements around the 2023 Series A raise."
+  },
+  {
+   "name": "Vigor Marine Group",
+   "tier": "Minor",
+   "type": "Strategic or Co-development Partner",
+   "date": "",
+   "description": "Partnership supporting manufacturing and service delivery capacity."
+  },
+  {
+   "name": "Hornbeck Offshore",
+   "tier": "Minor",
+   "type": "Strategic or Co-development Partner",
+   "date": "",
+   "description": "Partnership on offshore services using Saronic's autonomous surface vessels."
+  }
+ ],
+ "rounds": [
+  {
+   "date": "2023-02-07",
+   "round": "Seed",
+   "amount": 15000000,
+   "pre": null,
+   "investors": 9,
+   "lead": [
+    "8VC"
+   ]
+  },
+  {
+   "date": "2023-10-09",
+   "round": "Series A",
+   "amount": 55000000,
+   "pre": null,
+   "investors": 11,
+   "lead": [
+    "Caffeinated Capital"
+   ]
+  },
+  {
+   "date": "2024-07-19",
+   "round": "Series B",
+   "amount": 175499911,
+   "pre": 824500089,
+   "investors": 13,
+   "lead": [
+    "Andreessen Horowitz"
+   ]
+  },
+  {
+   "date": "2025-02-18",
+   "round": "Series C",
+   "amount": 600000000,
+   "pre": 3400000000,
+   "investors": 10,
+   "lead": []
+  },
+  {
+   "date": "2025-04-01",
+   "round": "Debt-Funded",
+   "amount": 150000000,
+   "pre": null,
+   "investors": 1,
+   "lead": [
+    "Hercules Capital"
+   ]
+  },
+  {
+   "date": "2026-03-31",
+   "round": "Series D",
+   "amount": 1750000000,
+   "pre": 7500000000,
+   "investors": 15,
+   "lead": [
+    "Kleiner Perkins"
+   ]
+  }
+ ],
+ "investors": [
+  [
+   "Kleiner Perkins",
+   "Series D"
+  ],
+  [
+   "Advent International",
+   "Series D"
+  ],
+  [
+   "Bessemer Venture Partners",
+   "Series D"
+  ],
+  [
+   "DFJ Growth",
+   "Series D"
+  ],
+  [
+   "Franklin Templeton",
+   "Series D"
+  ],
+  [
+   "BAM Elevate",
+   "Series D"
+  ],
+  [
+   "Manhattan Venture Partners (MVP)",
+   "Series D"
+  ],
+  [
+   "Founders Future",
+   "Series D"
+  ],
+  [
+   "ID8 Investments",
+   "Series D"
+  ],
+  [
+   "Alpha Partners",
+   "Series D"
+  ],
+  [
+   "Hercules Capital",
+   "Debt-Funded"
+  ],
+  [
+   "General Catalyst",
+   "Series C"
+  ],
+  [
+   "Bossa Invest",
+   "Series C"
+  ],
+  [
+   "MVP Ventures",
+   "Series C"
+  ],
+  [
+   "NightDragon",
+   "Series B"
+  ],
+  [
+   "Friends & Family Capital",
+   "Series B"
+  ],
+  [
+   "SignalRank",
+   "Series B"
+  ],
+  [
+   "Gallery Ventures",
+   "Series B"
+  ],
+  [
+   "Pari Passu Venture Partners",
+   "Series B"
+  ],
+  [
+   "Inertia Ventures",
+   "Series B"
+  ],
+  [
+   "Caffeinated Capital",
+   "Seed, Series A-D"
+  ],
+  [
+   "Lightspeed Venture Partners",
+   "Series A-C"
+  ],
+  [
+   "Ensemble VC",
+   "Series A-C"
+  ],
+  [
+   "8VC",
+   "Seed, Series A-D"
+  ],
+  [
+   "Andreessen Horowitz",
+   "Seed, Series A-D"
+  ],
+  [
+   "Silent Ventures",
+   "Seed, Series A-D"
+  ],
+  [
+   "Point72 Ventures",
+   "Seed, Series A"
+  ],
+  [
+   "US Innovative Technology Fund",
+   "Seed, Series A"
+  ],
+  [
+   "Contrarian Thinking Capital",
+   "Series A"
+  ],
+  [
+   "Cubit Capital",
+   "Series A"
+  ],
+  [
+   "Overmatch Ventures",
+   "Series A"
+  ],
+  [
+   "Quiet Capital",
+   "Seed"
+  ],
+  [
+   "Haystack",
+   "Seed"
+  ],
+  [
+   "Geodesic Capital",
+   "Seed"
+  ],
+  [
+   "Sozo Ventures",
+   "Seed"
+  ]
+ ],
+ "total_funding": 2745500000,
+ "funding_stage": "Series D",
+ "last_funding_date": "2026-03-31",
+ "management": [
+  [
+   "Dino Mavrookas",
+   "Co-Founder and CEO",
+   "Chief Executive Officer",
+   "Former U.S. Navy SEAL with eleven years of service and eight combat tours, previously led technology investments at Vista Equity Partners.",
+   "",
+   "Navy SEAL Foundation (Board Director); Vista Equity Partners",
+   "https://www.linkedin.com/in/dino-mavrookas-190244127/"
+  ],
+  [
+   "Rob Lehman",
+   "Co-Founder and CCO",
+   "CXO",
+   "Former U.S. Marine Corps Lieutenant Colonel with 21 years of service, previously CEO of TTI and a program lead at Northrop Grumman and ManTech.",
+   "BA in International Politics, Penn State University",
+   "USMC; TTI; ManTech International; Northrop Grumman; 9 Line Solutions",
+   "https://www.linkedin.com/in/rob-lehman-8387634/"
+  ],
+  [
+   "Vibhav Altekar",
+   "Co-Founder and CTO",
+   "CXO",
+   "Former Anduril engineering lead on the Royal Australian Navy's Ghost Shark program; earlier roles at Twitter, Juicero, and 8VC.",
+   "Electrical Engineering, UC Davis",
+   "Anduril Industries; Twitter; Juicero; 8VC",
+   "https://www.linkedin.com/in/vibhavaltekar/"
+  ],
+  [
+   "Doug Lambert",
+   "Co-Founder and COO",
+   "CXO",
+   "Former Head of Engineering at Liquid Robotics (Wave Glider) and VP Engineering at Terradepth.",
+   "BS Electrical Engineering, Lehigh; MEM, Dartmouth",
+   "Liquid Robotics; Terradepth",
+   "https://www.linkedin.com/in/doug-lambert-00463a1b"
+  ],
+  [
+   "Patrick DePriest",
+   "Chief Financial Officer",
+   "CXO",
+   "Former CFO at Merlin Labs with nearly 20 years of corporate finance experience across high-growth technology companies.",
+   "BA Economics and MS Accounting, UMass Amherst; MBA, Boston College",
+   "Merlin Labs",
+   "https://www.linkedin.com/in/patrick-depriest-0a5a226/"
+  ],
+  [
+   "Soo Cho",
+   "Chief People Officer",
+   "CXO",
+   "Joined July 2025; former COO at Merlin Labs, with more than eight years at Palantir in employment law and people leadership.",
+   "JD, USC Gould; BA Political Science, UC Berkeley",
+   "Merlin Labs; Palantir Technologies; Seyfarth Shaw; Fenwick & West",
+   "https://www.linkedin.com/in/soo-cho-0b653610/"
+  ],
+  [
+   "Tobi Young",
+   "General Counsel",
+   "CXO",
+   "20+ years across all three branches of the federal government and Fortune 500 companies; Chair of the Nominating and Governance Committee on the Halliburton Board.",
+   "",
+   "Halliburton; Cognizant; U.S. Supreme Court; White House Counsel; DOJ",
+   "https://www.linkedin.com/in/tobi-young-63171b66/"
+  ],
+  [
+   "Nick Stoner",
+   "VP of Growth",
+   "VP",
+   "Leads Defense Growth; former Senior Director of Maritime Business Development at Anduril and former U.S. Navy Special Operations officer.",
+   "MBA, Berkeley Haas; UC San Diego",
+   "Anduril Industries; U.S. Navy",
+   "https://www.linkedin.com/in/nick-stoner-915241121/"
+  ],
+  [
+   "Sam Lisbonne",
+   "VP of Product",
+   "VP",
+   "Former Technical Director for an advanced Navy R&D team; prior experience at the Defense Innovation Unit, Lawrence Livermore, and Kratos.",
+   "MS Engineering for National Security and BS Mechanical Engineering, Stanford",
+   "U.S. Navy; Defense Innovation Unit; Lawrence Livermore; Kratos",
+   "https://www.linkedin.com/in/samlisbonne/"
+  ],
+  [
+   "Dave Cascalenda",
+   "VP of Corporate Development",
+   "VP",
+   "Leads M&A, strategic partnerships, and corporate strategy; former Head of Corporate Development at Axiom Space and 10-year investment banker.",
+   "BA Financial Markets, University of Minnesota Duluth",
+   "Axiom Space; Investment banking",
+   "https://www.linkedin.com/in/dave-cascalenda-07462432/"
+  ],
+  [
+   "Goutham Subramanian",
+   "VP of Software",
+   "VP",
+   "Leads Saronic's software department; former Anduril engineering lead on new product development and founder of a distributed sensing startup.",
+   "BS Electrical Engineering, NC State",
+   "Anduril Industries",
+   "https://www.linkedin.com/in/goutham-subramanian/"
+  ],
+  [
+   "Natalie Wiegand",
+   "VP of Global Expansion & Integration",
+   "VP",
+   "Oversees evaluation and acquisition of manufacturing and operations facilities worldwide; former Chief of Staff and VP of People at Capital Factory and early Tesla Executive Search member.",
+   "Economics, UC Santa Cruz",
+   "Capital Factory; Tesla; Draper University",
+   "https://www.linkedin.com/in/natalie-wiegand-37b75455/"
+  ],
+  [
+   "Blake Brickman",
+   "VP of Government Affairs",
+   "VP",
+   "Former Chief of Staff to a U.S. Senator and to the Governor of Kentucky, Deputy Attorney General in Texas, five years at 8VC.",
+   "BA Vanderbilt; JD, University of Kentucky",
+   "8VC; U.S. Senate; State of Kentucky; State of Texas",
+   "https://www.linkedin.com/in/blake-brickman-08359110a/"
+  ],
+  [
+   "Jonas Brown",
+   "VP of Programs",
+   "VP",
+   "Leads program execution, delivery, and lifecycle support; nearly two decades across U.S. Navy and industry roles in shipbuilding and autonomous systems.",
+   "BS NC State; MS Systems Engineering, Naval Postgraduate School",
+   "U.S. Navy",
+   "https://www.linkedin.com/in/jonasbrown1/"
+  ],
+  [
+   "John Simmons",
+   "VP of Mission Services",
+   "VP",
+   "VP of Mission Services since August 2024; former VP of Post-Sales Operations at Peloton and Chief of Staff at AT&T.",
+   "BS Environmental Design, University of Minnesota",
+   "Peloton Interactive; AT&T",
+   "https://www.linkedin.com/in/john-simmons/"
+  ],
+  [
+   "John Morgan",
+   "Head of Manufacturing",
+   "Head of Department",
+   "Nine-year SpaceX veteran who led development of the full production line for the Raptor engine.",
+   "",
+   "SpaceX",
+   "https://www.linkedin.com/in/john-morgan-8bb8b869"
+  ],
+  [
+   "James E. Rainey",
+   "Strategic Advisor",
+   "Advisor",
+   "Retired U.S. Army General; former Commanding General of United States Army Futures Command.",
+   "",
+   "United States Army Futures Command",
+   ""
+  ],
+  [
+   "Samuel \"Luke\" Peterson",
+   "Strategic Advisor",
+   "Advisor",
+   "Retired U.S. Army Brigadier General; former Program Executive Officer for Combat Support & Combat Service Support.",
+   "",
+   "U.S. Army",
+   ""
+  ]
+ ],
+ "recent_moves": [
+  {
+   "date": "2026-06-11",
+   "type": "Partnership",
+   "text": "Partnered with Castelion to integrate the Blackbeard hypersonic missile onto the Marauder; at-sea launch demonstration planned for 2027."
+  },
+  {
+   "date": "2026-05-18",
+   "type": "Partnership",
+   "text": "Strategic partnership with Lloyd's Register covering the UK, Europe, and Australia."
+  },
+  {
+   "date": "2026-04",
+   "type": "Partnership",
+   "text": "MOU with Taiwan's NCSIST on AI-enabled command and control and ASV deployment."
+  },
+  {
+   "date": "2026-03-31",
+   "type": "Funding Round",
+   "text": "Closed a $1.75B Series D led by Kleiner Perkins at a $9.25B post-money valuation."
+  },
+  {
+   "date": "2026-03",
+   "type": "Expansion",
+   "text": "Announced the Port Alpha next-generation shipyard alongside a $300M Louisiana expansion and a 500,000 sq ft Texas facility."
+  },
+  {
+   "date": "2025-12",
+   "type": "Contract",
+   "text": "Awarded a $392M U.S. Navy production contract for autonomous surface vessels including the Corsair."
+  },
+  {
+   "date": "2025-04-16",
+   "type": "Acquisition",
+   "text": "Acquired the Gulf Craft shipyard in Franklin, Louisiana."
+  }
+ ],
+ "offices": [
+  [
+   "Austin",
+   "Headquarters",
+   "USA"
+  ],
+  [
+   "Franklin",
+   "Manufacturing Production",
+   "USA"
+  ],
+  [
+   "New Orleans",
+   "Engineering R&D",
+   "USA"
+  ],
+  [
+   "San Diego",
+   "Regional HQ",
+   "USA"
+  ],
+  [
+   "Texas (statewide)",
+   "Manufacturing Production",
+   "USA"
+  ],
+  [
+   "United Kingdom",
+   "Regional HQ",
+   "GBR"
+  ],
+  [
+   "Australia",
+   "Regional HQ",
+   "AUS"
+  ]
+ ],
+ "industry": "Unmanned Surface Vessel Systems"
+}

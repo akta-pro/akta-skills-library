@@ -1,0 +1,3 @@
+interface:
+  display_name: "Investor Company Relationship Graph"
+  short_description: "Build a verified investor-to-private-company relationship dashboard."

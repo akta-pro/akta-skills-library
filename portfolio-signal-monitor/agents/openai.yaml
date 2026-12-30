@@ -1,0 +1,14 @@
+interface:
+  display_name: Portfolio Monitoring — Light
+  short_description: Monitor company news, LinkedIn signals and source logos
+  default_prompt: Use $portfolio-signal-monitor to build a portfolio dashboard for
+    Stripe and Canva for the last 30 days, using akta company logos where available.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

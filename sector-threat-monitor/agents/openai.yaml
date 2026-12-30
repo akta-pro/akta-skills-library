@@ -1,0 +1,3 @@
+interface:
+  display_name: "Sector Threat Monitor"
+  short_description: "Monitor adverse sector signals with a fixed interactive HTML dashboard."

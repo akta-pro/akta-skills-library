@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<script>(function(){try{var t=localStorage.getItem('akta-theme');var d=t==='dark'||(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.setAttribute('data-theme',d?'dark':'light');}catch(e){}})();</script>
+<title>__PAGE_TITLE__ &middot; akta.pro</title>
+<meta name="description" content="__META_DESCRIPTION__">
+<meta name="robots" content="__ROBOTS_CONTENT__">
+<link rel="canonical" href="__CANONICAL_URL__">
+<meta property="og:type" content="article">
+<meta property="og:title" content="__PAGE_TITLE__ &middot; akta.pro">
+<meta property="og:description" content="__META_DESCRIPTION__">
+<meta property="og:site_name" content="akta.pro">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="__CANONICAL_URL__">
+<meta property="article:published_time" content="__DATE_PUBLISHED__">
+<meta property="article:modified_time" content="__DATE_MODIFIED__">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="__PAGE_TITLE__ &middot; akta.pro">
+<meta name="twitter:description" content="__META_DESCRIPTION__">
+__OG_IMAGE_META__<link rel="alternate" type="text/plain" title="LLMs.txt &mdash; machine-readable summary" href="https://akta.pro/llms.txt">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://www.google.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<script type="application/ld+json">
+__SCHEMA_JSON_LD__
+</script>
+<style>
+:root {
+  --bg: #ffffff; --ink: #1a1d1f; --dim: #5a6270;
+  --line: #e5e7eb; --line-soft: #f1f2f4;
+  --mint: #0f9d63; --mint-soft: #e6f7ee; --mint-text: #0a6a43;
+  --ok-bg: #e6f7ee; --ok-ink: #0a6a43;
+  --bm-bg: #eef2ff; --bm-ink: #4338ca;
+  --rev-bg: #fff7ed; --rev-ink: #c2410c;
+  --adj-bg: #f3f0ff; --adj-ink: #6d28d9;
+  --card: #fafafa;
+  --mint-btn: #0c7f50; --mint-btn-hover: #0a6a43; --mint-btn-ink: #ffffff;
+  --thead-bg: #1e2329; --thead-ink: #9aa8b8;
+  --mono: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+  --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+}
+[data-theme="dark"] {
+  --bg: #0f1214; --ink: #e8eaed; --dim: #9aa3ad;
+  --line: #272c31; --line-soft: #191d21;
+  --mint: #34d399; --mint-soft: #0f2e22; --mint-text: #34d399;
+  --ok-bg: #0f2e22; --ok-ink: #34d399;
+  --bm-bg: #1c2140; --bm-ink: #a5b4fc;
+  --rev-bg: #2a1a0f; --rev-ink: #fdba74;
+  --adj-bg: #1f1740; --adj-ink: #c4b5fd;
+  --card: #14181b;
+  --mint-btn: #34d399; --mint-btn-hover: #2bbd88; --mint-btn-ink: #06231a;
+  --thead-bg: #1a1f26; --thead-ink: #8a98a8;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--sans); font-size: 14px; line-height: 1.55;
+  font-feature-settings: "cv05" 1, "cv08" 1, "ss03" 1;
+  text-rendering: optimizeLegibility;
+}
+a { color: inherit; }
+h1, h2, h3, p { text-wrap: pretty; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+:focus-visible { outline: 2px solid var(--mint); outline-offset: 2px; }
+.container { max-width: 1720px; margin: 0 auto; padding: 0 48px; }
+
+/* ---------- masthead ---------- */
+.masthead { border-bottom: 1px solid var(--line); padding: 16px 0; }
+.masthead-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+.masthead-right { display: flex; flex-direction: row; align-items: center; gap: 8px; margin-left: auto; }
+.cta-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 8px; text-decoration: none; color: var(--ink); }
+.brand .dot { width: 7px; height: 7px; background: var(--mint); border-radius: 1px; display: inline-block; flex: 0 0 auto; }
+.brand .brand-word { font-family: var(--mono); font-size: 14px; font-weight: 700; line-height: 20.4px; }
+.brand:hover .brand-word { color: var(--mint-text); }
+
+
+.toplink {
+  display: inline-flex; align-items: center; gap: 4px; color: var(--ink); font-size: 14px; font-weight: 500;
+  text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; white-space: nowrap;
+}
+.toplink:hover { color: var(--mint-text); text-decoration-color: var(--mint); }
+.theme-toggle {
+  display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px;
+  border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--dim); cursor: pointer;
+}
+.theme-toggle:hover { color: var(--ink); border-color: var(--dim); }
+
+.cta-pill {
+  position: relative; display: inline-flex; align-items: center; gap: 4px;
+  padding: 9px 17px; border: 1px solid var(--line); border-radius: 7px;
+  font-family: var(--sans); font-size: 13px; font-weight: 600; letter-spacing: 0;
+  color: var(--ink); text-decoration: none; background: var(--bg); cursor: pointer; white-space: nowrap;
+  transition: border-color .15s, background .15s, color .15s;
+}
+.cta-pill.cta-secondary:hover { border-color: var(--mint); background: var(--mint-soft); color: var(--mint-text); }
+.cta-pill.cta-primary { background: var(--mint-btn); border-color: var(--mint-btn); color: var(--mint-btn-ink); }
+.cta-pill.cta-primary:hover { background: var(--mint-btn-hover); border-color: var(--mint-btn-hover); color: var(--mint-btn-ink); }
+
+.cta-pill[data-tip]::after {
+  content: attr(data-tip);
+  position: absolute; top: calc(100% + 9px); left: 50%;
+  transform: translateX(-50%) translateY(-3px);
+  background: var(--ink); color: var(--bg);
+  font-family: var(--sans); font-size: 13px; font-weight: 600; line-height: 1.3;
+  letter-spacing: 0; padding: 8px 12px; border-radius: 8px; white-space: nowrap;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.18);
+  opacity: 0; pointer-events: none; z-index: 60;
+  transition: opacity .15s ease, transform .15s ease;
+}
+.cta-pill[data-tip]::before {
+  content: ""; position: absolute; top: calc(100% + 3px); left: 50%;
+  transform: translateX(-50%) translateY(-3px);
+  border: 5px solid transparent; border-bottom-color: var(--ink);
+  opacity: 0; pointer-events: none; z-index: 60;
+  transition: opacity .15s ease, transform .15s ease;
+}
+.cta-pill[data-tip]:hover::after, .cta-pill[data-tip]:hover::before,
+.cta-pill[data-tip]:focus-visible::after, .cta-pill[data-tip]:focus-visible::before {
+  opacity: 1; transform: translateX(-50%) translateY(0);
+}
+
+/* ---------- page head ---------- */
+.eyebrow {
+  font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--dim); display: block; padding-top: 28px;
+}
+.eyebrow .square { display: inline-block; width: 6px; height: 6px; background: var(--mint); margin-right: 8px; vertical-align: middle; }
+h1 { font-size: 30px; line-height: 1.2; font-weight: 600; letter-spacing: -0.015em; padding: 10px 0 20px; }
+h1 .mint { color: var(--mint); }
+.subtitle { color: var(--dim); font-size: 15px; line-height: 1.6; padding-bottom: 24px; max-width: 76ch; }
+
+.meta-inline {
+  display: flex; gap: 8px 20px; flex-wrap: wrap; font-size: 12px; line-height: 1.6;
+  color: var(--dim); font-variant-numeric: tabular-nums;
+}
+.meta-inline span b { color: var(--ink); font-weight: 500; }
+.meta-inline .sep { color: var(--line); }
+.page-provenance { padding-bottom: 26px; }
+.page-provenance a { color: var(--mint-text); text-decoration: none; }
+.page-provenance a:hover { text-decoration: underline; }
+
+/* ---------- summary / takeaways ---------- */
+.summary { margin-top: 4px; padding-bottom: 28px; }
+.summary .subtitle { padding-bottom: 6px; }
+.takeaways-list { list-style: none; display: flex; flex-direction: column; gap: 6px; margin-top: 4px; }
+.takeaways-list li { font-size: 12px; color: var(--dim); line-height: 1.55; padding-left: 16px; position: relative; }
+.takeaways-list li::before { content: "\2014"; position: absolute; left: 0; color: var(--mint-text); }
+.takeaways-list li b { color: var(--ink); font-weight: 600; }
+.takeaways-list .n { color: var(--mint-text); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* ---------- stat strip ---------- */
+.stat-strip { padding: 0 0 32px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.stat { border: 1px solid var(--line); border-radius: 8px; padding: 18px; background: var(--card); }
+.stat .label { font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: .06em; color: var(--dim); margin-bottom: 8px; }
+.stat .value { font-size: 26px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; color: var(--ink); font-variant-numeric: tabular-nums; }
+.stat .value.mint { color: var(--mint); }
+.stat .sub { font-size: 12px; color: var(--dim); margin-top: 6px; line-height: 1.5; }
+
+/* ---------- table ---------- */
+.table-section { padding: 12px 0 48px; }
+.table-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; }
+table { border-collapse: collapse; font-size: 13px; width: 100%; table-layout: fixed; font-variant-numeric: tabular-nums; }
+thead th {
+  text-align: left; padding: 14px 18px;
+  font-family: var(--mono); font-size: 11px; text-transform: uppercase;
+  letter-spacing: 0.06em; color: var(--thead-ink); font-weight: 600;
+  border-bottom: 1.5px solid var(--line);
+  position: sticky; top: 0; z-index: 2; background: var(--thead-bg);
+}
+thead th:first-child { border-top-left-radius: 8px; padding-left: 14px; padding-right: 10px; }
+thead th:last-child { border-top-right-radius: 8px; }
+tbody td, tbody th {
+  padding: 18px 18px; border-bottom: 1px solid var(--line); vertical-align: top;
+  overflow-wrap: break-word; text-align: left; font-weight: 400;
+}
+tbody td.col-rank, tbody th.col-rank { padding-left: 14px; padding-right: 10px; }
+tbody tr:hover { background: var(--line-soft); }
+tbody tr:last-child td, tbody tr:last-child th { border-bottom: none; }
+tbody tr.flash > * { background: var(--mint-soft); transition: background 1.2s ease; }
+tbody tr.anchor-row > td, tbody tr.anchor-row > th { background: var(--mint-soft); }
+tbody tr.anchor-row:hover > td, tbody tr.anchor-row:hover > th { background: var(--ok-bg); }
+
+/* column widths — must sum to ~100% for table-layout:fixed */
+.col-rank { width: 3%; }
+.col-company { width: 13%; }
+.col-category { width: 9%; }
+.col-products { width: 21%; }
+.col-bm { width: 22%; }
+.col-funding { width: 12%; white-space: nowrap; }
+.col-customers { width: 20%; }
+
+/* column-specific TBODY colors (scoped so they don't clobber thead-ink) */
+tbody .col-rank { font-family: var(--mono); font-size: 12px; color: var(--dim); white-space: nowrap; text-align: center; }
+tbody .col-category { font-size: 12px; color: var(--dim); line-height: 1.5; }
+tbody .col-customers { font-size: 12px; color: var(--ink); line-height: 1.6; }
+tbody .col-products { font-size: 12px; line-height: 1.6; }
+.chip-prod { background: var(--ok-bg); color: var(--ok-ink); font-size: 11px; font-weight: 500; border: 1px solid transparent; }
+.customer-list { color: var(--ink); }
+.prod-desc { font-size: 12px; color: var(--dim); margin-top: 8px; line-height: 1.55; }
+.customer-list .customer-more { color: var(--dim); font-size: 11px; margin-top: 4px; display: block; }
+
+.company-cell { display: flex; align-items: flex-start; gap: 10px; }
+.logo-wrap {
+  width: 40px; height: 34px; flex: 0 0 40px;
+  border: 1px solid var(--line); border-radius: 7px; background: #fff;
+  display: grid; place-items: center; overflow: hidden; text-decoration: none;
+}
+[data-theme="dark"] .logo-wrap { background: #f3f4f6; }
+.logo-wrap img { max-width: 30px; max-height: 24px; width: auto; height: auto; object-fit: contain; display: block; }
+.logo-fallback {
+  display: none; place-items: center; width: 100%; height: 100%;
+  font-family: var(--mono); font-size: 13px; font-weight: 700; color: var(--dim);
+}
+.logo-anchor { border-color: var(--mint); }
+.col-company .company-link { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 2px; font-weight: 600; font-size: 15px; }
+.col-company a.company-link:hover { color: var(--mint-text); text-decoration-color: var(--mint); }
+.link-arrow { display: inline-block; font-size: 11px; font-weight: 500; color: var(--dim); margin-left: 4px; text-decoration: none; }
+.company-link:hover .link-arrow { color: var(--mint-text); }
+.company-meta { font-size: 12px; color: var(--dim); margin-top: 6px; line-height: 1.6; }
+.company-demo { font-size: 11px; color: var(--dim); margin-top: 4px; line-height: 1.55; font-variant-numeric: tabular-nums; text-wrap: pretty; }
+.company-demo .demo-year { font-family: var(--mono); font-weight: 600; color: var(--ink); }
+
+.chip-row { display: flex; flex-wrap: wrap; gap: 6px 6px; }
+.chip { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 500; white-space: nowrap; line-height: 1.5; }
+.chip-bm { background: var(--bm-bg); color: var(--bm-ink); }
+.chip-rev { background: var(--rev-bg); color: var(--rev-ink); }
+.chip-anchor { background: var(--ok-bg); color: var(--ok-ink); font-size: 10px; }
+.chip-direct { background: var(--bm-bg); color: var(--bm-ink); font-size: 10px; }
+.chip-adj { background: var(--adj-bg); color: var(--adj-ink); font-size: 10px; }
+.bm-desc { font-size: 12px; color: var(--dim); margin-top: 8px; line-height: 1.55; }
+
+.demo-val { font-size: 13px; font-weight: 600; color: var(--ink); font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.demo-sub { font-size: 11px; color: var(--dim); margin-top: 3px; line-height: 1.45; }
+
+.fv-label { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--dim); margin-bottom: 4px; }
+.metric-value { font-size: 15px; font-weight: 600; margin-bottom: 6px; font-variant-numeric: tabular-nums; color: var(--mint-text); }
+.metric-value a { color: var(--mint-text); text-decoration: none; }
+.metric-value a:hover { text-decoration: underline; }
+.metric-value.no-data { color: var(--dim); font-weight: 500; }
+.bar-track { width: 100%; max-width: 140px; height: 4px; border-radius: 3px; background: var(--line-soft); overflow: hidden; margin-top: 2px; }
+.bar-fill { height: 100%; border-radius: 3px; background: var(--mint); }
+.fund-meta { font-size: 11px; color: var(--dim); margin-top: 6px; line-height: 1.45; }
+
+
+/* stage chips in funding column */
+.chip-stage { background: var(--adj-bg); color: var(--adj-ink); font-size: 10px; padding: 2px 7px; }
+.chip-ok    { background: var(--ok-bg);  color: var(--ok-ink);  font-size: 10px; padding: 2px 7px; }
+.chip-acq   { background: var(--rev-bg); color: var(--rev-ink); font-size: 10px; padding: 2px 7px; }
+.col-funding .chip { display: inline-block; margin-bottom: 6px; }
+
+/* ---------- industry / methodology ---------- */
+.industry { padding: 8px 0 44px; border-top: 1px solid var(--line); }
+.industry h2 { font-size: 15px; font-weight: 600; margin: 28px 0 18px; }
+.industry-grid { display: grid; grid-template-columns: minmax(0, 72ch) minmax(0, 1fr); gap: 0 64px; align-items: start; }
+.industry-prose p { font-size: 14px; color: var(--ink); line-height: 1.7; margin-bottom: 14px; }
+.industry-prose p:last-child { margin-bottom: 0; }
+.industry-prose p.excluded { color: var(--dim); font-size: 13px; }
+.taxonomy { display: grid; grid-template-columns: repeat(auto-fit, minmax(228px, 1fr)); gap: 16px; }
+.tax-card { border: 1px solid var(--line); border-radius: 8px; padding: 16px; background: var(--card); }
+.tax-label { font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: .06em; color: var(--dim); margin-bottom: 11px; }
+.tax-card ul { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+.tax-card li { font-size: 13px; line-height: 1.5; color: var(--ink); }
+.tax-code { font-family: var(--mono); font-size: 13px; font-weight: 600; color: var(--ink); margin-right: 7px; }
+
+/* ---------- methodology + footer ---------- */
+.methodology { padding: 28px 0 40px; border-top: 1px solid var(--line); }
+.methodology h2 { font-size: 15px; font-weight: 600; margin-bottom: 14px; }
+.methodology ul { columns: 2 320px; column-gap: 64px; list-style: none; }
+.methodology li {
+  font-size: 13px; color: var(--dim); line-height: 1.65;
+  break-inside: avoid; position: relative; padding-left: 16px; margin-bottom: 10px;
+}
+.methodology li:last-child { margin-bottom: 0; }
+.methodology li::before { content: "\2022"; position: absolute; left: 0; color: var(--dim); }
+.methodology a { color: var(--mint-text); text-decoration: none; }
+.methodology a:hover { text-decoration: underline; }
+.site-footer { border-top: 1px solid var(--line); padding: 20px 0; }
+.footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: 12px; color: var(--dim); }
+.footer-inner a { color: var(--dim); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+.footer-inner a:hover { color: var(--ink); }
+
+/* ---------- floating launcher ---------- */
+.launcher { position: fixed; right: 24px; bottom: 24px; z-index: 50; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; font-family: var(--sans); }
+#launcher-panel {
+  width: min(340px, calc(100vw - 32px)); background: var(--bg); border: 1px solid var(--line);
+  border-radius: 12px; box-shadow: 0 18px 44px rgba(0,0,0,0.16); padding: 18px; transform-origin: bottom right;
+}
+#launcher-panel[hidden] { display: none; }
+#launcher-panel .lp-title { font-size: 15px; font-weight: 600; }
+#launcher-panel .lp-body { font-size: 13px; color: var(--dim); margin-top: 7px; line-height: 1.6; }
+.launcher-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 15px; }
+.launcher-actions .cta-pill { justify-content: center; text-align: center; }
+#launcher-btn {
+  display: inline-flex; align-items: center; gap: 9px; padding: 12px 22px;
+  border: 1px solid var(--mint-btn); border-radius: 999px;
+  background: var(--mint-btn); color: var(--mint-btn-ink);
+  font-family: var(--sans); font-size: 14px; font-weight: 600; letter-spacing: -0.005em;
+  cursor: pointer; box-shadow: 0 8px 22px rgba(10,90,58,0.34);
+  transition: background .15s, box-shadow .15s;
+}
+#launcher-btn:hover { background: var(--mint-btn-hover); border-color: var(--mint-btn-hover); box-shadow: 0 10px 26px rgba(10,90,58,0.4); }
+#launcher-btn .mark { width: 7px; height: 7px; border-radius: 2px; background: var(--mint-btn-ink); flex: 0 0 auto; }
+#launcher-btn .caret { transition: transform .18s ease; }
+#launcher-btn[aria-expanded="true"] .caret { transform: rotate(180deg); }
+
+/* ---------- connect modal ---------- */
+dialog { border: none; padding: 0; color: var(--ink); background: transparent; }
+dialog::backdrop { background: rgba(26,29,31,0.5); }
+#cm-modal {
+  margin: auto; border: 1px solid var(--line); border-radius: 12px; padding: 0;
+  width: min(880px, calc(100% - 32px)); max-height: 90vh; color: var(--ink); background: var(--bg);
+  box-shadow: 0 24px 64px rgba(0,0,0,0.2); font-family: var(--sans); overflow: hidden;
+}
+.cm-head { position: relative; padding: 22px 24px 16px; border-bottom: 1px solid var(--line); }
+.cm-eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: var(--dim); }
+.cm-title { font-size: 20px; font-weight: 600; margin-top: 7px; letter-spacing: -0.015em; }
+.cm-sub { font-size: 14px; color: var(--dim); margin-top: 7px; line-height: 1.6; }
+.cm-close {
+  position: absolute; top: 16px; right: 16px; width: 28px; height: 28px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid var(--line); border-radius: 7px; background: var(--bg); color: var(--dim); cursor: pointer;
+}
+.cm-close:hover { color: var(--ink); border-color: var(--dim); }
+.cm-body { display: grid; grid-template-columns: 1fr 1fr; overflow-y: auto; max-height: calc(90vh - 200px); }
+.cm-left { padding: 22px 24px; display: flex; flex-direction: column; gap: 20px; }
+.cm-right { padding: 22px 24px; border-left: 1px solid var(--line); }
+.cm-credits { display: flex; flex-direction: column; gap: 6px; }
+.cm-credit { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink); }
+.ico-ok { color: var(--mint-text); flex: 0 0 auto; }
+.ico-info { color: var(--dim); flex: 0 0 auto; }
+.muted { color: var(--dim); }
+.cm-step { display: flex; gap: 12px; }
+.cm-step-num {
+  width: 22px; height: 22px; border-radius: 50%; background: var(--mint-soft); color: var(--mint-text);
+  font-family: var(--mono); font-size: 12px; font-weight: 700;
+  display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; margin-top: 1px;
+}
+.cm-step-body { flex: 1; display: flex; flex-direction: column; gap: 10px; }
+.cm-step-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.cm-step-title { font-size: 14px; font-weight: 600; }
+.cm-guide-toggle {
+  font-size: 12px; font-weight: 500; color: var(--mint-text); background: none; border: none;
+  cursor: pointer; display: inline-flex; align-items: center; gap: 4px; padding: 0;
+}
+.cm-guide-toggle .caret { transition: transform .18s ease; }
+.cm-guide-toggle[aria-expanded="true"] .caret { transform: rotate(180deg); }
+.cm-instruction { font-size: 13px; color: var(--dim); line-height: 1.6; }
+.cm-field-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--dim); margin-bottom: 6px; }
+.cm-url-field {
+  display: flex; align-items: center; justify-content: space-between;
+  border: 1px solid var(--line); border-radius: 7px; padding: 8px 10px;
+  background: var(--line-soft); gap: 10px;
+}
+.cm-url { font-family: var(--mono); font-size: 12px; color: var(--ink); flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.copy-btn {
+  display: inline-flex; align-items: center; gap: 5px; padding: 4px 8px;
+  border: 1px solid var(--line); border-radius: 5px; background: var(--bg);
+  color: var(--dim); font-family: var(--sans); font-size: 12px; font-weight: 500; cursor: pointer;
+  white-space: nowrap; flex: 0 0 auto; transition: border-color .12s, color .12s;
+}
+.copy-btn:hover { border-color: var(--mint); color: var(--mint-text); }
+.copy-btn.icon-only { padding: 5px; }
+.cm-hint { font-size: 12px; color: var(--dim); line-height: 1.6; }
+.cm-hint a { color: var(--mint-text); text-decoration: none; }
+.cm-hint a:hover { text-decoration: underline; }
+.cm-guide { margin-top: 2px; }
+.cm-guide ol { list-style: none; display: flex; flex-direction: column; gap: 8px; counter-reset: guide; }
+.cm-guide li { font-size: 13px; color: var(--dim); line-height: 1.6; padding-left: 20px; position: relative; counter-increment: guide; }
+.cm-guide li::before { content: counter(guide) "."; position: absolute; left: 0; font-family: var(--mono); font-size: 12px; font-weight: 600; color: var(--mint-text); }
+.cm-prompts { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+.cm-prompt {
+  border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px;
+  font-size: 12px; color: var(--dim); line-height: 1.6;
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;
+}
+.cm-prompt p { margin: 0; flex: 1; }
+.cm-prompt-note { font-size: 12px; color: var(--dim); margin-top: 10px; line-height: 1.6; }
+.cm-foot { padding: 16px 24px; border-top: 1px solid var(--line); display: flex; align-items: center; justify-content: flex-end; gap: 12px; }
+.cm-skip { background: none; border: none; font-size: 13px; color: var(--dim); cursor: pointer; padding: 0; }
+.cm-skip:hover { color: var(--ink); }
+.dd { position: relative; }
+.dd-btn {
+  display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px;
+  border: 1px solid var(--line); border-radius: 7px; background: var(--bg);
+  color: var(--ink); font-family: var(--sans); font-size: 13px; font-weight: 500; cursor: pointer;
+}
+.dd-btn:hover { border-color: var(--dim); }
+.dd-list {
+  position: absolute; top: calc(100% + 6px); left: 0; z-index: 70;
+  background: var(--bg); border: 1px solid var(--line); border-radius: 8px;
+  box-shadow: 0 12px 28px rgba(0,0,0,0.14); list-style: none; min-width: 180px; overflow: hidden;
+}
+.dd-list[hidden] { display: none; }
+.dd-opt {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 9px 14px; font-size: 13px; color: var(--ink); cursor: pointer;
+}
+.dd-opt:hover, .dd-opt[aria-selected="true"] { background: var(--mint-soft); color: var(--mint-text); }
+.dd-badge { font-family: var(--mono); font-size: 10px; font-weight: 600; color: var(--mint-text); background: var(--ok-bg); border-radius: 999px; padding: 1px 7px; }
+
+
+/* ---------- responsive ---------- */
+@media (max-width: 1100px) {
+  #peer-table { min-width: 1100px; }
+  .container { padding: 0 28px; }
+  .stat-strip { grid-template-columns: repeat(2, 1fr); }
+  .industry-grid { grid-template-columns: 1fr; }
+  .taxonomy { grid-template-columns: 1fr; }
+}
+@media (max-width: 900px) {
+  .masthead-inner { flex-wrap: wrap; }
+  .toplink { order: 2; }
+}
+@media (max-width: 760px) {
+  .launcher { right: 16px; bottom: 16px; }
+  #launcher-btn { padding: 11px 16px; }
+}
+@media (max-width: 720px) {
+  .cm-body { grid-template-columns: 1fr; }
+  .cm-right { border-left: 0; border-top: 1px solid var(--line); }
+}
+@media (max-width: 640px) {
+  .stat-strip { grid-template-columns: 1fr; }
+  .footer-inner { flex-direction: column; }
+}
+@media (max-width: 560px) {
+  .cta-pill[data-tip]::after, .cta-pill[data-tip]::before { content: none; }
+}
+[data-theme="dark"] #launcher-btn { box-shadow: 0 8px 22px rgba(52,211,153,0.22); }
+[data-theme="dark"] #launcher-btn:hover { box-shadow: 0 10px 26px rgba(52,211,153,0.3); }
+[data-theme="dark"] #cm-modal { box-shadow: 0 24px 64px rgba(0,0,0,0.6); }
+[data-theme="dark"] #launcher-panel { box-shadow: 0 18px 44px rgba(0,0,0,0.55); }
+</style>
+</head>
+<body>
+<main>
+<div class="container">
+
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="brand" href="https://akta.pro">
+        <span class="dot" aria-hidden="true"></span>
+        <span class="brand-word">akta.pro</span>
+      </a>
+
+      <a class="toplink" href="https://docs.akta.pro" target="_blank" rel="noopener">Developer docs &#8599;</a>
+      <div class="masthead-right">
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch to dark theme"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg></button>
+        <div class="cta-row">
+          <button type="button" class="cta-pill cta-secondary" data-open-connect data-tip="Get 50 bonus credits" aria-haspopup="dialog">Connect to AI agent</button>
+          <a class="cta-pill cta-primary" href="https://playground.akta.pro" target="_blank" rel="noopener" data-tip="Try for free, no card">API playground &#8599;</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <header>
+    <span class="eyebrow"><span class="square" aria-hidden="true"></span>__EYEBROW_TEXT__</span>
+    <h1>Top __PEER_COUNT__ <span class="mint">__ANCHOR_NAME__</span> Alternatives &amp; Competitors</h1>
+
+    <section class="summary">
+      <p class="subtitle">__SUBTITLE_TEXT__</p>
+      <ul class="takeaways-list">
+__TAKEAWAYS_LI__
+      </ul>
+    </section>
+
+    <div class="page-provenance">
+      <div class="meta-inline">
+        <span><b>Source</b> akta.pro / Wokelo</span>
+        <span class="sep">&middot;</span>
+        <span><b>Published</b> __PUBLISHED_DISPLAY__</span>
+        <span class="sep">&middot;</span>
+        <span><b>Universe</b> __ANCHOR_NAME__ anchor + __PEER_COUNT__ peer companies</span>
+        <span class="sep">&middot;</span>
+        <span><b>Coverage</b> __COVERAGE_TEXT__</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="stat-strip" aria-label="Summary statistics">
+__STAT_BLOCKS__
+  </div>
+
+  <section class="table-section" aria-labelledby="h-table">
+    <h2 class="sr-only" id="h-table">__ANCHOR_NAME__ alternatives and competitors table</h2>
+    <div class="table-scroll">
+      <table id="peer-table">
+        <caption class="sr-only">__ANCHOR_NAME__ alternatives and competitors: company, category, products and services, business model, total funding with ownership stage, and named customers. __ANCHOR_NAME__ shown first as the anchor company.</caption>
+        <thead>
+          <tr>
+            <th scope="col" class="col-rank">#</th>
+            <th scope="col" class="col-company">Company</th>
+            <th scope="col" class="col-category">Category</th>
+            <th scope="col" class="col-products">Products &amp; Services</th>
+            <th scope="col" class="col-bm">Business Model</th>
+            <th scope="col" class="col-funding">Funding &amp; Stage</th>
+            <th scope="col" class="col-customers">Named Customers</th>
+          </tr>
+        </thead>
+        <tbody>
+__TABLE_ROWS__
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="industry" aria-labelledby="h-def">
+    <div class="industry-grid">
+      <div class="industry-prose">
+        <h2 id="h-def">About this peer landscape</h2>
+__INDUSTRY_PROSE__
+      </div>
+      <div class="industry-codes">
+        <div class="taxonomy">
+          <div class="tax-card">
+            <div class="tax-label">Peer tiers</div>
+            <ul>
+              <li><span class="tax-code">Anchor</span> __ANCHOR_NAME__ &mdash; reference point for the landscape</li>
+              <li><span class="tax-code">Direct</span> __DIRECT_COUNT__ peers competing on __DIRECT_TIER_DESC__</li>
+              <li><span class="tax-code">Adjacent</span> __ADJACENT_COUNT__ peers in __ADJACENT_TIER_DESC__</li>
+            </ul>
+          </div>
+          <div class="tax-card">
+            <div class="tax-label">Category coverage</div>
+            <ul>
+__CATEGORY_COVERAGE_LI__
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="methodology" aria-labelledby="h-method">
+    <h2 id="h-method">Methodology</h2>
+    <ul>
+      <li>Universe built from companies most relevant to __ANCHOR_NAME__ across __COVERAGE_TEXT__, using akta.pro / Wokelo company intelligence.</li>
+      <li>__ANCHOR_NAME__ is shown first as the anchor company. Direct competitors follow, ordered by workflow proximity; adjacent platforms shown last.</li>
+      <li>__EXCLUSIONS_TEXT__</li>
+      <li>Firmographic data (founding year, HQ, funding stage) sourced directly from <a href="https://akta.pro" target="_blank" rel="noopener">akta.pro</a> Company Data.</li>
+__FUNDING_METHODOLOGY_LI__
+__RUN_SCOPE_LI__
+      <li>Business model tags use akta.pro taxonomy. A company may carry multiple tags where multiple motions are active simultaneously.</li>
+      <li>Products &amp; services reflect akta.pro's product data for each company as of __DATA_AS_OF_DISPLAY__.</li>
+      <li>Named customers are sourced from akta.pro's customer data where available. Where a company does not publicly disclose logos, the entry describes the primary customer segment instead.</li>
+    </ul>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>Company intelligence via <a href="https://akta.pro">akta.pro</a> / Wokelo &middot; Data as of __DATA_AS_OF_DISPLAY__</span>
+      <span>&#169; __COPYRIGHT_YEAR__ akta.pro &middot; <a href="https://www.akta.pro/terms" target="_blank" rel="noopener">Terms</a> &middot; <a href="https://docs.akta.pro" target="_blank" rel="noopener">Docs</a></span>
+    </div>
+  </footer>
+
+</div>
+</main>
+
+<div class="launcher">
+  <div id="launcher-panel" hidden inert>
+    <div class="lp-title">Build your own list</div>
+    <p class="lp-body">Connect your agent to akta.pro and build company peer maps like this across sectors and geos.</p>
+    <div class="launcher-actions">
+      <button type="button" class="cta-pill cta-primary" data-open-connect aria-haspopup="dialog">Connect to AI agent</button>
+      <a class="cta-pill cta-secondary" href="https://cal.com/akta.pro/connect-to-your-ai-agent" target="_blank" rel="noopener">Help me integrate (15 mins, free) &#8599;</a>
+    </div>
+  </div>
+  <button type="button" id="launcher-btn" aria-expanded="false" aria-controls="launcher-panel">
+    <span class="mark" aria-hidden="true"></span>
+    <span>Build your own list</span>
+    <svg class="caret" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+  </button>
+</div>
+
+<dialog id="cm-modal" aria-labelledby="cm-title">
+  <div class="cm-head">
+    <div class="cm-eyebrow">Connect</div>
+    <div class="cm-title" id="cm-title">Connect akta.pro to your AI assistant</div>
+    <p class="cm-sub">Add akta.pro as a connector to Claude, ChatGPT or any AI agent, then build company peer landscapes like this across sectors and geos.</p>
+    <button type="button" class="cm-close" data-close-connect aria-label="Close" title="Close"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="cm-body">
+    <div class="cm-left">
+      <div class="cm-credits">
+        <span class="cm-credit"><svg class="ico-ok" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>50 credits on sign-up <span class="muted">(no card)</span></span></span>
+        <span class="cm-credit"><svg class="ico-info" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.4"/></svg><span>50 credits on verification</span></span>
+      </div>
+      <div class="cm-step">
+        <span class="cm-step-num" aria-hidden="true">1</span>
+        <div class="cm-step-body">
+          <div class="cm-step-head"><div class="cm-step-title">Choose your assistant</div></div>
+          <div class="dd">
+            <button type="button" class="dd-btn" id="cm-dd-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="cm-dd-list" aria-labelledby="cm-dd-label">
+              <span id="cm-dd-label">Claude</span><svg class="caret" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <ul class="dd-list" id="cm-dd-list" role="listbox" aria-label="AI assistant" hidden>
+              <li class="dd-opt" id="cm-opt-claude" role="option" data-value="claude" data-label="Claude" aria-selected="true"><span>Claude</span><span class="dd-badge">1 click</span></li>
+              <li class="dd-opt" id="cm-opt-chatgpt" role="option" data-value="chatgpt" data-label="ChatGPT" aria-selected="false"><span>ChatGPT</span></li>
+              <li class="dd-opt" id="cm-opt-claudecode" role="option" data-value="claudecode" data-label="Claude Code" aria-selected="false"><span>Claude Code</span></li>
+              <li class="dd-opt" id="cm-opt-cursor" role="option" data-value="cursor" data-label="Cursor" aria-selected="false"><span>Cursor</span><span class="dd-badge">1 click</span></li>
+              <li class="dd-opt" id="cm-opt-vscode" role="option" data-value="vscode" data-label="VS Code" aria-selected="false"><span>VS Code</span><span class="dd-badge">1 click</span></li>
+              <li class="dd-opt" id="cm-opt-mcp" role="option" data-value="mcp" data-label="Any MCP client" aria-selected="false"><span>Any MCP client</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="cm-step">
+        <span class="cm-step-num" aria-hidden="true">2</span>
+        <div class="cm-step-body">
+          <div class="cm-step-head">
+            <div class="cm-step-title" id="cm-step2-title">Add akta.pro to Claude</div>
+            <button type="button" class="cm-guide-toggle" id="cm-guide-toggle" aria-expanded="false" aria-controls="cm-guide">
+              <span id="cm-guide-toggle-label">See setup guide</span><svg class="caret" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+          </div>
+          <p class="cm-instruction" id="cm-instruction">In Claude: Settings &#8594; Connectors &#8594; Add Connectors</p>
+          <div id="cm-url-block">
+            <div class="cm-field-label">MCP server URL</div>
+            <div class="cm-url-field">
+              <span class="cm-url" id="cm-mcp-url">https://mcp.akta.pro/mcp</span>
+              <button type="button" class="copy-btn" data-copy-target="#cm-mcp-url"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>copy</span></button>
+            </div>
+          </div>
+          <div id="cm-add-block" hidden>
+            <button type="button" class="cta-pill cta-primary" id="cm-add-btn" data-client="claude">Add to Claude &#8599;</button>
+          </div>
+          <div class="cm-guide" id="cm-guide" hidden>
+            <ol id="cm-guide-steps"></ol>
+          </div>
+        </div>
+      </div>
+      <div class="cm-step">
+        <span class="cm-step-num" aria-hidden="true">3</span>
+        <div class="cm-step-body">
+          <div class="cm-step-head"><div class="cm-step-title">Verify to claim 50 bonus credits</div></div>
+          <p class="cm-hint">Need help? <a href="https://cal.com/akta.pro/connect-to-your-ai-agent" target="_blank" rel="noopener">Help me integrate (free 15 min session) &#8599;</a></p>
+        </div>
+      </div>
+    </div>
+    <div class="cm-right">
+      <div class="cm-field-label">Try these prompts</div>
+      <div class="cm-prompts">
+__CM_PROMPTS__
+      </div>
+      <p class="cm-prompt-note">Copy a prompt and paste it into a new chat.</p>
+    </div>
+  </div>
+  <div class="cm-foot">
+    <button type="button" class="cm-skip" data-close-connect>Skip verification</button>
+    <button type="button" class="cta-pill cta-primary" id="cm-verify">Verify &amp; continue &#8594;</button>
+  </div>
+</dialog>
+
+
+
+<script>
+(function () {
+  'use strict';
+
+  var ADD_URLS = { claude: '', cursor: '', vscode: '' };
+  var VERIFY_URL = '';
+  var MCP_URL = 'https://mcp.akta.pro/mcp';
+
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  /* -- theme -- */
+  var root = document.documentElement;
+  var toggle = $('#theme-toggle');
+  var sunMarkup = toggle ? toggle.innerHTML : '';
+  var moonMarkup = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+
+  function paintToggle() {
+    if (!toggle) return;
+    var dark = root.getAttribute('data-theme') === 'dark';
+    toggle.innerHTML = dark ? moonMarkup : sunMarkup;
+    toggle.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+  }
+  paintToggle();
+  if (toggle) {
+    toggle.addEventListener('click', function () {
+      var dark = root.getAttribute('data-theme') === 'dark';
+      root.setAttribute('data-theme', dark ? 'light' : 'dark');
+      try { localStorage.setItem('akta-theme', dark ? 'light' : 'dark'); } catch (e) {}
+      paintToggle();
+    });
+  }
+
+  /* -- copy -- */
+  var checkIcon = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
+  function writeClipboard(text) {
+    try { if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text); } catch (e) {}
+    try { var ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('aria-hidden','true'); ta.style.cssText='position:fixed;opacity:0'; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); } catch (e) {}
+  }
+  function wireCopy(btn, getText) {
+    var original = btn.innerHTML;
+    btn.addEventListener('click', function () {
+      writeClipboard(getText());
+      btn.innerHTML = checkIcon + (btn.classList.contains('icon-only') ? '' : '<span>copied</span>');
+      setTimeout(function () { btn.innerHTML = original; }, 1500);
+    });
+  }
+  $$('[data-copy-target]').forEach(function (btn) { wireCopy(btn, function () { var t = $(btn.getAttribute('data-copy-target')); return t ? t.textContent.trim() : ''; }); });
+  $$('[data-copy-text]').forEach(function (btn) { wireCopy(btn, function () { return btn.getAttribute('data-copy-text'); }); });
+
+  /* -- launcher -- */
+  var lBtn = $('#launcher-btn');
+  var lPanel = $('#launcher-panel');
+  function setLauncher(open) {
+    if (!lBtn || !lPanel) return;
+    lBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    lPanel.hidden = !open;
+    if (open) { lPanel.removeAttribute('inert'); } else { lPanel.setAttribute('inert', ''); }
+  }
+  setLauncher(false);
+  if (lBtn) { lBtn.addEventListener('click', function () { setLauncher(lBtn.getAttribute('aria-expanded') !== 'true'); }); }
+  document.addEventListener('click', function (e) {
+    if (!lBtn || !lPanel || lPanel.hidden) return;
+    if (lPanel.contains(e.target) || lBtn.contains(e.target)) return;
+    setLauncher(false);
+  });
+
+  /* -- modal -- */
+  var modal = $('#cm-modal');
+  var lastOpener = null;
+  var CLIENTS = {
+    claude: { label: 'Claude', instruction: 'In Claude: Settings \u2192 Connectors \u2192 Add Connectors', steps: ['Open Settings \u2192 Connectors \u2192 Add Connectors', 'Name it akta-pro, paste the MCP URL, and complete authentication', 'Enable akta.pro in a new chat'] },
+    chatgpt: { label: 'ChatGPT', instruction: 'In ChatGPT: Settings \u2192 Plugins \u2192 Developer Mode', steps: ['Enable Developer Mode in Settings \u2192 Plugins', 'Open Browse Plugins, click +, name it akta-pro, and paste the MCP URL with OAuth', 'Create the plugin and complete authentication'] },
+    claudecode: { label: 'Claude Code', instruction: 'In Claude Code: add akta.pro as a remote MCP server from your terminal', steps: ['Open your terminal in any project', 'Run claude mcp add with the akta.pro MCP URL', 'Run /mcp to confirm akta.pro is connected'] },
+    cursor: { label: 'Cursor', instruction: 'In Cursor: Settings \u2192 MCP \u2192 Add new MCP server', steps: ['Open Settings \u2192 MCP \u2192 Add new MCP server', 'Paste the akta.pro MCP URL and save', 'Enable akta.pro in a new chat'] },
+    vscode: { label: 'VS Code', instruction: 'In VS Code: Command Palette \u2192 MCP: Add Server \u2192 HTTP or SSE', steps: ['Open the command palette and run MCP: Add Server', 'Choose HTTP or SSE and paste the URL', 'Enable akta.pro in a new chat'] },
+    mcp: { label: 'Any MCP client', instruction: 'Add the URL as a remote MCP server in any client that supports the Model Context Protocol', steps: ["Open your client's MCP server settings", 'Add the akta.pro MCP URL as a remote server', 'Enable akta.pro in a new session'] }
+  };
+
+  function openDialog(d) { if (d && !d.open) d.showModal(); }
+  function closeDialog(d) { if (d && d.open) d.close(); }
+
+  function openModal(opener) {
+    lastOpener = opener;
+    openDialog(modal);
+  }
+
+  var ddBtn = $('#cm-dd-btn');
+  var ddList = $('#cm-dd-list');
+  var ddLabel = $('#cm-dd-label');
+  var currentClient = 'claude';
+
+  function updateClient(val) {
+    currentClient = val;
+    var c = CLIENTS[val] || CLIENTS.claude;
+    if (ddLabel) ddLabel.textContent = c.label;
+    var step2title = $('#cm-step2-title');
+    if (step2title) step2title.textContent = 'Add akta.pro to ' + c.label;
+    var instr = $('#cm-instruction');
+    if (instr) instr.textContent = c.instruction;
+    var addBlock = $('#cm-add-block');
+    var urlBlock = $('#cm-url-block');
+    var addBtn = $('#cm-add-btn');
+    var addUrl = ADD_URLS[val] || '';
+    if (addUrl) {
+      if (addBlock) addBlock.hidden = false;
+      if (urlBlock) urlBlock.hidden = true;
+      if (addBtn) { addBtn.textContent = 'Add to ' + c.label + ' \u2197'; addBtn.setAttribute('data-client', val); }
+    } else {
+      if (addBlock) addBlock.hidden = true;
+      if (urlBlock) urlBlock.hidden = false;
+    }
+    if (ddList) { ddList.hidden = true; if (ddBtn) ddBtn.setAttribute('aria-expanded','false'); }
+  }
+
+  if (ddBtn && ddList) {
+    ddBtn.addEventListener('click', function () {
+      var open = ddList.hidden;
+      ddList.hidden = !open;
+      ddBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    $$('.dd-opt', ddList).forEach(function (opt) {
+      opt.addEventListener('click', function () {
+        $$('.dd-opt', ddList).forEach(function (o) { o.setAttribute('aria-selected','false'); });
+        opt.setAttribute('aria-selected','true');
+        updateClient(opt.getAttribute('data-value'));
+      });
+    });
+    document.addEventListener('click', function (e) {
+      if (!ddBtn.contains(e.target) && !ddList.contains(e.target)) { ddList.hidden = true; ddBtn.setAttribute('aria-expanded','false'); }
+    });
+  }
+
+  var addBtn = $('#cm-add-btn');
+  if (addBtn) {
+    addBtn.addEventListener('click', function () {
+      var url = ADD_URLS[addBtn.getAttribute('data-client')] || '';
+      if (url) window.open(url, '_blank', 'noopener');
+    });
+  }
+
+  var guideToggle = $('#cm-guide-toggle');
+  var guideEl = $('#cm-guide');
+  var guideSteps = $('#cm-guide-steps');
+  if (guideToggle && guideEl) {
+    guideToggle.addEventListener('click', function () {
+      var open = guideToggle.getAttribute('aria-expanded') === 'true';
+      guideToggle.setAttribute('aria-expanded', open ? 'false' : 'true');
+      guideEl.hidden = open;
+      var lbl = $('#cm-guide-toggle-label');
+      if (lbl) lbl.textContent = open ? 'See setup guide' : 'Hide setup guide';
+      if (!open && guideSteps) {
+        var c = CLIENTS[currentClient] || CLIENTS.claude;
+        guideSteps.innerHTML = '';
+        c.steps.forEach(function (s) {
+          var li = document.createElement('li');
+          li.textContent = s.replace('{POS}', 'below');
+          guideSteps.appendChild(li);
+        });
+      }
+    });
+  }
+
+  $$('[data-open-connect]').forEach(function (b) { b.addEventListener('click', function () { openModal(b); }); });
+  $$('[data-close-connect]').forEach(function (b) { b.addEventListener('click', function () { closeDialog(modal); }); });
+  if (modal) {
+    modal.addEventListener('close', function () { if (lastOpener && document.contains(lastOpener)) lastOpener.focus(); });
+    modal.addEventListener('click', function (e) { if (e.target === modal) closeDialog(modal); });
+  }
+  if ($('#cm-verify')) {
+    $('#cm-verify').addEventListener('click', function () { if (VERIFY_URL) window.open(VERIFY_URL,'_blank','noopener'); closeDialog(modal); });
+  }
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { if (lPanel && !lPanel.hidden) { setLauncher(false); } }
+  });
+})();
+</script>
+</body>
+</html>

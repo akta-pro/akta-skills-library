@@ -1,0 +1,414 @@
+{
+  "anchor": {
+    "name": "Vercel",
+    "slug": "vercel",
+    "domain": "vercel.com",
+    "category": "Cloud Infrastructure / Web Deployment Platform",
+    "founded_year": "2015",
+    "hq_city": "San Francisco",
+    "hq_country": "USA",
+    "products": [
+      "Frontend Cloud",
+      "Edge Functions",
+      "AI Gateway",
+      "Postgres/KV/Blob",
+      "Analytics"
+    ],
+    "product_desc": "Full-stack platform optimized for Next.js and React with integrated compute, storage, AI routing and observability at the edge",
+    "bm_motion_tags": [
+      "PLG Self-Serve",
+      "Enterprise Field Sales"
+    ],
+    "bm_revenue_tags": [
+      "Usage Based",
+      "Subscription Recurring"
+    ],
+    "bm_desc": "Hybrid free Hobby tier, $20/mo Pro + direct enterprise + AWS Marketplace + 113-partner Solution Partner program",
+    "funding_total_usd": 863000000,
+    "funding_stage_label": "Series F",
+    "funding_last_date": "2025-09",
+    "funding_source_url": "https://vercel.com/blog/series-f",
+    "company_type": "private",
+    "customers": [
+      "Nike",
+      "Notion",
+      "Under Armour",
+      "Chick-fil-A",
+      "Runway"
+    ],
+    "website_url": null,
+    "logo_url": null,
+    "hq_country_code": null,
+    "employee_range": null,
+    "operating_status": null,
+    "legal_name": null,
+    "ownership_category": null,
+    "customer_segment_desc": null,
+    "uuid": "fixture-0",
+    "retrieval": {
+      "firmographic": {
+        "status": "ok",
+        "evidence": "bundled historical example (synthetic ledger for renderer tests)"
+      },
+      "business_model": {
+        "status": "ok",
+        "evidence": "bundled historical example (synthetic ledger for renderer tests)"
+      },
+      "location": {
+        "status": "ok",
+        "evidence": "bundled historical example (synthetic ledger for renderer tests)"
+      },
+      "product_offering": {
+        "status": "ok",
+        "evidence": "bundled historical example (synthetic ledger for renderer tests)"
+      },
+      "customer_profile": {
+        "status": "ok",
+        "evidence": "bundled historical example (synthetic ledger for renderer tests)"
+      },
+      "industry": {
+        "status": "ok",
+        "evidence": "bundled historical example (synthetic ledger for renderer tests)"
+      },
+      "funding_detail": {
+        "status": "ok",
+        "evidence": "bundled historical example (synthetic ledger for renderer tests)"
+      }
+    }
+  },
+  "peers": [
+    {
+      "name": "Netlify",
+      "slug": "netlify",
+      "domain": "netlify.com",
+      "tier": "direct",
+      "category": "Cloud Deployment Platform",
+      "founded_year": "2014",
+      "hq_city": "San Francisco",
+      "hq_country": "USA",
+      "products": [
+        "JAMstack Hosting",
+        "Edge Functions",
+        "Forms",
+        "Identity",
+        "Build Plugins"
+      ],
+      "product_desc": "JAMstack-first hosting with a plugin ecosystem, forms and identity primitives",
+      "bm_motion_tags": [
+        "PLG Self-Serve"
+      ],
+      "bm_revenue_tags": [
+        "Subscription Recurring",
+        "Usage Based"
+      ],
+      "bm_desc": "B2B, free tier + $20/mo Pro + enterprise sales, subscription + usage overages",
+      "funding_total_usd": 212100000,
+      "funding_stage_label": "Series D",
+      "funding_last_date": "2021-11",
+      "company_type": "private",
+      "customers": [
+        "Twilio",
+        "Peloton",
+        "Verizon",
+        "Riot Games"
+      ],
+      "website_url": null,
+      "logo_url": null,
+      "hq_country_code": null,
+      "employee_range": null,
+      "operating_status": null,
+      "legal_name": null,
+      "ownership_category": null,
+      "funding_source_url": null,
+      "customer_segment_desc": null,
+      "uuid": "fixture-1",
+      "retrieval": {
+        "firmographic": {
+          "status": "ok",
+          "evidence": "bundled historical example (synthetic ledger for renderer tests)"
+        },
+        "business_model": {
+          "status": "ok",
+          "evidence": "bundled historical example (synthetic ledger for renderer tests)"
+        },
+        "location": {
+          "status": "ok",
+          "evidence": "bundled historical example (synthetic ledger for renderer tests)"
+        },
+        "product_offering": {
+          "status": "ok",
+          "evidence": "bundled historical example (synthetic ledger for renderer tests)"
+        },
+        "customer_profile": {
+          "status": "ok",
+          "evidence": "bundled historical example (synthetic ledger for renderer tests)"
+        },
+        "industry": {
+          "status": "ok",
+          "evidence": "bundled historical example (synthetic ledger for renderer tests)"
+        },
+        "funding_detail": {
+          "status": "ok",
+          "evidence": "bundled historical example (synthetic ledger for renderer tests)"
+        }
+      }
+    },
+    {
+      "name": "Render",
+      "slug": "render",
+      "domain": "render.com",
+      "tier": "direct",
+      "category": "Cloud Deployment Platform",
+      "founded_year": "2018",
+      "hq_city": "San Francisco",
+      "hq_country": "USA",
+      "products": [
+        "Web Services",
+        "Private Networks",
+        "Managed Postgres"
+      ],
+      "product_desc": "Unified cloud for hosting web services, static sites, and background workers",
+      "bm_motion_tags": [
+        "PLG Self-Serve"
+      ],
+      "bm_revenue_tags": [
+        "Usage Based"
+      ],
+      "bm_desc": "Free tier + usage-based pricing, self-serve with light-touch enterprise sales",
+      "funding_total_usd": 108000000,
+      "funding_stage_label": "Series C",
+      "funding_last_date": "2022-05",
+      "company_type": "private",
+      "customers": [
+        "DoorDash",
+        "Stripe"
+      ],
+      "website_url": null,
+      "logo_url": null,
+      "hq_country_code": null,
+      "employee_range": null,
+      "operating_status": null,
+      "legal_name": null,
+      "ownership_category": null,
+      "funding_source_url": null,
+      "customer_segment_desc": null,
+      "uuid": "fixture-2",
+      "retrieval": {
+        "firmographic": {
+          "status": "ok",
+          "evidence": "bundled historical example (synthetic ledger for renderer tests)"
+        },
+        "business_model": {
+          "status": "ok",
+          "evidence": "bundled historical example (synthetic ledger for renderer tests)"
+        },
+        "location": {
+          "status": "ok",
+          "evidence": "bundled historical example (synthetic ledger for renderer tests)"
+        },
+        "product_offering": {
+          "status": "ok",
+          "evidence": "bundled historical example (synthetic ledger for renderer tests)"
+        },
+        "customer_profile": {
+          "status": "ok",
+          "evidence": "bundled historical example (synthetic ledger for renderer tests)"
+        },
+        "industry": {
+          "status": "ok",
+          "evidence": "bundled historical example (synthetic ledger for renderer tests)"
+        },
+        "funding_detail": {
+          "status": "ok",
+          "evidence": "bundled historical example (synthetic ledger for renderer tests)"
+        }
+      }
+    },
+    {
+      "name": "Supabase",
+      "slug": "supabase",
+      "domain": "supabase.com",
+      "tier": "adjacent",
+      "category": "Backend-as-a-Service",
+      "founded_year": "2020",
+      "hq_city": "Singapore",
+      "hq_country": "Singapore",
+      "products": [
+        "Postgres Database",
+        "Auth",
+        "Storage",
+        "Edge Functions",
+        "Realtime"
+      ],
+      "product_desc": "Open-source Firebase alternative built on Postgres",
+      "bm_motion_tags": [
+        "PLG Self-Serve"
+      ],
+      "bm_revenue_tags": [
+        "Subscription Recurring",
+        "Usage Based"
+      ],
+      "bm_desc": "Free tier + usage-based Pro plans, strong open-source-led adoption",
+      "funding_total_usd": 1040000000,
+      "funding_stage_label": "Series D",
+      "funding_last_date": "2025-03",
+      "company_type": "private",
+      "customers": [],
+      "website_url": null,
+      "logo_url": null,
+      "hq_country_code": null,
+      "employee_range": null,
+      "operating_status": null,
+      "legal_name": null,
+      "ownership_category": null,
+      "funding_source_url": null,
+      "customer_segment_desc": null,
+      "uuid": "fixture-3",
+      "retrieval": {
+        "firmographic": {
+          "status": "ok",
+          "evidence": "bundled historical example (synthetic ledger for renderer tests)"
+        },
+        "business_model": {
+          "status": "ok",
+          "evidence": "bundled historical example (synthetic ledger for renderer tests)"
+        },
+        "location": {
+          "status": "ok",
+          "evidence": "bundled historical example (synthetic ledger for renderer tests)"
+        },
+        "product_offering": {
+          "status": "ok",
+          "evidence": "bundled historical example (synthetic ledger for renderer tests)"
+        },
+        "customer_profile": {
+          "status": "ok",
+          "evidence": "bundled historical example (synthetic ledger for renderer tests)"
+        },
+        "industry": {
+          "status": "ok",
+          "evidence": "bundled historical example (synthetic ledger for renderer tests)"
+        },
+        "funding_detail": {
+          "status": "ok",
+          "evidence": "bundled historical example (synthetic ledger for renderer tests)"
+        }
+      }
+    },
+    {
+      "name": "Heroku",
+      "slug": "heroku",
+      "domain": "heroku.com",
+      "tier": "adjacent",
+      "category": "Platform-as-a-Service",
+      "founded_year": "2007",
+      "hq_city": "San Francisco",
+      "hq_country": "USA",
+      "products": [
+        "Dynos",
+        "Add-ons Marketplace",
+        "Postgres"
+      ],
+      "product_desc": "Pioneer PaaS acquired by Salesforce, now a legacy but still widely used platform",
+      "bm_motion_tags": [
+        "Enterprise Field Sales"
+      ],
+      "bm_revenue_tags": [
+        "Subscription Recurring"
+      ],
+      "bm_desc": "Owned by Salesforce; sold via enterprise field sales and Salesforce bundling",
+      "funding_total_usd": null,
+      "funding_stage_label": "Acquired (Salesforce)",
+      "funding_last_date": null,
+      "company_type": "acquired",
+      "customer_segment_desc": "Primarily mid-market Salesforce customers extending into web app hosting",
+      "website_url": null,
+      "logo_url": null,
+      "hq_country_code": null,
+      "employee_range": null,
+      "operating_status": null,
+      "legal_name": null,
+      "ownership_category": null,
+      "funding_source_url": null,
+      "customers": [],
+      "uuid": "fixture-4",
+      "retrieval": {
+        "firmographic": {
+          "status": "ok",
+          "evidence": "bundled historical example (synthetic ledger for renderer tests)"
+        },
+        "business_model": {
+          "status": "ok",
+          "evidence": "bundled historical example (synthetic ledger for renderer tests)"
+        },
+        "location": {
+          "status": "ok",
+          "evidence": "bundled historical example (synthetic ledger for renderer tests)"
+        },
+        "product_offering": {
+          "status": "ok",
+          "evidence": "bundled historical example (synthetic ledger for renderer tests)"
+        },
+        "customer_profile": {
+          "status": "ok",
+          "evidence": "bundled historical example (synthetic ledger for renderer tests)"
+        },
+        "industry": {
+          "status": "ok",
+          "evidence": "bundled historical example (synthetic ledger for renderer tests)"
+        },
+        "funding_detail": {
+          "status": "ok",
+          "evidence": "bundled historical example (synthetic ledger for renderer tests)"
+        }
+      }
+    }
+  ],
+  "meta": {
+    "data_as_of": "2026-09-21",
+    "coverage_short": "cloud deployment, PaaS, backend infrastructure and developer tooling",
+    "coverage_short_for_prompt": "cloud deployment and PaaS",
+    "category_plural_for_prompt": "developer-platform",
+    "eyebrow_text": "Cloud Deployment · PaaS · Developer Platforms · Vercel peer landscape",
+    "subtitle_text": "Bundled example dataset — formatting demonstration, not a live refresh. The closest Vercel alternatives and competitors across cloud deployment, PaaS, backend infrastructure and developer tooling — Vercel shown first as the anchor, followed by direct peers and adjacent competitors, with products, business model, funding stage and named customers for each.",
+    "industry_prose_paragraphs": [
+      "This list covers the primary Vercel alternatives and competitors across cloud deployment, Platform-as-a-Service (PaaS), backend infrastructure and developer tooling. Vercel is shown first as the anchor company; direct peers are those that compete most closely on deployment, CI/CD and edge-delivery workflows.",
+      "Broad public infrastructure companies (AWS, GCP, Azure) and hyperscalers are excluded from the peer set. The focus is on companies where the developer experience layer is the core product, not a managed-service wrapper around a hyperscaler."
+    ],
+    "exclusions_text": "Broad public infrastructure companies and hyperscalers are excluded. Focus is on companies where the developer-experience layer is the core product.",
+    "category_coverage_items": [
+      "Cloud deployment & edge delivery",
+      "Platform-as-a-Service (PaaS)",
+      "Backend-as-a-Service (BaaS)",
+      "Managed database services"
+    ],
+    "direct_tier_desc": "deployment / PaaS workflows",
+    "adjacent_tier_desc": "backend infra, DBaaS, and legacy PaaS",
+    "extra_keywords": [
+      "cloud deployment",
+      "PaaS",
+      "developer platforms"
+    ],
+    "canonical_url": null
+  },
+  "run": {
+    "requested_count": 4,
+    "geography": "Global",
+    "allowed_countries": [],
+    "ownership_types": [],
+    "sector": "Cloud deployment",
+    "language": "en",
+    "discovery_complete": true,
+    "qualification_complete": true,
+    "major_player_check": true,
+    "candidate_pages": [
+      {
+        "query_id": "fixture",
+        "offset": 0,
+        "returned": 4,
+        "saved": 4
+      }
+    ],
+    "shortfall_reason": null
+  }
+}

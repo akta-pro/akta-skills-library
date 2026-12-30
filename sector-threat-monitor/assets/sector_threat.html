@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>[SECTOR] Sector — Negative Signal Monitor</title>
+<style>
+:root{
+  --ink:#171916; --ink-2:#232620;
+  --paper:#f6f3eb; --card:#fffefa; --card-muted:#faf8f2;
+  --rule:#ded8ca; --rule-dark:#c9c1b1;
+  --muted:#6c6d68; --muted-2:#969489;
+  --teal:#18a78f; --teal-dark:#0b7868; --teal-soft:#e7f7f2;
+  --green:#2f9a59; --green-soft:#eaf8ef;
+  --red:#c0392b; --red-dark:#8a2a1e; --red-soft:#fde8e6; --red-dim:rgba(192,57,43,0.08);
+  --orange:#d97706; --orange-soft:#fef3e2;
+  --yellow:#b45309; --yellow-soft:#fef9c3;
+  --shadow:0 10px 30px rgba(25,26,22,.08);
+  --font-sans:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --font-serif:Georgia,'Times New Roman',serif;
+  --font-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--font-sans);background:var(--paper);color:var(--ink);font-size:14px;line-height:1.6;-webkit-font-smoothing:antialiased;}
+
+/* NAV */
+.nav{position:sticky;top:0;z-index:100;background:var(--ink);display:flex;align-items:center;padding:0 32px;height:46px;border-bottom:1px solid var(--rule);}
+.nav-brand{font-family:var(--font-mono);font-size:12px;font-weight:600;color:#fff;white-space:nowrap;margin-right:28px;letter-spacing:.04em;}
+.nav-brand em{color:var(--red);font-style:normal;}
+.nav-links{display:flex;gap:0;flex:1;overflow-x:auto;}
+.nav-links a{color:rgba(255,255,255,.65);font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;padding:0 14px;height:46px;display:flex;align-items:center;transition:.15s;white-space:nowrap;}
+.nav-links a:hover{color:#fff;}
+.nav-links a.active{color:var(--red);}
+
+/* HERO — cream, red italic for threat */
+.hero{background:var(--paper);padding:54px 32px 36px;position:relative;overflow:hidden;border-bottom:1px solid var(--rule);}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 70% at 85% 50%,rgba(192,57,43,0.05) 0%,transparent 60%);pointer-events:none;}
+.hero-inner{max-width:1200px;margin:0 auto;position:relative;z-index:1;}
+.hero-eyebrow{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.14em;color:var(--teal-dark);text-transform:uppercase;margin-bottom:20px;display:flex;align-items:center;gap:8px;font-weight:600;}
+.hero-eyebrow::before{content:'→';}
+.hero h1{font-family:var(--font-serif);font-size:clamp(34px,4.5vw,54px);font-weight:900;line-height:1.08;color:var(--ink);margin-bottom:18px;letter-spacing:-.02em;max-width:900px;}
+.hero h1 em{color:var(--red);font-style:italic;}
+.hero-sub{font-size:14.5px;color:var(--muted);max-width:720px;line-height:1.7;margin-bottom:34px;}
+.hero-sub strong{color:var(--teal-dark);font-weight:600;}
+
+.kpi-row{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:26px;}
+.kpi{background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:20px 22px;}
+.kpi-val{font-family:var(--font-serif);font-size:32px;font-weight:900;line-height:1;margin-bottom:8px;letter-spacing:-.02em;color:var(--ink);}
+.kpi-val.red{color:var(--red);}
+.kpi-val.acc{color:var(--teal-dark);}
+.kpi-val.wht{color:var(--ink);}
+.kpi-label{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.09em;font-family:var(--font-mono);font-weight:600;}
+
+/* META BAR */
+.meta-bar{display:flex;align-items:center;gap:20px;font-family:var(--font-mono);font-size:10.5px;color:var(--muted);flex-wrap:wrap;}
+.meta-bar .m strong{color:var(--teal-dark);font-weight:700;}
+.meta-bar .sep{color:var(--rule-dark);}
+
+/* MAIN */
+.main{max-width:1200px;margin:0 auto;padding:0 32px 64px;}
+
+/* SECTIONS */
+.sec{padding:56px 0;border-bottom:1px solid var(--rule);}
+.sec:last-child{border-bottom:none;}
+.sec-number{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.12em;color:var(--teal-dark);text-transform:uppercase;margin-bottom:10px;font-weight:600;}
+.sec-title{font-family:var(--font-serif);font-size:32px;font-weight:700;line-height:1.15;letter-spacing:-.015em;color:var(--ink);margin-bottom:12px;}
+.sec-title em{color:var(--red);font-style:italic;}
+.sec-sub{font-size:13.5px;color:var(--muted);line-height:1.65;max-width:740px;margin-bottom:28px;}
+.sec-sub strong{color:var(--ink);font-weight:600;}
+
+/* FILTERS */
+.frow{display:flex;align-items:center;gap:6px;margin-bottom:8px;flex-wrap:wrap;}
+.flabel{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted-2);width:70px;font-family:var(--font-mono);flex-shrink:0;font-weight:600;}
+.chip{padding:5px 11px;background:var(--card);border:1px solid var(--rule);border-radius:4px;font-size:11.5px;color:var(--muted);cursor:pointer;transition:.15s;font-weight:600;font-family:inherit;}
+.chip.on{background:var(--ink);border-color:var(--ink);color:#fff;}
+.chip:hover:not(.on){border-color:var(--teal);color:var(--ink);}
+.filter-area{margin-bottom:22px;}
+
+/* NEWS CARDS */
+.news-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px;}
+.nc{background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:18px;transition:.15s;}
+.nc:hover{border-color:var(--rule-dark);box-shadow:var(--shadow);}
+.nc-top{display:flex;gap:6px;align-items:center;font-size:10.5px;color:var(--muted);margin-bottom:10px;flex-wrap:wrap;}
+.nc-co{color:var(--teal-dark);font-weight:700;font-size:11px;font-family:var(--font-mono);}
+.nc-date{font-family:var(--font-mono);font-size:10px;}
+.nc-sev{font-family:var(--font-mono);font-size:9.5px;font-weight:700;padding:2px 7px;border-radius:3px;text-transform:uppercase;letter-spacing:.04em;}
+.nc-sev.critical{background:var(--red-soft);color:var(--red);}
+.nc-sev.high{background:var(--orange-soft);color:var(--orange);}
+.nc-sev.medium{background:var(--yellow-soft);color:var(--yellow);}
+.nc-cat{font-family:var(--font-mono);font-size:9.5px;padding:2px 7px;border-radius:3px;background:var(--card-muted);color:var(--muted);border:1px solid var(--rule);}
+.nc-title{font-size:14px;font-weight:700;line-height:1.35;margin-bottom:8px;color:var(--ink);}
+.nc-body{font-size:12.5px;color:var(--ink-2);line-height:1.55;margin-bottom:10px;}
+.nc-lens{border-left:3px solid var(--red);background:var(--red-dim);padding:9px 12px;border-radius:0 6px 6px 0;font-size:11.5px;color:#6a1a1a;line-height:1.5;}
+.nc-lens-lbl{color:var(--red);font-weight:700;font-size:9.5px;text-transform:uppercase;letter-spacing:.06em;display:block;margin-bottom:3px;font-family:var(--font-mono);}
+.none-msg{grid-column:1/-1;padding:48px;text-align:center;color:var(--muted-2);}
+
+/* HEATMAP — keeps red/orange/olive/dark intensity colors */
+.hm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;}
+.hm{padding:14px 16px;border-radius:5px;position:relative;cursor:default;transition:.12s;min-height:88px;}
+.hm:hover{filter:brightness(1.08);transform:translateY(-1px);}
+.hm-name{font-size:13px;font-weight:700;color:#fff;margin-bottom:4px;line-height:1.2;padding-right:28px;}
+.hm-sub{font-family:var(--font-mono);font-size:10px;opacity:.75;color:#fff;margin-bottom:2px;}
+.hm-hq{font-family:var(--font-mono);font-size:9.5px;opacity:.6;color:#fff;}
+.hm-score{position:absolute;top:10px;right:14px;font-family:var(--font-mono);font-size:19px;font-weight:700;color:#fff;opacity:.6;}
+.hm1{background:#2e3440;}.hm2{background:#344a3e;}.hm3{background:#3a5245;}
+.hm4{background:#5e5e20;}.hm5{background:#7a6020;}.hm6{background:#c47a1e;}
+.hm7{background:#c45020;}.hm8{background:#b03030;}.hm9{background:#901818;}.hm10{background:#6e0808;}
+.hm-legend{display:flex;gap:14px;margin-top:16px;flex-wrap:wrap;}
+.hl{display:flex;align-items:center;gap:6px;font-family:var(--font-mono);font-size:10px;color:var(--muted);}
+.hl-dot{width:11px;height:11px;border-radius:2px;}
+
+/* SIGNAL BREAKDOWN */
+.sig-layout{display:grid;grid-template-columns:300px 1fr;gap:48px;align-items:start;}
+.donut-wrap{width:280px;height:280px;border-radius:50%;position:relative;background:var(--rule);}
+.donut-wrap::after{content:"";position:absolute;inset:56px;background:var(--card);border-radius:50%;box-shadow:inset 0 0 0 1px var(--rule);}
+.donut-center{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:1;font-family:var(--font-mono);font-size:12.5px;color:var(--muted);text-align:center;line-height:1.35;pointer-events:none;font-weight:600;}
+.donut-center strong{font-family:var(--font-serif);font-size:30px;color:var(--ink);font-weight:900;display:block;margin-bottom:2px;}
+.sig-bars{display:flex;flex-direction:column;gap:16px;}
+.rb{display:flex;align-items:center;gap:14px;}
+.rb-lbl{font-size:12.5px;font-weight:600;color:var(--ink);min-width:180px;}
+.rb-bg{flex:1;height:8px;background:var(--rule);border-radius:4px;overflow:hidden;}
+.rb-fill{height:100%;border-radius:4px;}
+.rb-pct{font-family:var(--font-mono);font-size:11px;color:var(--muted);min-width:34px;text-align:right;font-weight:600;}
+
+/* TOP COMPANIES — section 01 now */
+.top-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.tc{background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:22px 24px;position:relative;overflow:hidden;}
+.tc::before{content:'';position:absolute;top:0;left:0;width:4px;height:100%;border-radius:8px 0 0 8px;}
+.tc.crit::before{background:var(--red);}
+.tc.high::before{background:var(--orange);}
+.tc-badge{display:inline-flex;align-items:center;gap:5px;font-family:var(--font-mono);font-size:10px;font-weight:700;padding:3px 9px;border-radius:3px;margin-bottom:12px;letter-spacing:.04em;}
+.tc-badge.crit{background:var(--red-soft);color:var(--red);}
+.tc-badge.high{background:var(--orange-soft);color:var(--orange);}
+.tc-name{font-family:var(--font-serif);font-size:26px;font-weight:700;color:var(--ink);margin-bottom:3px;line-height:1.15;letter-spacing:-.01em;}
+.tc-sub{font-size:11.5px;color:var(--muted);margin-bottom:16px;}
+.tc-sigs{display:flex;flex-direction:column;gap:9px;}
+.ds{display:flex;align-items:flex-start;gap:9px;}
+.ds-dot{width:7px;height:7px;border-radius:50%;margin-top:6px;flex-shrink:0;}
+.ds-dot.red{background:var(--red);}
+.ds-dot.orange{background:var(--orange);}
+.ds-dot.yellow{background:var(--yellow);}
+.ds-txt{font-size:12px;color:var(--ink-2);line-height:1.5;}
+.tc-foot{margin-top:16px;padding-top:12px;border-top:1px solid var(--rule);font-family:var(--font-mono);font-size:10.5px;color:var(--muted);}
+.tc-foot strong{color:var(--red);font-weight:700;}
+
+/* ESCALATION WATCHLIST */
+.wl-list{display:flex;flex-direction:column;gap:12px;}
+.wl-row{display:grid;grid-template-columns:150px 110px 1fr 90px;gap:20px;align-items:center;background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:16px 22px;transition:.15s;}
+.wl-row:hover{border-color:var(--rule-dark);box-shadow:var(--shadow);}
+.wl-badge{font-family:var(--font-mono);font-size:10.5px;font-weight:700;padding:5px 11px;border-radius:4px;letter-spacing:.06em;text-align:center;justify-self:start;}
+.wl-badge.escalation{background:var(--red-soft);color:var(--red);}
+.wl-badge.monitor{background:var(--yellow-soft);color:var(--yellow);}
+.wl-name{font-family:var(--font-mono);font-size:13px;font-weight:700;color:var(--ink);letter-spacing:.02em;}
+.wl-reason{font-size:13px;color:var(--ink-2);line-height:1.55;}
+.wl-date{font-family:var(--font-mono);font-size:11px;color:var(--muted-2);text-align:right;letter-spacing:.04em;}
+@media(max-width:860px){
+  .wl-row{grid-template-columns:1fr;gap:8px;padding:14px 16px;}
+  .wl-date{text-align:left;}
+}
+
+/* FOOTER */
+.footer{background:var(--ink);color:rgba(255,255,255,.55);padding:24px 32px;display:flex;align-items:center;justify-content:space-between;font-family:var(--font-mono);font-size:11px;}
+.footer em{color:var(--red);font-style:normal;font-weight:700;}
+
+@media(max-width:960px){
+  .hero{padding:36px 22px 28px;}
+  .hero h1{font-size:34px;}
+  .main{padding:0 22px 48px;}
+  .kpi-row{grid-template-columns:repeat(3,1fr);}
+  .sig-layout{grid-template-columns:1fr;gap:24px;}
+  .donut-wrap{margin:0 auto;}
+  .top-grid{grid-template-columns:1fr;}
+  .news-grid{grid-template-columns:1fr;}
+  .hm-grid{grid-template-columns:repeat(2,1fr);}
+}
+
+/* Additive styles: signal feed view switch and methodology only. */
+.feed-controls{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px;}
+.feed-controls .filter-area{flex:1;min-width:0;margin-bottom:0;}
+.view-toggle{display:inline-flex;flex-shrink:0;border:1px solid var(--rule);border-radius:4px;overflow:hidden;background:var(--card);}
+.view-toggle button{display:flex;align-items:center;gap:6px;background:transparent;border:0;color:var(--muted);padding:6px 10px;font:600 11.5px var(--font-sans);cursor:pointer;white-space:nowrap;}
+.view-toggle button+button{border-left:1px solid var(--rule);}
+.view-toggle button[aria-pressed="true"]{background:var(--ink);color:#fff;}
+.view-toggle button:focus-visible,.nc-title a:focus-visible,.sl-title a:focus-visible{outline:2px solid var(--teal);outline-offset:-2px;}
+.view-toggle svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.6;}
+.news-grid.list-mode{display:block;}
+.signal-list{background:var(--card);border:1px solid var(--rule);border-radius:8px;overflow:hidden;}
+.sl-row{display:grid;grid-template-columns:85px 140px 90px 145px minmax(0,1fr);gap:12px;padding:13px 16px;align-items:start;border-top:1px solid var(--rule);}
+.sl-row:first-child{border-top:none;}
+.sl-head{background:var(--card-muted);font:600 10px var(--font-mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);padding-top:11px;padding-bottom:11px;}
+.sl-row:not(.sl-head):hover{background:var(--card-muted);}
+.sl-row .nc-date,.sl-row .nc-co{padding-top:3px;}
+.sl-row .nc-cat,.sl-row .nc-sev{display:inline-block;white-space:normal;line-height:1.35;}
+.sl-title{font-size:13px;font-weight:700;line-height:1.4;color:var(--ink);}
+.sl-desc{font-size:12px;line-height:1.5;color:var(--muted);margin-top:4px;}
+.sl-source{font:600 9.5px var(--font-mono);color:var(--teal-dark);margin-top:4px;}
+.nc-title a,.sl-title a{color:inherit;text-decoration:none;}
+.nc-title a:hover,.sl-title a:hover{color:var(--teal-dark);text-decoration:underline;}
+.method-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;}
+.method-card{background:var(--card);border:1px solid var(--rule);border-radius:8px;overflow:hidden;}
+.method-card h3{background:var(--card-muted);border-bottom:1px solid var(--rule);padding:13px 16px;font-size:14px;font-weight:700;}
+.method-card ul{padding:14px 18px 17px 34px;font-size:12.5px;line-height:1.6;}
+.method-card li+li{margin-top:9px;}
+@media(max-width:960px){.method-grid{grid-template-columns:1fr;}.sl-row{grid-template-columns:70px 125px 76px 115px minmax(0,1fr);gap:8px;padding:12px;}}
+@media(max-width:700px){.feed-controls{gap:12px;}.feed-controls .filter-area{flex-basis:100%;}.sl-head{display:none;}.sl-row{grid-template-columns:1fr auto;gap:7px 10px;}.sl-row>div:nth-child(1){grid-column:2;grid-row:1;text-align:right;}.sl-row>div:nth-child(2){grid-column:1;grid-row:1;}.sl-row>div:nth-child(3){grid-column:1;grid-row:2;}.sl-row>div:nth-child(4){grid-column:2;grid-row:2;text-align:right;}.sl-row>div:nth-child(5){grid-column:1/-1;grid-row:3;}.method-grid{grid-template-columns:1fr;}}
+
+
+.hm-na{background:#77736d;}.hm-na .hm-score{font-size:13px;}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-brand">SECTOR THREAT <em>MONITOR</em></div>
+  <div class="nav-links">
+    <a href="#s01">01 Top Flagged</a>
+    <a href="#s02">02 Signal Feed</a>
+    <a href="#s03">03 Heatmap</a>
+    <a href="#s04">04 Breakdown</a>
+    <a href="#s05">05 Escalation</a>
+    <a href="#s06">06 Methodology</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow" id="heroEyebrow"></div>
+    <h1 id="heroTitle"></h1>
+    <p class="hero-sub" id="heroSub"></p>
+    <div class="kpi-row" id="kpiRow"></div>
+    <div class="meta-bar" id="metaBar"></div>
+  </div>
+</section>
+
+<main class="main">
+
+<!-- S01: TOP COMPANIES (moved from section 05 → section 01) -->
+<section class="sec" id="s01">
+  <div class="sec-number">SECTION 01</div>
+  <h2 class="sec-title">Companies With Most<br><em>Negative Signals</em></h2>
+  <p class="sec-sub">Companies carrying the highest confirmed negative event load over the tracked window. No stock-price moves or analyst-opinion items are included.</p>
+  <div class="top-grid" id="top-grid"></div>
+</section>
+
+<!-- S02: NEGATIVE SIGNAL FEED (moved from section 01 → section 02) -->
+<section class="sec" id="s02">
+  <div class="sec-number">SECTION 02</div>
+  <h2 class="sec-title">Negative Signal <em>Feed</em></h2>
+  <p class="sec-sub">All confirmed negative events — <strong>no stock price moves, no analyst opinion pieces</strong>. Only concrete operational, legal, clinical, regulatory, workforce, and governance failures. Filter by company or signal category. <span id="feedSub"></span></p>
+  <div class="feed-controls">
+  <div class="filter-area">
+    <div class="frow" id="companyFilterRow">
+      <span class="flabel">Company</span>
+    </div>
+    <div class="frow" id="categoryFilterRow">
+      <span class="flabel">Category</span>
+      <button class="chip on" data-cat="all">All</button>
+      <button class="chip" data-cat="clinical">Clinical</button>
+      <button class="chip" data-cat="legal">Legal</button>
+      <button class="chip" data-cat="workforce">Workforce</button>
+      <button class="chip" data-cat="operational">Operational</button>
+      <button class="chip" data-cat="financial">Financial</button>
+      <button class="chip" data-cat="regulatory">Regulatory</button>
+      <button class="chip" data-cat="leadership">Leadership</button>
+    </div>
+  </div>
+    <div class="view-toggle" role="group" aria-label="Signal feed view">
+      <button type="button" data-view="cards" aria-pressed="true"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="1.5" width="5" height="5"/><rect x="9.5" y="1.5" width="5" height="5"/><rect x="1.5" y="9.5" width="5" height="5"/><rect x="9.5" y="9.5" width="5" height="5"/></svg>Card View</button>
+      <button type="button" data-view="list" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3h10M5 8h10M5 13h10M1 3h2M1 8h2M1 13h2"/></svg>List View</button>
+    </div>
+  </div>
+  <div class="news-grid" id="news-grid"></div>
+  <div id="newsShowMoreWrap" style="text-align:center;margin-top:18px;"></div>
+</section>
+
+<!-- S03: HEATMAP (kept, now shows HQ in each tile) -->
+<section class="sec" id="s03">
+  <div class="sec-number">SECTION 03</div>
+  <h2 class="sec-title">Signal <em>Heatmap</em></h2>
+  <p class="sec-sub" id="heatmapSub"></p>
+  <div class="hm-grid" id="hm-grid"></div>
+  <div class="hm-legend">
+    <div class="hl"><div class="hl-dot" style="background:#2e3440"></div><span>1 — No confirmed signals</span></div>
+    <div class="hl"><div class="hl-dot" style="background:#3a5245"></div><span>2–3 — Low</span></div>
+    <div class="hl"><div class="hl-dot" style="background:#5e5e20"></div><span>4–5 — Moderate</span></div>
+    <div class="hl"><div class="hl-dot" style="background:#c47a1e"></div><span>6–7 — Elevated</span></div>
+    <div class="hl"><div class="hl-dot" style="background:#b03030"></div><span>8–9 — High</span></div>
+    <div class="hl"><div class="hl-dot" style="background:#6e0808"></div><span>10 — Critical</span></div>
+  </div>
+</section>
+
+<!-- S04: BREAKDOWN -->
+<section class="sec" id="s04">
+  <div class="sec-number">SECTION 04</div>
+  <h2 class="sec-title">Signal <em>Breakdown</em></h2>
+  <p class="sec-sub" id="breakdownSub"></p>
+  <div class="sig-layout">
+    <div class="donut-wrap" id="donut-chart"><div class="donut-center" id="donut-center"></div></div>
+    <div class="sig-bars" id="sig-bars"></div>
+  </div>
+</section>
+
+<!-- S05: ESCALATION WATCHLIST -->
+<section class="sec" id="s05">
+  <div class="sec-number">SECTION 05</div>
+  <h2 class="sec-title">Escalation <em>Watchlist</em></h2>
+  <p class="sec-sub">Companies flagged for follow-up — based on confirmed critical events or multiple negative developments.</p>
+  <div class="wl-list" id="wl-list"></div>
+</section>
+
+<!-- S06: METHODOLOGY -->
+<section class="sec" id="s06">
+  <div class="sec-number">SECTION 06</div>
+  <h2 class="sec-title">Methodology</h2>
+  <div class="method-grid" id="method-grid"></div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div>Sector Threat <em>Monitor</em></div>
+</footer>
+
+<script id="dashboardData" type="application/json">__DASHBOARD_DATA__</script>
+<script>
+let DATA = null;
+const state = { companyFilter: "all", categoryFilter: "all", newsLimit: 60, newsView: "cards" };
+
+function esc(s) {
+  return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+function getEl(id){return document.getElementById(id);}
+function setText(id,v){const el=getEl(id); if(el) el.textContent=v;}
+function setHTML(id,v){const el=getEl(id); if(el) el.innerHTML=v;}
+
+function renderHeader() {
+  const m = DATA.meta;
+  setText("heroEyebrow", `${(m.sector || "").toUpperCase()} SECTOR INTELLIGENCE · NEGATIVE SIGNAL MONITOR · ${m.window_label || ""}${m.demo ? " · ILLUSTRATIVE DATA" : (m.partial ? " · PARTIAL COVERAGE" : "")}`);
+  setHTML("heroTitle", `${esc(m.sector)} Sector —<br><em>${m.window_days}-Day Threat Report</em>`);
+  setHTML("heroSub",
+    `Negative events across <strong>${m.company_count} ${esc(m.sector)} companies</strong> · <strong>${m.articles_tracked.toLocaleString()} articles</strong> tracked over ${m.window_days} days · Curated for pain &amp; urgency signals — no stock price data, no analyst opinions. Clinical failures, lawsuits, layoffs, divestitures, regulatory threats.`);
+
+  const kpis = [
+    { val: m.company_count, cls: "wht", label: "Companies" },
+    { val: m.window_days, cls: "wht", label: "Days Tracked" },
+    { val: m.confirmed_signals, cls: "red", label: "Neg Signals" },
+    { val: `${m.articles_tracked.toLocaleString()}`, cls: "acc", label: "Articles" },
+    { val: m.flagged_companies, cls: "red", label: "Flagged Cos" },
+  ];
+  setHTML("kpiRow", kpis.map(
+    (k) => `<div class="kpi"><div class="kpi-val ${k.cls}">${k.val}</div><div class="kpi-label">${k.label}</div></div>`
+  ).join(""));
+
+  setHTML("metaBar", `
+    <span class="m"><strong>${m.articles_tracked.toLocaleString()}</strong> Articles Tracked</span>
+    <span class="sep">·</span>
+    <span class="m"><strong>${m.confirmed_signals}</strong> Confirmed Neg Signals</span>
+    <span class="sep">·</span>
+    <span class="m"><strong>${m.legal_signal_count || 0}</strong> Legal &amp; Litigation Signals</span>
+    <span class="sep">·</span>
+    <span class="m"><strong>${m.flagged_companies}</strong> Flagged Companies</span>
+    <span class="sep">·</span>
+    <span class="m">Analysis period: <strong>${m.window_days} days</strong> · ${esc(m.window_label)}</span>`);
+}
+
+function renderCompanyFilters() {
+  const wrap = getEl("companyFilterRow");
+  if(!wrap) return;
+  const chips = [`<button class="chip on" data-co="all">All</button>`].concat(
+    DATA.companies
+      .filter((c) => c.status === "active")
+      .map((c) => `<button class="chip" data-co="${esc(c.id)}">${esc(c.name)}</button>`)
+  );
+  wrap.innerHTML = `<span class="flabel">Company</span>` + chips.join("");
+  wrap.querySelectorAll("[data-co]").forEach((el) => {
+    el.addEventListener("click", () => {
+      wrap.querySelectorAll("[data-co]").forEach((x) => x.classList.remove("on"));
+      el.classList.add("on");
+      state.companyFilter = el.dataset.co;
+      state.newsLimit = 60;
+      renderNews();
+    });
+  });
+  setText("feedSub", `${DATA.meta.confirmed_signals.toLocaleString()} confirmed signals · ${DATA.meta.articles_tracked.toLocaleString()} articles tracked${DATA.meta.coverage?.social_retrieved ? ` · ${DATA.meta.coverage.social_retrieved} LinkedIn posts reviewed` : ""}.`);
+}
+
+function bindCategoryFilters() {
+  const wrap = getEl("categoryFilterRow");
+  if(!wrap) return;
+  wrap.querySelectorAll("[data-cat]").forEach((el) => {
+    el.addEventListener("click", () => {
+      wrap.querySelectorAll("[data-cat]").forEach((x) => x.classList.remove("on"));
+      el.classList.add("on");
+      state.categoryFilter = el.dataset.cat;
+      state.newsLimit = 60;
+      renderNews();
+    });
+  });
+}
+
+function signalTitle(s){
+  let url="";
+  try{const u=new URL(s.url);if(u.protocol==='https:'||u.protocol==='http:')url=u.href;}catch(e){}
+  return url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(s.title)}</a>` : esc(s.title);
+}
+function bindViewToggle(){
+  document.querySelectorAll('[data-view]').forEach(button=>button.addEventListener('click',()=>{
+    state.newsView=button.dataset.view;
+    document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+    renderNews();
+  }));
+}
+function renderMethodology(){
+  const m=DATA.meta, c=m.coverage||{};
+  const cards=[
+    ["Coverage", [["Analysis period",`${m.start} to ${m.end} (${m.window_days} days)`],["Scope",`${m.company_count} monitored companies · ${m.geography}${c.target_count && c.target_count!==m.company_count ? ` · requested ${c.target_count}` : ""}`],["Sources",`${m.articles_tracked} company news articles and ${c.social_retrieved||0} LinkedIn posts reviewed`]]],
+    ["Retrieval & selection", [["News",`Up to ${c.news_cap} articles per company per 90-day slice; paginated within the requested window`],["Selection","Concrete adverse company events; duplicate coverage consolidated"],["Language",`${m.language || "English"} headlines and summaries; original sources retained`]]],
+    ["Boundaries & interpretation", [["LinkedIn",`Up to ${c.social_cap} recent posts where fewer than ${c.social_trigger} relevant news articles are available`],["Scope","Date range, company count and retrieval limits can be expanded in a new run"],["Interpretation","Risk intensity reflects retained adverse signals, not a credit or default-risk rating"],...(c.limitations?[["Limitations",c.limitations]]:[])]]
+  ];
+  setHTML('method-grid',cards.map(([title,items])=>`<article class="method-card"><h3>${esc(title)}</h3><ul>${items.map(([label,value])=>`<li><strong>${esc(label)}:</strong> ${esc(value)}</li>`).join('')}</ul></article>`).join(''));
+}
+function renderNews() {
+  let list = (DATA.signals || []).filter((s) => {
+    const coOk = state.companyFilter === "all" || s.company_id === state.companyFilter;
+    const catOk = state.categoryFilter === "all" || s.category === state.categoryFilter;
+    return coOk && catOk;
+  });
+  const grid = getEl("news-grid");
+  if(!grid) return;
+  grid.classList.toggle("list-mode", state.newsView === "list");
+  if (!list.length) {
+    grid.innerHTML = '<div class="none-msg">No signals match these filters.</div>';
+    setHTML("newsShowMoreWrap", "");
+    return;
+  }
+  const shown = list.slice(0, state.newsLimit);
+  const catLabels = Object.fromEntries((DATA.categories || []).map((c) => [c.key, c.label]));
+  if(state.newsView === "list") {
+    grid.innerHTML = `<div class="signal-list" role="table" aria-label="Negative signals"><div class="sl-row sl-head" role="row">${["Date","Company","Severity","Category","Development"].map(h=>`<div role="columnheader">${h}</div>`).join("")}</div>` + shown.map(s => `
+      <div class="sl-row" role="row">
+        <div role="cell" class="nc-date">${esc(s.date_display)}</div>
+        <div role="cell" class="nc-co">${esc(s.company_name)}</div>
+        <div role="cell"><span class="nc-sev ${esc(s.severity)}">${esc((s.severity||'').toUpperCase())}</span></div>
+        <div role="cell"><span class="nc-cat">${esc(catLabels[s.category] || s.category)}</span></div>
+        <div role="cell"><div class="sl-title">${signalTitle(s)}</div>${s.body ? `<div class="sl-desc">${esc(s.body)}</div>` : ""}${s.source_type === 'linkedin' ? '<div class="sl-source">LinkedIn · Company post</div>' : ''}</div>
+      </div>`).join("") + `</div>`;
+  } else grid.innerHTML = shown.map((s) => `
+    <div class="nc">
+      <div class="nc-top">
+        <span class="nc-co">${esc(s.company_name)}</span>
+        <span class="nc-date">${esc(s.date_display)}</span>
+        <span class="nc-sev ${s.severity}">${(s.severity||'').toUpperCase()}</span>
+        <span class="nc-cat">${esc(catLabels[s.category] || s.category)}</span>
+        ${s.source_type === 'linkedin' ? '<span class="nc-co">LinkedIn</span>' : ''}
+      </div>
+      <div class="nc-title">${signalTitle(s)}</div>
+      <div class="nc-body">${esc(s.body)}</div>
+      ${s.note ? `<div class="nc-lens"><span class="nc-lens-lbl">Signal Note</span>${esc(s.note)}</div>` : ""}
+    </div>`).join("");
+
+  const moreWrap = getEl("newsShowMoreWrap");
+  if(!moreWrap) return;
+  if (list.length > shown.length) {
+    moreWrap.innerHTML = `<button class="chip" id="newsShowMoreBtn">Show more (${list.length - shown.length} remaining)</button>`;
+    getEl("newsShowMoreBtn").addEventListener("click", () => {
+      state.newsLimit += 60;
+      renderNews();
+    });
+  } else {
+    moreWrap.innerHTML = "";
+  }
+}
+
+function hmC(s) {
+  if (s >= 10) return "hm10"; if (s >= 9) return "hm9"; if (s >= 8) return "hm8";
+  if (s >= 7) return "hm7"; if (s >= 6) return "hm6"; if (s >= 5) return "hm5";
+  if (s >= 4) return "hm4"; if (s >= 3) return "hm3"; if (s >= 2) return "hm2"; return "hm1";
+}
+
+function renderHeatmap() {
+  setHTML("heatmapSub",
+    `All ${DATA.meta.company_count} companies scored <strong>1–10</strong> by negative signal intensity over the ${DATA.meta.window_days}-day window. Score reflects confirmed signal count and severity. Score 1 = no confirmed adverse signals found in reviewed evidence. N/A = insufficient coverage. Score 10 = highest negative signal intensity.`);
+  const sorted = [...(DATA.companies || [])].sort((a, b) => (b.heatmap_score||0) - (a.heatmap_score||0));
+  setHTML("hm-grid", sorted.map((c) => `
+    <div class="hm ${c.heatmap_score==null?"hm-na":hmC(c.heatmap_score)}" title="${esc(c.name)}: ${c.heatmap_score==null?"Insufficient coverage":c.heatmap_score+"/10"}">
+      <div class="hm-score">${c.heatmap_score==null?"N/A":c.heatmap_score}</div>
+      <div class="hm-name">${esc(c.name)}</div>
+      <div class="hm-sub">${esc(c.sub_sector||'')}</div>
+      <div class="hm-hq">${esc(c.hq||'')}</div>
+    </div>`).join(""));
+}
+
+function renderBreakdown() {
+  setHTML("breakdownSub",
+    `Distribution of ${DATA.meta.confirmed_signals.toLocaleString()} confirmed negative signals by event type over ${DATA.meta.window_days} days. <strong>${esc(DATA.meta.breakdown_insight || '')}</strong>`);
+  const cats = DATA.categories || [];
+  const total = cats.reduce((sum, c) => sum + Number(c.count || 0), 0);
+  let cursor = 0;
+  const stops = [];
+  cats.forEach((c) => {
+    const pct = total ? (Number(c.count || 0) / total) * 100 : 0;
+    const end = cursor + pct;
+    if (pct > 0) stops.push(`${c.color} ${cursor.toFixed(2)}% ${end.toFixed(2)}%`);
+    cursor = end;
+  });
+  const donut = getEl("donut-chart");
+  if(donut) donut.style.background = stops.length ? `conic-gradient(${stops.join(",")})` : "var(--rule)";
+  setHTML("donut-center", total ? `<strong>${total}</strong>signals` : `<strong>0</strong>signals`);
+  setHTML("sig-bars", cats.map((c) => `
+    <div class="rb">
+      <div class="rb-lbl">${esc(c.label)}</div>
+      <div class="rb-bg"><div class="rb-fill" style="width:${c.pct}%;background:${c.color}"></div></div>
+      <div class="rb-pct">${c.pct}%</div>
+    </div>`).join(""));
+}
+
+function renderTopCompanies() {
+  const grid = getEl("top-grid");
+  if(!grid) return;
+  const tops = DATA.top_companies || [];
+  if (!tops.length) {
+    grid.innerHTML = '<div class="none-msg">No confirmed negative signals in the reviewed evidence.</div>';
+    return;
+  }
+  grid.innerHTML = tops.map((t) => `
+    <div class="tc ${t.severity}">
+      <div class="tc-badge ${t.severity}">▲ ${esc(t.badge)}</div>
+      <div class="tc-name">${esc(t.name)}</div>
+      <div class="tc-sub">${esc(t.sub)}</div>
+      <div class="tc-sigs">${(t.bullets||[]).map((b) => `<div class="ds"><div class="ds-dot ${b.dot}"></div><div class="ds-txt">${esc(b.text)}</div></div>`).join("")}</div>
+      <div class="tc-foot">${esc(t.foot)}</div>
+    </div>`).join("");
+}
+
+function renderWatchlist() {
+  const list = getEl("wl-list");
+  if(!list) return;
+  const items = DATA.escalation_watchlist || [];
+  if (!items.length) {
+    list.innerHTML = '<div class="none-msg">No companies flagged for escalation or monitoring in the reviewed evidence.</div>';
+    return;
+  }
+  list.innerHTML = items.map((w) => `
+    <div class="wl-row">
+      <span class="wl-badge ${w.severity}">${esc(w.badge)}</span>
+      <span class="wl-name">${esc(w.name)}</span>
+      <span class="wl-reason">${esc(w.reason)}</span>
+      <span class="wl-date">${esc(w.date_range)}</span>
+    </div>`).join("");
+}
+
+async function init() {
+  try {
+    const embedded = getEl("dashboardData");
+    DATA = JSON.parse(embedded.textContent);
+    document.title = `${DATA.meta.sector} Sector — Negative Signal Monitor`;
+    renderHeader();
+    renderTopCompanies();
+    renderCompanyFilters();
+    bindCategoryFilters();
+    bindViewToggle();
+    renderNews();
+    renderMethodology();
+    renderHeatmap();
+    renderBreakdown();
+    renderWatchlist();
+  } catch (err) {
+    console.error(err);
+    const main = document.querySelector(".main");
+    if(main) main.innerHTML = `<section class="sec"><div class="none-msg">Dashboard data could not be loaded: ${esc(err.message)}</div></section>`;
+  }
+}
+
+const navLinks = document.querySelectorAll(".nav-links a");
+const secs = document.querySelectorAll(".sec[id]");
+window.addEventListener("scroll", () => {
+  let cur = "";
+  secs.forEach((s) => { if (window.scrollY >= s.offsetTop - 80) cur = s.id; });
+  navLinks.forEach((a) => { a.classList.toggle("active", a.getAttribute("href") === "#" + cur); });
+}, { passive: true });
+
+init();
+</script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Account Intelligence"
+  short_description: "Monitor company developments with akta.pro"
+  default_prompt: "Use $account-intelligence to monitor my companies over the requested period and build the complete interactive HTML dashboard."

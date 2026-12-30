@@ -1,0 +1,459 @@
+{
+ "why": {
+  "problem_solved": "Addresses the U.S. Navy's urgent need for affordable, attritable, mass-producible autonomous surface vessels to expand fleet capacity, reduce reliance on expensive crewed platforms, and counter the global proliferation of maritime drones demonstrated in the Russia-Ukraine war and U.S.-Iran tensions.",
+  "differentiator": "Vertical integration across hardware, Echelon C2 software, and AI; production speed claimed to be unprecedented since WWII; first-mover operational combat-proven track record (Corsair rescue); deep veteran leadership and ex-Anduril engineering bench; and end-to-end shipyard ownership (Gulf Craft) plus planned Port Alpha mega-facility.",
+  "functional_benefit": "Modular vessel family from 24-foot to 180-foot, configurable for ISR, logistics, patrol, combat SAR, and hypersonic strike; ability to operate with or without crews; long-endurance autonomy (50+ days for Corsair); long-range (1,000+ nm for Corsair, 5,400 nm for Marauder); rapid production (design to water in under a year).",
+  "outcomes": [
+   "First-ever drone rescue at sea conducted by a Saronic Corsair near the Strait of Hormuz on June 8, 2026",
+   "Marauder achieved design-to-water in under a year — described by the company as a pace not seen in American shipbuilding since WWII",
+   "Valuation more than doubled from $4B (Feb 2025) to $9.25B (March 2026) in roughly 13 months",
+   "Secured $392M U.S. Navy production contract within three years of founding"
+  ],
+  "segments": [
+   {
+    "profile": "U.S. Department of Defense (Navy, Army, DARPA)",
+    "buyer": "U.S. federal defense agencies (U.S. Navy, U.S. Army, DARPA) acquiring autonomous surface vessels and supporting C2 software",
+    "persona": "Program Executive Officers (PEOs), Navy program managers (PMAs), Fleet commanders (e.g., 5th Fleet Task Force 59), DARPA program managers, Office of Naval Research portfolio leads, and contracting officers",
+    "trigger": "Competitive/Strategic",
+    "cycle": "Extended (12+ months / multi-year)",
+    "motion": "Direct Sales",
+    "pain_points": [
+     "Need for affordable, attritable, mass-producible autonomous surface vessels to expand fleet capacity",
+     "Risk to human crews in contested maritime operations",
+     "Countering adversary investments in maritime drones (China, Russia)",
+     "Shipbuilding industrial base constraints and skilled labor shortages",
+     "Slow traditional shipbuilding cycle times"
+    ],
+    "proof_points": [
+     "$392M U.S. Navy production contract awarded December 2025 spanning six years",
+     "Selected for U.S. Navy MUSV Marketplace (one of seven companies; $15M per successful prototype test)",
+     "$15M per MUSV marketplace at-sea demonstration award",
+     "First-ever unmanned vessel rescue at sea by a Corsair near the Strait of Hormuz on June 8, 2026",
+     "300 Corsairs already built with capacity for 1,000+ annually",
+     "Selected for DARPA Pulling Guard Program"
+    ]
+   },
+   {
+    "profile": "Allied foreign defense ministries and national research institutes",
+    "buyer": "Allied foreign defense ministries, naval procurement agencies, and national research institutes (e.g., Taiwan NCSIST, UK/Australia/Europe defense buyers)",
+    "persona": "Defense ministry procurement directors, naval attaches, national research institute program leads (e.g., NCSIST)",
+    "trigger": "Compliance/Regulatory",
+    "cycle": "Extended (12+ months / multi-year)",
+    "motion": "Partnership/Channel",
+    "pain_points": [
+     "Regional maritime threats and the need for asymmetric autonomous capabilities",
+     "Sovereign shipbuilding capacity gaps",
+     "Integration with U.S.-led maritime autonomy ecosystems and command standards",
+     "Absence of established regulatory frameworks for autonomous surface vessels"
+    ],
+    "proof_points": [
+     "Memorandum of Understanding with Taiwan's NCSIST (April 2026)",
+     "Strategic partnership with Lloyd's Register for UK, Europe, and Australia (May 2026)",
+     "Echelon C2 framework established with Taiwan NCSIST"
+    ]
+   },
+   {
+    "profile": "Commercial maritime operators (dual-use)",
+    "buyer": "Commercial maritime and offshore service operators",
+    "persona": "Offshore services executives, commercial fleet operations directors",
+    "trigger": "Cost Sensitivity",
+    "cycle": "Medium (3-6 months)",
+    "motion": "Partnership/Channel",
+    "pain_points": [
+     "Skilled mariner labor shortages",
+     "Hazardous offshore operations",
+     "High cost of crewed vessels for persistent operations",
+     "Need for persistent maritime domain awareness"
+    ],
+    "proof_points": [
+     "Strategic partnership with Hornbeck Offshore to advance the future of offshore services",
+     "Strategic partnership with Vigor Marine Group for autonomous shipbuilding and delivery capacity"
+    ]
+   }
+  ]
+ },
+ "signals": {
+  "expansion": [
+   {
+    "type": "New Geography",
+    "text": "International operations established in the United Kingdom and Australia in conjunction with the Lloyd's Register partnership, plus an April 2026 MOU with Taiwan's NCSIST for AI-enabled C2 and ASV deployment — converting allied demand into formalized go-to-market in three new regions."
+   },
+   {
+    "type": "New Product Line",
+    "text": "Vessel portfolio expanded from the 24-foot Corsair and 150-foot Marauder to include Mirage, Cipher, Spyglass, and Cutlass — a broader small-to-medium USV family that addresses ISR, patrol, payload delivery, and combat SAR mission profiles."
+   },
+   {
+    "type": "Ecosystem Buildout",
+    "text": "Strategic alliances with NVIDIA (autonomy/AI/shipbuilding), Palantir (AI-enabled autonomy, March 2025), Castelion (hypersonic strike, 2027 demo), Lloyd's Register and ABS (classification), and Vigor Marine and Hornbeck Offshore (services) form a deep partner stack around the vessel core."
+   },
+   {
+    "type": "New Vertical",
+    "text": "Commercial maritime segment explicitly defined (long-range logistics, offshore services, scientific research, dual-use operations), with Hornbeck Offshore partnership supporting entry into offshore services using Saronic ASVs."
+   },
+   {
+    "type": "Hiring Signal",
+    "text": "Headcount scaled from 300+ to 1,300+ between late 2025 and March 2026; leadership expanded with CPO (Soo Cho, ex-Palantir/Merlin), CISO, General Counsel (Tobi Young, ex-Cognizant/Halliburton board), VP Programs, VP Mission Services, and Head of Manufacturing (John Morgan, ex-SpaceX Raptor production)."
+   },
+   {
+    "type": "Funding Signal",
+    "text": "$1.75B Series D in March 2026 plus a $150M Hercules Capital facility in April 2025 indicate balance sheet capacity to fund multi-year shipyard buildout (Port Alpha), international expansion, and hypersonic integration without near-term financing risk."
+   },
+   {
+    "type": "M And A Signal",
+    "text": "VP of Corporate Development (Dave Cascalenda, ex-Axiom Space and ten years as M&A investment banker) signals an active inorganic growth posture, following the 2025 Gulf Craft acquisition that brought shipbuilding in-house."
+   },
+   {
+    "type": "Regulatory Pursuit",
+    "text": "March 2026 bid protest filed at the U.S. Court of Federal Claims challenging a Navy O&S contract for small USVs, alleging the solicitation restricts competition to large incumbents — a defensive posture aimed at preserving access to the small-USV sustainment market."
+   }
+  ],
+  "leadership_changes": [
+   {
+    "title": "Co-Founders Step Into New Executive Roles",
+    "text": "Saronic announced that co-founders Doug Lambert and Vib Altekar stepped into new executive roles at the company."
+   },
+   {
+    "title": "Expansion of Leadership Team with CPO, CISO, and General Counsel Appointments",
+    "text": "Saronic expanded its leadership team with the appointment of a Chief People Officer, Chief Information Security Officer, and General Counsel to support the next stage of growth."
+   },
+   {
+    "title": "Key Executive Appointments to Strengthen Leadership Team",
+    "text": "Saronic strengthened its leadership team with key executive appointments."
+   },
+   {
+    "title": "Appointment of Four Distinguished Strategic Advisors",
+    "text": "Saronic appointed four distinguished advisors to propel strategic growth in the maritime domain."
+   },
+   {
+    "title": "Two Senior Army Leaders Appointed as Strategic Advisors",
+    "text": "Saronic appointed retired U.S. Army General James E. Rainey (former Commanding General of United States Army Futures Command) and retired Brigadier General Samuel \"Luke\" Peterson (former Program Executive Officer for Combat Support & Combat Service Support) as Strategic Advisors to advance the company's autonomous maritime capabilities and growing relationship with the U.S. Army."
+   }
+  ]
+ },
+ "technology": {
+  "focused": true,
+  "has_api": false,
+  "api_note": "No public or partner-facing API is documented on the Saronic newsroom, vessels, or Echelon pages. Echelon is described as a unified software platform for mission planning, simulation, and command-and-control of autonomous surface vessels, but no developer-facing API documentation or endpoints are referenced in the source material.",
+  "has_app": false,
+  "core": "Vertically integrated autonomous surface vessel (ASV) platform combining proprietary hardware (Corsair, Marauder, Mirage, Cipher, Spyglass, Cutlass), the Echelon command-and-control software, AI-driven perception/navigation, and in-house shipbuilding at the Franklin, Louisiana Gulf Craft facility.",
+  "ai_scale": 4,
+  "ai_label": "AI Native",
+  "ai_description": "AI is constitutive of the product: Saronic's vessels are defined by their autonomous behavior, not merely enhanced by it. The autonomy stack, led by CTO Vibhav Altekar (ex-Anduril Ghost Shark lead), powers fielded 50+ day autonomous loiter on the Corsair and was validated in the first documented unmanned rescue at sea near the Strait of Hormuz on June 8, 2026 — a strong third-party proof point.",
+  "capabilities": [
+   {
+    "type": "Image",
+    "text": "Input — Saronic's Corsair autonomous surface vessel uses 360-degree passive sensors for computer-vision-based perception, including locating and tracking downed personnel, navigation, and AI target recognition (per the Taiwan NCSIST MoU covering AI target recognition for Taiwan's maritime defense)."
+   },
+   {
+    "type": "Structured Data",
+    "text": "Input and output — Echelon is a unified platform for mission planning, simulation, and command-and-control of autonomous surface vessels that processes and produces structured telemetry, sensor, mission, and fleet operational data. Onboard software consumes structured sensor data (navigation, propulsion, payload status) to drive autonomous behavior."
+   },
+   {
+    "type": "Multimodal",
+    "text": "Input — Sensor fusion across 360-degree passive optical sensors, radar, GPS, and other on-vessel data streams is processed by Saronic's autonomy stack to enable autonomous navigation, search-and-rescue, ISR, and combat operations in contested environments."
+   },
+   {
+    "type": "Autonomous Agents",
+    "text": "Saronic's fleet of autonomous surface vessels (Corsair, Marauder, Mirage, Cipher, Spyglass, Cutlass) operate fully autonomously or under remote supervision with multi-step decision-making across long-endurance missions. The Corsair can loiter autonomously for more than 50 days, and on June 8, 2026 a Corsair completed the first-ever autonomous personnel recovery at sea in the Strait of Hormuz with no human rescuers in harm's way. Maturity: Fielded in operational Navy use via Task Force 59."
+   },
+   {
+    "type": "Computer Vision",
+    "text": "360-degree passive sensor-based perception on Corsair and other USVs enables navigation, object/people detection, and target identification. Computer vision is also used for AI target recognition under the Saronic-NCSIST (Taiwan) MoU covering autonomous interception and AI-enabled command-and-control. Maturity: Fielded and operational."
+   },
+   {
+    "type": "Process Automation",
+    "text": "Autonomous process automation spans (1) shipboard mission execution — vessels perform autonomous ISR, patrol, logistics, payload deployment, and search-and-rescue tasks without continuous human control; and (2) manufacturing automation via integration with Path Robotics' Rove mobile welding platform (powered by the Obsidian Physical AI model) at Saronic's Franklin, Louisiana shipyard. Maturity: Fielded across both operational deployments and shipyard operations."
+   },
+   {
+    "type": "Optimization",
+    "text": "The Echelon unified platform supports mission planning, simulation, and command-and-control of autonomous surface vessel fleets, which involves route planning, payload-to-mission assignment, and coordinated fleet operations across distributed autonomous maritime platforms. Maturity: Unveiled / in deployment."
+   }
+  ],
+  "features": [
+   {
+    "title": "Echelon Unified C2 Platform",
+    "differentiator": "Integration Interoperability",
+    "text": "Unified software platform for mission planning, simulation, and command-and-control of autonomous surface vessels; integrates Saronic's vessel fleet and supports Echelon C2 deployment across allied customers including Taiwan (NCSIST)."
+   },
+   {
+    "title": "Marauder Medium Unmanned Surface Vessel (MUSV)",
+    "differentiator": "Novel Method Architecture",
+    "text": "180-foot autonomous surface vessel (a successor platform to the original 150-foot Marauder concept unveiled with Gulf Craft) with up to 150-metric-ton modular payload, 5,400 nautical mile range, 25+ knot top speed, and ability to operate fully autonomously or under remote supervision. Production target of up to 20 vessels per year by end of 2026 at the Franklin, Louisiana shipyard."
+   },
+   {
+    "title": "Corsair Autonomous Surface Vessel",
+    "differentiator": "Performance Speed",
+    "text": "24-foot autonomous vessel with 1,000+ nautical mile range, 1,000-pound payload capacity, 35+ knot speed, and 50+ day autonomous loiter capability. Equipped with 360-degree passive sensors for situational awareness. Operated by U.S. 5th Fleet Task Force 59."
+   },
+   {
+    "title": "360-Degree Passive Sensing Suite",
+    "differentiator": "Safety Security Architecture",
+    "text": "Passive multi-sensor perception system used on the Corsair that enables vessel detection, tracking, and crew recovery without active emissions — supporting low-probability-of-detection operations."
+   },
+   {
+    "title": "Mirage and Cipher ASVs",
+    "differentiator": "Customizability Configurability",
+    "text": "Newly unveiled smaller-class autonomous surface vessels that, together with Corsair, Spyglass, and Cutlass, round out Saronic's vessel portfolio for varied mission profiles including ISR, patrol, and payload delivery."
+   },
+   {
+    "title": "Modular Payload Architecture (40-foot container / flatbed)",
+    "differentiator": "Domain Specialization",
+    "text": "Configurable payload bay supporting ISO containers and mission-specific equipment including hypersonic missile launchers, logistics modules, and ISR suites."
+   }
+  ],
+  "integrations": [
+   {
+    "title": "Castelion Blackbeard Hypersonic Missile",
+    "type": "Others",
+    "text": "Castelion's Blackbeard hypersonic missile (exceeding Mach 5) is being physically integrated as a containerized payload onto Saronic's 180-foot Marauder medium unmanned surface vessel (MUSV). The two companies announced a maritime launch demonstration planned for 2027 that would mark the first hypersonic weapon launch from an autonomous surface vessel."
+   }
+  ]
+ },
+ "assessment": {
+  "market_position": "Saronic Technologies is a U.S. defense technology company founded in September 2022 in Austin, Texas, that designs, manufactures, and supports autonomous surface vessels (USVs) for maritime security and domain awareness. The company has scaled rapidly to 1,300+ employees, raised approximately $2.6 billion in private capital at a $9.25 billion valuation (March 2026 Series D led by Kleiner Perkins), and is anchored by a $392 million multi-year U.S. Navy production contract for the Corsair plus selection for the U.S. Navy's MUSV Marketplace (one of seven companies, $15M per successful prototype test).",
+  "strengths": [
+   [
+    "Vertically integrated USV platform ready to absorb Navy's 81-MUSV program",
+    "Saronic enters the U.S. Navy's MUSV marketplace with a battlefield-validated Corsair (Task Force 59), a 180-foot Marauder already on-water, and full Echelon C2 software, vertically integrated against peers that rely on third-party shipyards and partners."
+   ],
+   [
+    "Sovereign maritime autonomy exports across Taiwan, UK, Europe, Australia",
+    "Recent moves (NCSIST MOU for AI-enabled C2 and dual-use USVs in Taiwan; Lloyd's Register classification partnership for UK/Europe/Australia; UK and Australia offices established alongside the Series D) create a multi-region allied revenue stream that compounds on existing U.S. Navy credibility."
+   ],
+   [
+    "First-mover position in autonomous strike via Castelion Blackbeard integration",
+    "The 2027 planned maritime launch of Castelion's Mach 5+ Blackbeard hypersonic from the Marauder would mark the first hypersonic launch from an autonomous surface vessel, opening a new high-value mission vertical (long-range precision strike) that legacy USV competitors do not address."
+   ],
+   [
+    "Becoming the national champion for revitalized U.S. shipbuilding",
+    "The Franklin, Louisiana shipyard expansion ($300M, 300,000+ sq ft, 1,500 jobs) plus the planned Port Alpha facility (~10x the size of Franklin) plus Path Robotics welding automation position Saronic as a politically aligned answer to the U.S. industrial-base shortage."
+   ],
+   [
+    "Production-speed moat compounds as platform portfolio widens",
+    "Marauder moved from design to on-water trials in under a year, described by Saronic as unprecedented since WWII, and Corsair capacity already sits at 1,000+ vessels annually."
+   ]
+  ],
+  "weaknesses": [
+   [
+    "DoD budget and administration shifts could compress core demand",
+    "Saronic's revenue base is anchored on U.S. Navy and broader DoD procurement (the $392M Navy production contract, MUSV marketplace, DARPA Pulling Guard, Task Force 59 sustainment)."
+   ],
+   [
+    "Competitive intensification from Anduril and primes scaling USV efforts",
+    "Anduril's Ghost Shark program is being scaled for Australia and other allies, and HII, Leidos, Birdon, Sea Machines, PacMar, and Galliano are directly competing in the Navy MUSV marketplace alongside Saronic."
+   ],
+   [
+    "Capital intensity without disclosed unit economics raises dilution risk",
+    "Cumulative private capital of ~$2.6B, a $300M Louisiana expansion, a 500,000 sq ft Texas facility, and a planned Port Alpha next-generation shipyard together imply heavy ongoing capex and burn before scaled profitability."
+   ],
+   [
+    "Bid protest and contracting friction could delay adjacent Navy programs",
+    "The March 2026 Court of Federal Claims bid protest targeting a Navy O&S solicitation for small USVs, alleging the award unfairly favors large traditional primes, signals that Saronic views Navy procurement rules as biased against non-traditional entrants."
+   ],
+   [
+    "Operational complexity of multiple new platforms and international deployments",
+    "Operating five distinct vessel platforms (Corsair, Marauder, Mirage, Cipher, Spyglass/Cutlass), each in different lifecycle stages, while simultaneously standing up production at Franklin and Texas, deploying internationally to UK/Australia/Taiwan, and integrating Castelion hypersonic payloads and Path Robotics welding automation, creates high coordination risk."
+   ]
+  ],
+  "moats": [
+   [
+    "Intangible Assets",
+    "Saronic owns a vertically integrated stack: the proprietary Echelon unified command-and-control software, a full vessel family (Corsair, Marauder, Mirage, Cipher, Spyglass, Cutlass), in-house AI-driven autonomy, and the Gulf Craft shipyard acquired in 2025."
+   ],
+   [
+    "Distribution Advantage",
+    "Direct enterprise relationships with U.S. Navy (5th Fleet Task Force 59, MUSV marketplace, $392M production contract), DARPA (Pulling Guard), and U.S. Army — augmented by retired senior military leadership including a former U.S. Army Futures Command commanding general."
+   ],
+   [
+    "Cost Advantage",
+    "$2.6B in cumulative private capital, shipyard ownership (Gulf Craft) with a $300M Louisiana expansion adding 300,000+ sq ft, a 500,000 sq ft Texas facility, and a planned Port Alpha facility ~10x larger than Franklin — a manufacturing footprint that competitors must match."
+   ],
+   [
+    "Talent Moat",
+    "Leadership includes ex-Navy SEAL founder/CEO Dino Mavrookas, CTO Vibhav Altekar (ex-Anduril, led Ghost Shark), COO Doug Lambert (ex-Liquid Robotics Wave Glider, Terradepth), Head of Manufacturing John Morgan (nine years at SpaceX on Raptor production), and former Palantir/Merlin Labs operators."
+   ],
+   [
+    "Regulatory Moat",
+    "AUVSI Trusted UMS Operator Training Accreditation plus classification partnerships with American Bureau of Shipping and Lloyd's Register (UK/Europe/Australia) and an MOU with Taiwan's NCSIST position Saronic ahead as maritime autonomy regulations are formalized."
+   ],
+   [
+    "Switching Costs",
+    "Mission-critical ASV hardware integrated with Echelon C2 software creates embedded operational dependencies for defense customers; switching would require requalification, retraining, and interoperability re-certification in operational theaters."
+   ],
+   [
+    "Data Advantage",
+    "Fielded Corsair operations with U.S. 5th Fleet Task Force 59 (including the first documented unmanned rescue at sea near the Strait of Hormuz on June 8, 2026) and multi-day 24/7 deployment validation generate proprietary operational data that compounds the autonomy stack's performance over time."
+   ]
+  ],
+  "risks": [
+   [
+    "Heavy customer concentration on U.S. Department of Defense, especially the U.S. Navy",
+    "Anchor revenue program is a single $392M Navy production contract; broader pipeline also skews toward DoD buyers (Navy MUSV marketplace, DARPA, 5th Fleet)."
+   ],
+   [
+    "Bid protest at U.S. Court of Federal Claims signals procurement friction with traditional Navy contracting",
+    "Filed March 4, 2026 against a Navy O&S solicitation for LCS mission modules and small USVs, alleging the award unfairly restricts competition to large traditional primes."
+   ],
+   [
+    "Seven competitors selected for the same U.S. Navy MUSV at-sea prototype phase",
+    "Saronic is one of seven companies (alongside Sea Machines, Leidos, Galliano Marine Services, PacMar Technologies, Birdon, and HII) competing in the Navy MUSV marketplace (June–October 2026) for $15M awards and follow-on production."
+   ],
+   [
+    "Execution risk across multiple simultaneous high-stakes programs",
+    "Concurrent commitments include scaling Marauder production to 20 vessels/year, a 300,000+ sq ft Louisiana expansion, 500,000 sq ft Texas build-out, Port Alpha planning, Castelion hypersonic demo in 2027, Echelon C2 rollout across allies (Taiwan, UK/Europe/Australia), and full-rate Corsair deliveries."
+   ],
+   [
+    "Key-person dependency concentrated among co-founders and a small ex-Anduril technical bench",
+    "CTO Vibhav Altekar and VP Software Goutham Subramanian came from Anduril's Ghost Shark program, and CEO Dino Mavrookas is the public face of the company."
+   ]
+  ],
+  "highlights": [
+   [
+    "Anchor $392M multi-year U.S. Navy production contract locked in within three years of founding",
+    "Awarded December 2025 for delivery of Corsair and other autonomous surface vessels, spanning six years."
+   ],
+   [
+    "First-ever unmanned rescue at sea creates category-defining operational proof point",
+    "On June 8, 2026, a Saronic Corsair operated by U.S. 5th Fleet Task Force 59 recovered two U.S. Army Apache aviators near the Strait of Hormuz, the first publicly known rescue at sea conducted by an unmanned vessel."
+   ],
+   [
+    "Vertically integrated stack across hardware, Echelon C2 software, AI, and in-house shipbuilding",
+    "Proprietary Echelon unified command-and-control platform, full vessel family from 24-foot Corsair to 180-foot Marauder, in-house AI/autonomy stack, and ownership of the Gulf Craft shipyard provide end-to-end control rare in the USV category."
+   ],
+   [
+    "Unprecedented shipbuilding speed: Marauder design-to-water in under one year",
+    "Saronic states this pace has not been seen in American shipbuilding since World War II."
+   ],
+   [
+    "Valuation more than doubled to $9.25B in 13 months amid clear technical and contract milestones",
+    "Series D closed March 31, 2026 at $9.25B (vs. $4B at Series C in February 2025), led by Kleiner Perkins with Advent International, Bessemer, DFJ Growth, BAM Elevate, a16z, and Franklin Templeton."
+   ]
+  ],
+  "concentration": {
+   "classification": "High",
+   "text": "Named customers are almost entirely the U.S. Department of Defense: the U.S. Navy (5th Fleet Task Force 59, MUSV marketplace, $392M production contract), DARPA (Pulling Guard), and the U.S. Army (two retired senior leaders appointed as strategic advisors). Allied government contracts (UK, Australia, Taiwan NCSIST) are MOU-stage rather than revenue-generating."
+  },
+  "peers": [
+   [
+    "Anduril Industries",
+    "Direct Peer",
+    "Defense autonomy company building AI-enabled platforms (including the Ghost Shark USV for the Royal Australian Navy) with similar venture-backed growth, capital intensity, and overlap in talent pool."
+   ],
+   [
+    "Saildrone",
+    "Direct Peer",
+    "Designer and operator of autonomous surface vessels for defense, maritime domain awareness, and ocean data; serves U.S. Navy and allied customers."
+   ],
+   [
+    "Huntington Ingalls Industries (HII)",
+    "Direct Peer",
+    "Largest U.S. military shipbuilder and a direct competitor in the U.S. Navy MUSV Marketplace (June–October 2026 at-sea testing)."
+   ],
+   [
+    "Leidos",
+    "Direct Peer",
+    "Large defense technology and engineering prime and a direct competitor in the U.S. Navy MUSV Marketplace."
+   ],
+   [
+    "Sea Machines Robotics",
+    "Direct Peer",
+    "Boston-based developer of autonomous vessel control systems and USVs, selected alongside Saronic for the U.S. Navy MUSV Marketplace."
+   ],
+   [
+    "Kratos Defense & Security Solutions",
+    "Direct Peer",
+    "Unmanned systems and defense technology company offering target drones, jet-powered UAVs, and maritime-related autonomous platforms."
+   ],
+   [
+    "Birdon",
+    "Direct Peer",
+    "Australian marine services and shipbuilding company selected alongside Saronic for the U.S. Navy MUSV Marketplace."
+   ],
+   [
+    "L3Harris Technologies",
+    "Broad Incumbent",
+    "Large defense prime with broad portfolio spanning maritime, undersea, and unmanned systems."
+   ],
+   [
+    "Boeing",
+    "Broad Incumbent",
+    "Through its subsidiary Liquid Robotics, Boeing operates autonomous surface vessels for defense and commercial customers."
+   ],
+   [
+    "General Dynamics",
+    "Broad Incumbent",
+    "Major U.S. naval shipbuilder (operating Electric Boat and Bath Iron Works) with deep Navy program relationships."
+   ]
+  ]
+ },
+ "trust": {
+  "compliance": [
+   {
+    "name": "AUVSI Trusted UMS Operator Training Accreditation",
+    "text": "Secured by Saronic for its unmanned maritime systems operator training program, advancing maritime autonomy safety standards. Status: Accredited."
+   }
+  ],
+  "regulatory": [
+   {
+    "type": "Accreditation",
+    "title": "AUVSI Trusted UMS Operator Training Accreditation",
+    "text": "Saronic secured AUVSI Trusted UMS Operator Training Accreditation, advancing maritime autonomy safety standards."
+   },
+   {
+    "type": "Lawsuit",
+    "title": "Bid Protest at U.S. Court of Federal Claims",
+    "text": "On March 4, 2026, Texas-based defense startup Saronic Technologies filed a bid protest with the U.S. Court of Federal Claims seeking to halt the Navy's January solicitation for operation and sustainment of Littoral Combat Ship mission modules and small unmanned surface vessels, alleging the solicitation unfairly restricts competition by limiting eligible bidders to large, traditional defense contractors and violates federal contracting law."
+   }
+  ],
+  "awards": [
+   {
+    "body": "Andreessen Horowitz (a16z)",
+    "type": "Best-in-class list",
+    "title": "American Dynamism 50: AI Edition",
+    "text": "Recognition among AI-enabled American Dynamism 50 list highlighting national security and industrial innovators."
+   },
+   {
+    "body": "Resilience Media",
+    "type": "Best-in-class list",
+    "title": "100 Startups to Watch 2026",
+    "text": "Featured on Resilience Media's inaugural 100 Startups to Watch list recognizing leading defense technology companies."
+   },
+   {
+    "body": "TSG Invest",
+    "type": "Best-in-class list",
+    "title": "Venture 50 Index Listing",
+    "text": "Listed on TSG Invest's Venture 50 Index tracking pre-IPO market leaders in AI, defense, fintech, biotech, robotics, space, and energy."
+   },
+   {
+    "body": "City of San Diego",
+    "type": "Industry / trade award",
+    "title": "San Diego 'Saronic Day' Proclamation",
+    "text": "Mayor of San Diego officially proclaimed Saronic Day in recognition of the opening of the West Coast facility."
+   }
+  ],
+  "ip": [
+   {
+    "type": "Software Source Code",
+    "title": "Echelon Unified Mission Planning, Simulation, and C2 Platform",
+    "status": "Trade Secret Protected",
+    "text": "Saronic's proprietary Echelon command-and-control software platform for autonomous surface vessels, unveiled on the company's newsroom as a unified platform for mission planning, simulation, and C2."
+   }
+  ]
+ },
+ "mna": [
+  {
+   "date": "2025-04-16",
+   "type": "Acquisition",
+   "target": "Gulf Craft",
+   "status": "complete",
+   "website": "https://www.gulfcraftinc.com/"
+  },
+  {
+   "date": "2025-04-16",
+   "type": "Acquisition",
+   "target": "Gulf Craft",
+   "status": "complete",
+   "website": "https://www.gulfcraft.com"
+  }
+ ]
+}
